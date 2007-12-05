@@ -1,16 +1,18 @@
 Return-Path: <legion@altlinux.ru>
-Message-ID: <46E70257.8040507@altlinux.ru>
-Date: Wed, 12 Sep 2007 01:02:15 +0400
+Message-ID: <4756B3B2.9000009@altlinux.ru>
+Date: Wed, 05 Dec 2007 17:20:34 +0300
 From: Alexey Gladkov <legion@altlinux.ru>
 Organization: ALT Linux
 User-Agent: Mozilla/5.0 (X11; U; Linux i686; ru;
 	rv:1.8.1.6) Gecko/20070803 Thunderbird/2.0.0.6 Mnenhy/0.7.5.0
 MIME-Version: 1.0
-To: kbd <kbd@lists.altlinux.org>
+To: Linux console tools development discussion <kbd@lists.altlinux.org>
+References: <46E70257.8040507@altlinux.ru>
+In-Reply-To: <46E70257.8040507@altlinux.ru>
 X-Enigmail-Version: 0.95.2
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
-Subject: [kbd] Plans for a new version
+Subject: Re: [kbd] Plans for a new version
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.9
 Precedence: list
@@ -23,16 +25,30 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
 	<mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Tue, 11 Sep 2007 21:02:16 -0000
+X-List-Received-Date: Wed, 05 Dec 2007 14:20:38 -0000
 
-Greetings!
+Alexey Gladkov wrote:
 
-I want to build another bugfix release. In fact, 1.13 was unfinished,
-but this release has been announced by Andries Brouwer.
+The branch 1.14wip is created.
 
-I want to update Russian, Ukrainian, Tatar and Belarus console-data.
-I want to review patches from the console-data project.
-I want to fix build warnings.
+BUILD:
+- Migrate to autoconf;
+- Move openvt into main sources tree.
+
+FONTS:
+- Fix sun12x22 unicode mapping table (Vitezslav Crhonek);
+- Add Terminus font (Vitezslav Crhonek)
+- Add unicode cyrillic fonts.
+
+KEYMAPS:
+- Add more romanian keymaps (Vitezslav Crhonek);
+- Add another ukrainian keymap;
+- Add Belarusian (Belarus) keymaps;
+- Add Kazakh keymap;
+- Add Kyrgyz keymap;
+- Add Bashkir (Russia) keymap;
+- Add Tatar keymaps;
+- Add more russian keymaps.
 
 -- 
 Rgrds, legion
