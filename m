@@ -1,30 +1,21 @@
-Return-Path: <vmiklos@frugalware.org>
+Return-Path: <gladkov.alexey@gmail.com>
 X-Spam-Checker-Version: SpamAssassin 3.2.3 (2007-08-08) on sa.int.altlinux.org
 X-Spam-Level: 
-X-Spam-Status: No, score=-2.0 required=5.0 tests=AWL,BAYES_00 autolearn=ham
+X-Spam-Status: No, score=-2.1 required=5.0 tests=AWL,BAYES_00 autolearn=ham
 	version=3.2.3
-Date: Fri, 15 Feb 2008 13:37:02 +0100
-From: Miklos Vajna <vmiklos@frugalware.org>
-To: Linux console tools development discussion <kbd@lists.altlinux.org>
-Message-ID: <20080215123702.GO25954@genesis.frugalware.org>
-References: <47B323E8.10604@gmail.com>
-	<20080214235715.GN25954@genesis.frugalware.org>
-	<47B551EB.7000200@gmail.com>
+Message-ID: <47B58A05.4070704@gmail.com>
+Date: Fri, 15 Feb 2008 15:48:05 +0300
+From: Alexey Gladkov <gladkov.alexey@gmail.com>
+Organization: ALT Linux
+User-Agent: Mozilla/5.0 (X11; U; Linux i686; ru;
+	rv:1.8.1.6) Gecko/20070803 Thunderbird/2.0.0.6 Mnenhy/0.7.5.0
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha1;
-	protocol="application/pgp-signature"; boundary="XCAWwTQADTZzNDLi"
-Content-Disposition: inline
-In-Reply-To: <47B551EB.7000200@gmail.com>
-User-Agent: Mutt/1.5.16 (2007-06-09)
-X-ELTE-VirusStatus: clean
-X-ELTE-SpamScore: 1.0
-X-ELTE-SpamLevel: s
-X-ELTE-SpamCheck: no
-X-ELTE-SpamVersion: ELTE 2.0 
-X-ELTE-SpamCheck-Details: score=1.0 required=5.9 tests=BAYES_50 autolearn=no
-	SpamAssassin version=3.2.3
-	1.0 BAYES_50 BODY: Bayesian spam probability is 40 to 60%
-	[score: 0.4539]
+To: Linux console tools development discussion <kbd@lists.altlinux.org>
+References: <47B323E8.10604@gmail.com>	<20080214235715.GN25954@genesis.frugalware.org>	<47B551EB.7000200@gmail.com>
+	<20080215123702.GO25954@genesis.frugalware.org>
+In-Reply-To: <20080215123702.GO25954@genesis.frugalware.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 Subject: Re: [kbd] I: kbd-1.14.1wip
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.9
@@ -38,39 +29,19 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
 	<mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Fri, 15 Feb 2008 12:37:16 -0000
+X-List-Received-Date: Fri, 15 Feb 2008 12:48:16 -0000
 
+Miklos Vajna wrote:
+> ah, i suspect that'll be the problem. what flex version are you using?
+> 
+> i have flex-2.5.33 here.
+> 
+> (i just checked that flex's make test passes here so i don't think this
+> is the fault of flex.)
 
---XCAWwTQADTZzNDLi
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+$ flex --version
+flex 2.5.33
 
-On Fri, Feb 15, 2008 at 11:48:43AM +0300, Alexey Gladkov <gladkov.alexey@gmail.com> wrote:
-> I has made diff between kbd-1.14 and your tarball... difference only
-> in kbd/src/analyze.c file. I generated analyze.c and loadkeys.c in
-> the kbd-1.14.1wip.
-
-ah, i suspect that'll be the problem. what flex version are you using?
-
-i have flex-2.5.33 here.
-
-(i just checked that flex's make test passes here so i don't think this
-is the fault of flex.)
-
-thanks,
-- VMiklos
-
---XCAWwTQADTZzNDLi
-Content-Type: application/pgp-signature
-Content-Disposition: inline
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.7 (GNU/Linux)
-
-iD8DBQFHtYdue81tAgORUJYRAoN7AJsH3gf1zqknVK5Z0g6IIeDEkwzWPgCeKERI
-QEs1cR8LaTJmtqeio7xQxkQ=
-=itKB
------END PGP SIGNATURE-----
-
---XCAWwTQADTZzNDLi--
+-- 
+Rgrds, legion
 
