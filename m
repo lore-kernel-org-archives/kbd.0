@@ -6,13 +6,13 @@ X-Spam-Status: No, score=-2.1 required=5.0 tests=AWL,BAYES_00 autolearn=ham
 From: Mike Frysinger <vapier@gentoo.org>
 Organization: wh0rd.org
 To: kbd <kbd@lists.altlinux.org>
-Date: Sun, 30 Mar 2008 13:15:53 -0400
+Date: Sun, 30 Mar 2008 13:19:31 -0400
 User-Agent: KMail/1.9.7
 MIME-Version: 1.0
 Content-Type: Multipart/Mixed;
-  boundary="Boundary-00=_Jr87HdxWcegN21B"
-Message-Id: <200803301315.54000.vapier@gentoo.org>
-Subject: [kbd] [patch] support CTRL+[ in jp106.map
+  boundary="Boundary-00=_ku87HM0zVvPz2EQ"
+Message-Id: <200803301319.32320.vapier@gentoo.org>
+Subject: [kbd] [patch] fixup previous changes to loadunimap.c
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.10b3
 Precedence: list
@@ -25,73 +25,74 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
 	<mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Sun, 30 Mar 2008 17:12:23 -0000
+X-List-Received-Date: Sun, 30 Mar 2008 17:16:04 -0000
 
---Boundary-00=_Jr87HdxWcegN21B
+--Boundary-00=_ku87HM0zVvPz2EQ
 Content-Type: multipart/signed;
-  boundary="nextPart13741388.bJqNx0fILQ";
+  boundary="nextPart2464822.iQ8vvADZh4";
   protocol="application/pgp-signature";
   micalg=pgp-sha1
 Content-Transfer-Encoding: 7bit
 
---nextPart13741388.bJqNx0fILQ
+--nextPart2464822.iQ8vvADZh4
 Content-Type: text/plain;
   charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: quoted-printable
 Content-Disposition: inline
 
-this patch fixes CTRL+[ in the jp106.map:
-http://bugs.gentoo.org/71870
--mike
+iirc, a Debian patch made the change to loadunimap.c:
+=2Dstatic char *unidirpath[] =3D { "", DATADIR "/" UNIMAPDIR "/", 0 };
++static char *unidirpath[] =3D { "", DATADIR "/" TRANSDIR "/", 0 };
 
---nextPart13741388.bJqNx0fILQ
+that shouldnt be an exclusive change, it should be both dirs.  the attached=
+=20
+patch fixes things.
+=2Dmike
+
+--nextPart2464822.iQ8vvADZh4
 Content-Type: application/pgp-signature; name=signature.asc 
 Content-Description: This is a digitally signed message part.
 
 -----BEGIN PGP SIGNATURE-----
 Version: GnuPG v2.0.7 (GNU/Linux)
 
-iQIVAwUAR+/KyUFjO5/oN/WBAQIoQxAA5VHjB6hn9V3NUQ/OqH52yytsEOLWBD8l
-5BkuhrO0x/N6lH9/LwinOtxEPHPDJFdkg22wx+yFfzCysFNZrB6mJ10Ge+kpbzW2
-kQWG42cPNwI0XJsEIsSnfir27CZcfssOvkel0cRgLJ9o5WWqUy0utRR9ew7DS3gZ
-GhgPOekEra7ab/fAGlO+rQ7qhxrAeuao3vdDiB7qYcfvooKZc3aKrOQi+PBDWWwu
-0ggWLFcgoksGQBhKxEsPKTGn/YVzDmV/rzWJacGVGt3GfapuGeFj3U7FVsxlxqWN
-1M5WYiK1BOxvSLgHAM65uY784xRfzEw0tMFHkatauy7FFSNfUxb2uyjyOfpdFY41
-ygMGY/v2dGGdATRVt0IQHcnL7nhgzqkHfIpqdqcMAARH0KdtjWmpugCwxSYj6EB4
-SVxqEwxzC4l2EbprX0gdj2TCt5NauLNQr4XuJaidGk0JbZgZtGkkOJhbbFW7pAjf
-9Vy5m90+H/M2EzjmAjjHsHeQHsEqRmI3MTEaA5MYD6SxI7wTM4uu+saMkkcW8y+J
-zY/lc9FH2SqHfpTYCQ8ZnOBW6VQ7VJP6O5I/WKRd7WVPmmjkGVdCXDxSPJDslU2v
-2Ex8lKmeJjOBPqdPKqV/MIiyEdbl8PkKLBHWbu2oNCK/W6DnoTHuOIPGyih67W+i
-VLEddv7K7Z0=
-=sI5g
+iQIVAwUAR+/LpEFjO5/oN/WBAQL/eRAAjOX9SnoWUi5C95UmYO/C7G04RF4+5Z8Q
+h1LWBiWIFjY4kkAyTtYj8OfW67rM2O2d7leuactMuePGlV6CIQfOXInAojIEH8EK
++q/9goebgkAOXcNsNLn/Iyuly3+BuDIvL1GqS5u22tYgDNk5+7I7d1pv1lbuW9p3
+jaMSonJeKA0SU7YHR7Li4VKd29hEMjgMCSl3eRcuc467oFzDN5wkP37fFKst7Df7
+rtmyC/BfQ9dpsAmyTSI9iukJXHoGx7miGQ0TbhLmsw0F9CsrNFOuEqWKmN82hQEC
+3pPZ6BcYDcOViVp/2nUuSyT4WxFmMjlMCHFfYhhsIJ0l7JY00ppY3pkVYWl090LH
+QbjbsChs7aSWGKIsOgI778LAsYo8DOoWcB90lc9U9ncfGrjR6lIwHc+Tem3wa+g+
+j6nVntSiQ7apnn/vUouo9BRV89Q8aQYYcOhx/ueTnzm3WMFfd0G+Gruj7b1ZVOmV
+HkMaNnTY8Xff72QWD/L42t/QIOMT0+v9L7mwija/KhjFvpE0DogFPhOC8OnJfvnF
+BTVMaX5zYkqAbdOaTAuivjfWG0P+p+gUG7Kihzg9jlQJOvacZ7tGjhRYP0PYCHvp
+iIbmgFVKwChAZt64BHqXD/JR8cHdVatKKXK5SQyNN3Ir8KxaDvZQkUc6UYmrZywM
+npVUEQEEc4o=
+=DzFT
 -----END PGP SIGNATURE-----
 
---nextPart13741388.bJqNx0fILQ--
+--nextPart2464822.iQ8vvADZh4--
 
---Boundary-00=_Jr87HdxWcegN21B
+--Boundary-00=_ku87HM0zVvPz2EQ
 Content-Type: text/x-diff;
   charset="us-ascii";
-  name="kbd-1.12-jp-escape.patch"
+  name="kbd-1.12-unimap.patch"
 Content-Transfer-Encoding: 7bit
 Content-Disposition: attachment;
-	filename="kbd-1.12-jp-escape.patch"
+	filename="kbd-1.12-unimap.patch"
 
-Recognize Ctrl-[ as Escape.
+--- kbd-1.12/src/loadunimap.c.orig	2006-08-24 13:48:11.000000000 +0100
++++ kbd-1.12/src/loadunimap.c	2006-08-24 13:49:07.000000000 +0100
+@@ -28,7 +28,7 @@
+ extern char *progname;
+ extern int force;
+ 
+-static char *unidirpath[] = { "", DATADIR "/" TRANSDIR "/", 0 };
+-static char *unisuffixes[] = { "", ".sfm", ".uni", 0 };
++static char *unidirpath[] = { "", DATADIR "/" UNIMAPDIR "/", DATADIR "/" TRANSDIR "/", 0 };
++static char *unisuffixes[] = { "", ".uni", ".sfm", 0 };
 
-Patch by OKUMURA N. Shin-ya.
+ #ifdef MAIN
 
-http://bugs.gentoo.org/71870
-
---- data/keymaps/i386/qwerty/jp106.map
-+++ data/keymaps/i386/qwerty/jp106.map
-@@ -35,6 +35,7 @@
- keycode  26 = at               grave
- 	control	keycode  26 = nul
- keycode  27 = bracketleft      braceleft
-+	control	keycode  27 = Escape
- keycode  28 = Return
- 	alt	keycode  28 = Meta_Control_m
- keycode  29 = Control
-
---Boundary-00=_Jr87HdxWcegN21B--
+--Boundary-00=_ku87HM0zVvPz2EQ--
 
