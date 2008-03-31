@@ -3,18 +3,18 @@ X-Spam-Checker-Version: SpamAssassin 3.2.3 (2007-08-08) on sa.int.altlinux.org
 X-Spam-Level: 
 X-Spam-Status: No, score=-2.3 required=5.0 tests=AWL,BAYES_00 autolearn=ham
 	version=3.2.3
-Message-ID: <47F0CFAB.90509@gmail.com>
-Date: Mon, 31 Mar 2008 15:48:59 +0400
+Message-ID: <47F0D1B5.7040301@gmail.com>
+Date: Mon, 31 Mar 2008 15:57:41 +0400
 From: Alexey Gladkov <gladkov.alexey@gmail.com>
 User-Agent: Mozilla/5.0 (X11; U; Linux i686; ru;
 	rv:1.8.1.12) Gecko/20080304 Thunderbird/2.0.0.12 Mnenhy/0.7.5.0
 MIME-Version: 1.0
 To: Linux console tools development discussion <kbd@lists.altlinux.org>
-References: <200803301326.37953.vapier@gentoo.org>
-In-Reply-To: <200803301326.37953.vapier@gentoo.org>
+References: <200803301315.54000.vapier@gentoo.org>
+In-Reply-To: <200803301315.54000.vapier@gentoo.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-Subject: Re: [kbd] add qwerty cz.map
+Subject: Re: [kbd] [patch] support CTRL+[ in jp106.map
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.10b3
 Precedence: list
@@ -27,12 +27,11 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
 	<mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Mon, 31 Mar 2008 11:49:55 -0000
+X-List-Received-Date: Mon, 31 Mar 2008 11:58:30 -0000
 
 Mike Frysinger wrote:
-> a cz user converted the qwertz cz.map to the qwerty version.  ive attached the 
-> file which can be placed into the qwerty subdirectory, as well as the patch 
-> that was used to convert the qwertz/cz.map to qwerty/cz.map for reference.
+> this patch fixes CTRL+[ in the jp106.map:
+> http://bugs.gentoo.org/71870
 
 Applied, thanks.
 
