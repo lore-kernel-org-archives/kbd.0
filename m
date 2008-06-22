@@ -1,37 +1,19 @@
-Return-Path: <m.schutte.jr@gmail.com>
-X-Spam-Checker-Version: SpamAssassin 3.2.3 (2007-08-08) on sa.int.altlinux.org
+Return-Path: <michi@uiae.at>
+X-Spam-Checker-Version: SpamAssassin 3.2.4 (2008-01-01) on sa.int.altlinux.org
 X-Spam-Level: 
-X-Spam-Status: No, score=-2.3 required=5.0 tests=BAYES_00 autolearn=ham
-	version=3.2.3
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:received:date:from:to:subject
-	:message-id:mail-followup-to:references:mime-version:content-type
-	:content-disposition:in-reply-to:jabber-id:user-agent;
-	bh=MaFfEcU6q0j3UdagMK/GXFyKzAdTqtPyrfMeHEhA16U=;
-	b=wYdzY37c9s1ZbAb2xgMQEOmwgl86W0Uy6Z47JiaZPWdljn+4bFNpLpckfs54autPEk
-	0brptiSSWzoLVVVQhdzV38N2qAPwrnPvFk3lf/5P7krvkLATWCzVFpMSLBu9xyHtvv4i
-	d1WKOVdHYYwLSk1EyinTi6kWZ5spFt5A6F7yE=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=date:from:to:subject:message-id:mail-followup-to:references
-	:mime-version:content-type:content-disposition:in-reply-to:jabber-id
-	:user-agent;
-	b=suepjbC3v6iBDFbXQpdrXdfJVn62natQl4mWFox6gOxyArKmOvLXJRmIycp3okR57M
-	PjRHKpaJMK9QXLWqwcZ0zOTQJbQ/CnJVX6BG7y3YBmyNMv0bT2eTqpnMfybCP43vzv5m
-	Au40kIrdeFOyharXUYTiqcr2MYTtvhefoJ2JQ=
-Date: Sun, 1 Jun 2008 09:55:53 +0200
-From: Michael Schutte <m.schutte.jr@gmail.com>
+X-Spam-Status: No, score=-2.6 required=5.0 tests=BAYES_00 autolearn=ham
+	version=3.2.4
+Date: Sun, 22 Jun 2008 10:38:42 +0200
+From: Michael Schutte <michi@uiae.at>
 To: kbd@lists.altlinux.org
-Message-ID: <20080601075553.GA3876@debian.homenet>
+Message-ID: <20080622083842.GA4327@debian.homenet>
 Mail-Followup-To: kbd@lists.altlinux.org
-References: <20080531073115.GB3877@debian.homenet> <4841E52D.5090807@gmail.com>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha1;
-	protocol="application/pgp-signature"; boundary="k+w/mQv8wyuph6w0"
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <4841E52D.5090807@gmail.com>
-Jabber-ID: schm@yne.at
+X-Mailer: git-send-email 1.5.5.4
 User-Agent: Mutt/1.5.17 (2007-11-01)
-Subject: Re: [kbd] unicode_start should not call setfont
+Subject: [kbd] [PATCH] openvt: Document the -f switch
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.10b3
 Precedence: list
@@ -44,105 +26,46 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
 	<mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Sun, 01 Jun 2008 07:56:02 -0000
+X-List-Received-Date: Sun, 22 Jun 2008 08:38:49 -0000
 
+-f forces a VT to be opened without checking whether it already is in
+use.  The option works as intended, but is not documented anywhere
+except for a message printed if a VT is found to be busy.
 
---k+w/mQv8wyuph6w0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-
-On Sun, Jun 01, 2008 at 03:54:21AM +0400, Alexey Gladkov wrote:
-> We could do another thing:
->
-> diff --git a/src/unicode_start b/src/unicode_start
-> index 82ef457..63c9967 100755
-> --- a/src/unicode_start
-> +++ b/src/unicode_start
-> @@ -83,7 +83,6 @@ case "$#" in
->                 setfont "$1"
->                 ;;
->         0)
-> -               setfont "$DEFAULT_UNICODE_FONT"
->                 ;;
->         *)
->                 echo "usage: unicode_start [font [unicode map]]"
-> ---
->
-> Most distributions load own fonts after executing unicode_start. I think =
-we=20
-> can remove the setting of default font.
->
-> Without any arguments unicode_start will only set unicode mode and will n=
-ot=20
-> set font.
->
-> How about that?
-
-This is exactly what I had in mind, I just failed to express myself :-)
-
-Just an addition to your patch, before it gets forgotten:
-
-diff --git a/man/man1/unicode_start.1 b/man/man1/unicode_start.1
-index 7c2b939..b76ccb3 100644
---- a/man/man1/unicode_start.1
-+++ b/man/man1/unicode_start.1
-@@ -26,7 +26,7 @@ The parameter
- .I font
- is a font that is loaded. It should have a built-in Unicode map,
- or, if it hasn't, such a map can be given explicitly as second parameter.
--When no font was specified, some default font is loaded.
-+When no font was specified, the current font is kept.
- .SH NOTE
- Unicode mode is a parameter with a value per virtual console.
- However, usually the font and keymap is common to all consoles.
-diff --git a/src/unicode_start b/src/unicode_start
-index cfa19f8..7351fe0 100755
---- a/src/unicode_start
-+++ b/src/unicode_start
-@@ -85,18 +85,6 @@ stty iutf8
- # have a Unicode map attached, or explicitly specified, e.g.,
- # by giving `def.uni' as a second argument.
-=20
--# Also drdos8x16 is a good candidate.
--for DEFAULT_UNICODE_FONT in \
--       /usr/share/consolefonts/Uni1-VGA16.psf* \
--       /usr/share/consolefonts/LatArCyrHeb-16.psf* \
--       /usr/share/consolefonts/default*.psf* \
--       /usr/share/consolefonts/*.psf*
--do
--       if [ -f "$DEFAULT_UNICODE_FONT" ]; then
--               break
--       fi
--done
--
- case "$#" in
-        2)
-                setfont "$1" -u "$2"
+Signed-off-by: Michael Schutte <michi@uiae.at>
 ---
+ man/man1/openvt.1 |    3 +++
+ src/openvt.c      |    2 +-
+ 2 files changed, 4 insertions(+), 1 deletions(-)
 
-I=E2=80=99ll apply this for the next Debian revision of kbd.
+diff --git a/man/man1/openvt.1 b/man/man1/openvt.1
+index 610ad34..8a37094 100644
+--- a/man/man1/openvt.1
++++ b/man/man1/openvt.1
+@@ -21,6 +21,9 @@ specified then the environment variable $SHELL is used.
+ Use the given VT number and not the first available. Note you
+ must have write access to the supplied VT for this to work.
+ .TP
++.I "\-f"
++Force opening a VT without checking whether it is already in use.
++.TP
+ .I "\-e"
+ Directly execute the given command, without forking.
+ This option is meant for use in
+diff --git a/src/openvt.c b/src/openvt.c
+index 5e4443b..0ae4d54 100644
+--- a/src/openvt.c
++++ b/src/openvt.c
+@@ -336,7 +336,7 @@ got_vtno:
+ void usage(int stat)
+ {
+    fprintf(stderr,
+-     "Usage: openvt [-c vtnumber] [-l] [-u] [-s] [-v] [-w] -- command_line\n");
++     "Usage: openvt [-c vtnumber] [-f] [-l] [-u] [-s] [-v] [-w] -- command_line\n");
+    exit (stat);
+ }
+ 
+-- 
+1.5.5.4
 
-Regards,
---=20
-Michael Schutte <m.schutte.jr@gmail.com>
-
---k+w/mQv8wyuph6w0
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: Digital signature
-Content-Disposition: inline
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.6 (GNU/Linux)
-
-iQEVAwUBSEJWCfPkEi8djCYaAQIaZQf+J4w1GtGBDqCxcZl66lyhihly8Gkdz00g
-txO+Zc/+Pt2to8Te8oS4wJtCZGlOLrCLuLYr76Ci5bs2kUQcyuGuvustOlYTVe6G
-AVbXOs1RGCniyj4dAvOYZMPOaoIcvZhXG5k6XZxaNAdrpiiv5ZMZhTOTaBarJqjF
-woRtScxV06/rEy59afWrvVsYvYSfLS2c2IPGBCd50rqO71CdNrh6UvJGnp4TEXLw
-ew4sfbcopsqgxtzy5J4eQTIrW+Mf24KviUmmUB9nw68ZQKjDBe4RTB8ZYMloeWrR
-KzNQxuXJg2LnAS8tRfiXUr3NA7l3O3txuTYiQGq/fiFxeIgvMNKICA==
-=qjnw
------END PGP SIGNATURE-----
-
---k+w/mQv8wyuph6w0--
 
