@@ -3,18 +3,16 @@ X-Spam-Checker-Version: SpamAssassin 3.2.5 (2008-06-10) on sa.int.altlinux.org
 X-Spam-Level: 
 X-Spam-Status: No, score=-2.1 required=5.0 tests=AWL,BAYES_00,SPF_NEUTRAL
 	autolearn=no version=3.2.5
-Message-ID: <49248B55.7090405@gmail.com>
-Date: Thu, 20 Nov 2008 00:55:33 +0300
+Message-ID: <49306EB9.7030909@gmail.com>
+Date: Sat, 29 Nov 2008 01:20:41 +0300
 From: Alexey Gladkov <gladkov.alexey@gmail.com>
 User-Agent: Mozilla/5.0 (X11; U; Linux i686; ru;
-	rv:1.8.1.17) Gecko/20081119 Thunderbird/2.0.0.17 Mnenhy/0.7.5.0
+	rv:1.8.1.18) Gecko/20081124 Thunderbird/2.0.0.18 Mnenhy/0.7.5.0
 MIME-Version: 1.0
 To: Linux console tools development discussion <kbd@lists.altlinux.org>
-References: <200811192231.59470.edimitro@tee.gr>
-In-Reply-To: <200811192231.59470.edimitro@tee.gr>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Subject: Re: [kbd] el.po not gr.po
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+Subject: [kbd]  [ANNOUNCE] kbd-1.15-rc2
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.10b3
 Precedence: list
@@ -27,16 +25,53 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
 	<mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Wed, 19 Nov 2008 21:55:36 -0000
+X-List-Received-Date: Fri, 28 Nov 2008 22:20:43 -0000
 
-Lefteris Dimitroulakis wrote:
-> Only el.po is needed.
-> gr.po is from a previous era.
+kbd 1.15-rc2 Release Notes
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D
 
-Ok. I'll remove it. This translation isn't present even here:
+The kbd-1.15-rc2 is available at
 
-http://translationproject.org/latest/kbd/
+ftp://devel.altlinux.org/legion/kbd/
 
--- 
+Feedback and bug reports, as always, are welcomed.
+
+Changelog:
+----------
+
+o Build system:
+  - Use automake.
+  - Add --enable-strip configure option.
+  - Propagates configure options (Charles Cl=C3=A9ment)
+
+o Programs:
+  - Fix internationalization (Benno Schulenberg).
+  - unicode_start: Without any arguments utility will only set unicode
+mode.
+  - analyze.l: Add warning for on U+xxxx keysym specifications >=3D 0xf00=
+0.
+  - analyze.l: Understand the CapsShift modifiers (Michael Schutte).
+  - openvt: Document the -f switch (Michael Schutte).
+  - openvt: Print an error message when calls to exec* functions fail.
+  - loadkeys: dump binary keymap (Michel Stempin).
+  - loadunimap should use UNIMAPDIR.
+
+o Keymaps:
+  - Add qwerty/cz.map keymap.
+  - Recognize Ctrl-[ as Escape.
+  - ruwin_*: Use qwerty-layout.inc.
+  - Revert "include/*euro.map: Change 'currency' to 'euro' symbol".
+  - be-latin1 keycode 7 assignment fix (Herton Ronaldo Krzesinski).
+
+o Fonts:
+  - iso07u-16.psfu: Update font (Lefteris Dimitroulakis)
+
+o Unimaps:
+  - Update 8859-7_to_uni.trans
+
+--=20
 Rgrds, legion
+
+
 
