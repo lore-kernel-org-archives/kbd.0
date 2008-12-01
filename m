@@ -3,15 +3,13 @@ X-Spam-Checker-Version: SpamAssassin 3.2.5 (2008-06-10) on sa.int.altlinux.org
 X-Spam-Level: 
 X-Spam-Status: No, score=-2.1 required=5.0 tests=AWL,BAYES_00,SPF_NEUTRAL
 	autolearn=no version=3.2.5
-Message-ID: <49344838.5060601@gmail.com>
-Date: Mon, 01 Dec 2008 23:25:28 +0300
+Message-ID: <49344920.4020700@gmail.com>
+Date: Mon, 01 Dec 2008 23:29:20 +0300
 From: Alexey Gladkov <gladkov.alexey@gmail.com>
 User-Agent: Mozilla/5.0 (X11; U; Linux i686; ru;
 	rv:1.8.1.18) Gecko/20081124 Thunderbird/2.0.0.18 Mnenhy/0.7.5.0
 MIME-Version: 1.0
-To: Linux console tools development discussion <kbd@lists.altlinux.org>
-References: <49306EB9.7030909@gmail.com>
-In-Reply-To: <49306EB9.7030909@gmail.com>
+To: kbd <kbd@lists.altlinux.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 Subject: [kbd] [ANNOUNCE] kbd-1.15 (stable)
@@ -27,9 +25,9 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
 	<mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Mon, 01 Dec 2008 20:25:36 -0000
+X-List-Received-Date: Mon, 01 Dec 2008 20:29:26 -0000
 
-kbd 1.15-rc2 Release Notes
+kbd 1.15 Release Notes
 =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
 =3D
 
@@ -79,6 +77,7 @@ o Unimaps:
 
 --=20
 Rgrds, legion
+
 
 
 
