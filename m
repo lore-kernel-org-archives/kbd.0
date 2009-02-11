@@ -1,22 +1,22 @@
-Return-Path: <herton@mandriva.com.br>
+Return-Path: <gladkov.alexey@gmail.com>
 X-Spam-Checker-Version: SpamAssassin 3.2.5 (2008-06-10) on sa.int.altlinux.org
 X-Spam-Level: 
-X-Spam-Status: No, score=-3.4 required=5.0 tests=AWL,BAYES_00,SPF_HELO_PASS
-	autolearn=ham version=3.2.5
-X-Virus-Scanned: amavisd-new at conectiva.com.br
-From: Herton Ronaldo Krzesinski <herton@mandriva.com.br>
-Organization: Mandriva
-To: kbd@lists.altlinux.org
-Date: Tue, 10 Feb 2009 11:31:55 -0200
-User-Agent: KMail/1.11.0 (Linux/2.6.28.3-desktop-1mnb; KDE/4.2.0; i686; ; )
+X-Spam-Status: No, score=-1.9 required=5.0 tests=BAYES_00,SPF_NEUTRAL
+	autolearn=no version=3.2.5
+Message-ID: <4993466B.9090804@gmail.com>
+Date: Thu, 12 Feb 2009 00:43:07 +0300
+From: Alexey Gladkov <gladkov.alexey@gmail.com>
+User-Agent: Mozilla/5.0 (X11; U; Linux i686; ru;
+	rv:1.8.1.18) Gecko/20081202 Thunderbird/2.0.0.18 Mnenhy/0.7.5.0
 MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="us-ascii"
+To: Linux console tools development discussion <kbd@lists.altlinux.org>
+References: <200902101131.56180.herton@mandriva.com.br>
+In-Reply-To: <200902101131.56180.herton@mandriva.com.br>
+X-Enigmail-Version: 0.95.7
+Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-Message-Id: <200902101131.56180.herton@mandriva.com.br>
-Subject: [kbd] [PATCH] Fix errors when building with -Werror=format-security
-	gcc option
+Subject: Re: [kbd] [PATCH] Fix errors when building with
+ -Werror=format-security gcc option
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.10b3
 Precedence: list
@@ -29,72 +29,14 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
 	<mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Tue, 10 Feb 2009 13:49:19 -0000
+X-List-Received-Date: Wed, 11 Feb 2009 21:43:21 -0000
 
-Signed-off-by: Herton Ronaldo Krzesinski <herton@mandriva.com.br>
----
- src/ksyms.c           |    2 +-
- src/setfont.c         |    2 +-
- src/setmetamode.c     |    2 +-
- src/showconsolefont.c |    4 ++--
- 4 files changed, 5 insertions(+), 5 deletions(-)
+Herton Ronaldo Krzesinski wrote:
+> Signed-off-by: Herton Ronaldo Krzesinski <herton@mandriva.com.br>
 
-diff --git a/src/ksyms.c b/src/ksyms.c
-index a322f70..35fed29 100644
---- a/src/ksyms.c
-+++ b/src/ksyms.c
-@@ -1662,7 +1662,7 @@ list_charsets(FILE *f) {
- 			if(!strncmp(charsets[i].charset, mm[j], lth)) {
- 				if(ct++)
- 					fprintf(f, ",");
--				fprintf(f, charsets[i].charset+lth);
-+				fprintf(f, "%s", charsets[i].charset+lth);
- 			}
- 		}
- 		fprintf(f, "}");
-diff --git a/src/setfont.c b/src/setfont.c
-index af3805a..b979cb7 100644
---- a/src/setfont.c
-+++ b/src/setfont.c
-@@ -725,7 +725,7 @@ saveoldfontplusunicodemap(int fd, char *Ofil) {
- static void
- send_escseq(int fd, char *seq, int n) {
- 	if (write(fd, seq, n) != n)  /* maybe fd is read-only */
--		printf(seq);
-+		printf("%s", seq);
- }
- 
- void
-diff --git a/src/setmetamode.c b/src/setmetamode.c
-index 4b4aab2..ecbaaa3 100644
---- a/src/setmetamode.c
-+++ b/src/setmetamode.c
-@@ -41,7 +41,7 @@ report(int meta) {
-       default:
- 	s = _("Strange mode for Meta key?\n");
-     }
--    printf(s);
-+    printf("%s", s);
- }
- 
- struct meta {
-diff --git a/src/showconsolefont.c b/src/showconsolefont.c
-index 091bc3b..1ccb81b 100644
---- a/src/showconsolefont.c
-+++ b/src/showconsolefont.c
-@@ -188,9 +188,9 @@ main (int argc, char **argv) {
- 		printf("    ");
- 		for(j=0; j < cols && i+j*rows < n; j++) {
- 			putchar(BASE + (i%nr)*cols+j);
--			printf(sep);
-+			printf("%s", sep);
- 			if (j%8 == 7)
--				printf(sep);
-+				printf("%s", sep);
- 		}
- 		putchar('\n');
- 		if (i%8 == 7)
+Applied, thanks!
+
 -- 
-1.6.1.3
+Rgrds, legion
 
 
