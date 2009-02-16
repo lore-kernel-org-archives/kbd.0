@@ -1,37 +1,26 @@
-Return-Path: <edimitro@tee.gr>
+Return-Path: <matthew@linuxfromscratch.org>
 X-Spam-Checker-Version: SpamAssassin 3.2.5 (2008-06-10) on sa.int.altlinux.org
 X-Spam-Level: 
-X-Spam-Status: No, score=-2.6 required=5.0 tests=BAYES_00,SPF_PASS
-	autolearn=ham version=3.2.5
-X-DKIM: Sendmail DKIM Filter v2.6.0 relay2.tee.gr n1CFrdWF027395
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tee.gr; s=test;
-	t=1234454019; bh=wt5JETJ1cNe249USpwp8wqN1iliEGKdOV6CkfU6y8cc=;
-	h=From:Reply-To:To:Subject:Date:References:In-Reply-To:MIME-Version:
-	Content-Type:Message-Id; b=BIwgo3S172Ybj9F6OT0V77lzg7PlzfwA+gRWPrg
-	sh+cxXcTSlkBrArOhfEFXLEdPvAp5nuHyafmAHEiNlp0dsHaKH85COrqq+uPJP4yNvM
-	/D68GY+gysq59SpdQxLF0zJN3slZJnjIjh4vlcA7R+ef0t58vwMj6ouK9GF6tprOs=
-From: Lefteris Dimitroulakis <edimitro@tee.gr>
-To: Linux console tools development discussion <kbd@lists.altlinux.org>
-Date: Thu, 12 Feb 2009 18:12:56 +0200
-User-Agent: KMail/1.9.9
-References: <d0239282eabaf6acc990ed5b73297d1d@quantum.linuxfromscratch.org>
-	<49934E92.9080805@gmail.com>
-In-Reply-To: <49934E92.9080805@gmail.com>
+X-Spam-Status: No, score=-2.8 required=5.0 tests=AWL,BAYES_00,
+	RCVD_IN_DNSWL_LOW autolearn=ham version=3.2.5
 MIME-Version: 1.0
-Content-Type: Multipart/Mixed;
-  boundary="Boundary-00=_IqElJy9pYugGn1Y"
-Message-Id: <200902121812.56579.edimitro@tee.gr>
-Received-SPF: Pass (client IP white listed); receiver=relay2.tee.gr;
-	client-ip=212.70.209.97; envelope-from=<edimitro@tee.gr>
-Received-SPF: Pass (client IP white listed); receiver=relay2.tee.gr;
-	client-ip=212.70.209.97; helo=
-X-Scanned-By: MIMEDefang 2.64 on 212.70.194.241
+Date: Mon, 16 Feb 2009 16:50:43 -0700
+From: Matthew Burgess <matthew@linuxfromscratch.org>
+To: edimitro@tee.gr
+In-Reply-To: <200902121900.03293.edimitro@tee.gr>
+References: <200902121900.03293.edimitro@tee.gr>
+Message-ID: <9f4dcca5e71f960b98653ae5380e647d@quantum.linuxfromscratch.org>
+X-Sender: matthew@linuxfromscratch.org
+User-Agent: RoundCube Webmail/0.1b
+Content-Type: multipart/mixed;
+	boundary="=_9f19a9b6cc1f7b957bbce63d14a9d212"
+X-Mailman-Approved-At: Tue, 17 Feb 2009 02:55:47 +0300
+Cc: kbd@lists.altlinux.org
 Subject: Re: [kbd] kbd-1.15 lat1-16 font issues with groff-1.20.1
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.10b3
 Precedence: list
-Reply-To: edimitro@tee.gr,
-	Linux console tools development discussion <kbd@lists.altlinux.org>
+Reply-To: Linux console tools development discussion <kbd@lists.altlinux.org>
 List-Id: Linux console tools development discussion <kbd.lists.altlinux.org>
 List-Unsubscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
 	<mailto:kbd-request@lists.altlinux.org?subject=unsubscribe>
@@ -40,98 +29,69 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
 	<mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Thu, 12 Feb 2009 16:00:45 -0000
+X-List-Received-Date: Mon, 16 Feb 2009 23:51:03 -0000
 
---Boundary-00=_IqElJy9pYugGn1Y
-Content-Type: text/plain;
-  charset="utf-8"
+--=_9f19a9b6cc1f7b957bbce63d14a9d212
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 8bit
-Content-Disposition: inline
 
-Στις Thursday 12 February 2009 00:17:54 ο/η Alexey Gladkov έγραψε:
-> Matthew Burgess wrote:
-> > Hi Alexey,
-> > 
-> > I'm viewing man pages using a combination of groff-1.20.1 and the lat1-16
-> > font from kbd-1.15.  You can see the results of this at
-> > http://www.linuxfromscratch.org/~matthew/test-results/preconv.en_utf8.jpg.
-> > 
-> > As you can see, the line-break character (U+2010) isn't displayed correctly.
-> > 
-> > We used to workaround this with previous versions of Groff by substituting
-> > U+2010, U+2212 to U+002D (minus sign).  See
-> 
-> It seems that these characters are not mapped at all. At least the U+2010.
-> 
-> > http://www.linuxfromscratch.org/lfs/view/6.4/chapter06/groff.html.  Due to
-> > a change in Groff, that substitution no longer applies.
-> > 
-> > Is it possible to map those characters like that in the lat1-16 font itself?
-> > That way, if there happen to be any other programs that output the
-> > problematic characters, they'll display correctly without any further changes.
-> > 
-> > If so, how might we go about this, and is this suitable for the upstream
-> > Kbd package sources?
-> 
-> I think we can map this characters if they not mapped at all.
-> 
-I don't see any problem so I am attaching newlat1-16.psfu with new mappings
-U+2010, U+2012, U+2013 and U+2212 to U+002d.
+On Thu, 12 Feb 2009 19:00:03 +0200, Lefteris Dimitroulakis <edimitro@tee.gr> wrote:
 
-If someone wish to play with and change mappings here it is:
+> I don't see any problem so I am attaching newlat1-16.psfu with new
+> mappings U+2010, U+2012, U+2013 and U+2212 to U+002d.
 
-$psfgettable lat1-16.psfu > table.txt
+For some reason, your newlat1-16.psfu didn't work for me (setfont
+complained of bad input file size, psfgettable complained of bad magic
+number).  I suspect this was just a download issue.  I followed your other
+instructions and have managed to get it working with the font file (also at
+http://www.linuxfromscratch.org/~matthew/lat1-16.psfu.gz).
 
-Editing table.txt ---> newtable.txt with our preferences and then
+Alexey, is that file suitable for inclusion in kbd, or do you want a patch against
+the 'psfgettable' for lat1-16?
 
-$psfaddtable lat1-16.psfu newtable.txt newlat1-16.psfu.
+Thanks for you help!
 
-cheers
-Lefteris
-
-
---Boundary-00=_IqElJy9pYugGn1Y
-Content-Type: application/x-gzip;
-  name="newlat1-16.psfu.gz"
+Matt.
+--=_9f19a9b6cc1f7b957bbce63d14a9d212
 Content-Transfer-Encoding: base64
-Content-Disposition: attachment;
-	filename="newlat1-16.psfu.gz"
+Content-Type: application/x-gzip; name="lat1-16.psfu.gz"
+Content-Disposition: attachment; filename="lat1-16.psfu.gz"
 
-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
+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
+--=_9f19a9b6cc1f7b957bbce63d14a9d212--
 
---Boundary-00=_IqElJy9pYugGn1Y--
 
