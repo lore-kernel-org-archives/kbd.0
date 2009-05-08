@@ -1,20 +1,21 @@
-Return-Path: <michi@uiae.at>
+Return-Path: <gladkov.alexey@gmail.com>
 X-Spam-Checker-Version: SpamAssassin 3.2.5 (2008-06-10) on sa.int.altlinux.org
 X-Spam-Level: 
-X-Spam-Status: No, score=-2.6 required=5.0 tests=BAYES_00 autolearn=ham
-	version=3.2.5
-Date: Wed, 6 May 2009 21:06:08 +0200
-From: Michael Schutte <michi@uiae.at>
-To: kbd@lists.altlinux.org
-Message-ID: <20090506190608.GA4840@graeme>
-Mail-Followup-To: kbd@lists.altlinux.org
+X-Spam-Status: No, score=-2.1 required=5.0 tests=AWL,BAYES_00,SPF_NEUTRAL
+	autolearn=no version=3.2.5
+Message-ID: <4A041060.5000604@gmail.com>
+Date: Fri, 08 May 2009 14:58:40 +0400
+From: Alexey Gladkov <gladkov.alexey@gmail.com>
+User-Agent: Mozilla/5.0 (X11; U; Linux i686; ru;
+	rv:1.8.1.18) Gecko/20081202 Thunderbird/2.0.0.18 Mnenhy/0.7.5.0
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha1;
-	protocol="application/pgp-signature"; boundary="ibTvN161/egqYuK8"
-Content-Disposition: inline
-Jabber-ID: schm@yne.at
-User-Agent: Mutt/1.5.17 (2007-11-01)
-Subject: [kbd] Pull request for auto-convert-keymaps
+To: Linux console tools development discussion <kbd@lists.altlinux.org>
+References: <20090506190608.GA4840@graeme>
+In-Reply-To: <20090506190608.GA4840@graeme>
+X-Enigmail-Version: 0.96a
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+Subject: Re: [kbd] Pull request for auto-convert-keymaps
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
 Precedence: list
@@ -27,47 +28,53 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
 	<mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Wed, 06 May 2009 19:06:32 -0000
+X-List-Received-Date: Fri, 08 May 2009 10:59:33 -0000
 
+On 06.05.2009 23:06, Michael Schutte wrote:
+> Hey,
+> 
+> May I ask you to
+> 
+>     git pull git://git.debian.org/pkg-kbd/kbd.git auto-convert-keymaps
+> 
+> into your auto-convert-keymaps branch?  This is the one-line log:
+> 
+>     5aa247b Regenerate analyze.c and loadkeys.c
+>     18eadfe Support Unicode compose tables
+>     b9f77f5 Support bidirectional conversion of keysyms
 
---ibTvN161/egqYuK8
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
++/* Directions for converting keysyms */
++#define TO_AUTO (-1)           /* use prefer_unicode */
++#define TO_8BIT 0
++#define TO_UNICODE 1
+...
++       else if (direction == (code >= 0x1000))
++               result = code;          /* no conversion necessary */
++       else if (code < 0x80)
++               result = direction ? (code ^ 0xf000) : code;
++       else if ((code ^ 0xf000) < 0x80)
++               result = direction ? code : (code ^ 0xf000);
 
-Hey,
+I almost broke the brain by reading it. You call convert_code() with
+TO_{AUTO,8BIT,UNICODE} , but you do not using these definition in this
+function.
 
-May I ask you to
+>     68cbd1c Fix two problems with the keymap auto-conversion patch
 
-    git pull git://git.debian.org/pkg-kbd/kbd.git auto-convert-keymaps
+@@ -1695,6 +1696,8 @@ set_charset(const char *charset) {
+                                if(p->name[0])
+                                        syms[0].table[i] = p->name;
+                        }
++                       if (chosen_charset)
++                               free(chosen_charset);
+                        chosen_charset = strdup(charset);
+                        return 0;
+                }
 
-into your auto-convert-keymaps branch?  This is the one-line log:
+You fixed memory leak, but still have not released memory in all the
+programs that use set_charset().
 
-    5aa247b Regenerate analyze.c and loadkeys.c
-    18eadfe Support Unicode compose tables
-    b9f77f5 Support bidirectional conversion of keysyms
-    68cbd1c Fix two problems with the keymap auto-conversion patch
+-- 
+Rgrds, legion
 
-Cheers,
---=20
-Michael Schutte <michi@uiae.at>
-
---ibTvN161/egqYuK8
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: Digital signature
-Content-Disposition: inline
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.9 (GNU/Linux)
-
-iQEcBAEBAgAGBQJKAd+bAAoJEPPkEi8djCYai+0IAIQYba9Qs5mbpbRfPgtyvJUq
-ZTvsjBws2nY1TUKKp98JQ2pYtuIpNfqfVtsFjc1CurokaW7Gkf+2mlhzyi4qxPG4
-0n94O1Ed+AcSmwuM25RlgW+Zmup+YyDP6nblPMD9vfNaFJ4nBAoWHKznuAIBI/SQ
-7Sj+T9ZjQJ/ZJrcsgsTO3kDuh0+FmKWlxX1b5d1eXTtxeE5BXSd94Z/HkV0qw9IV
-RSPku7nr+mpUy0NkgETdD0KlWfxRA5J49qxkQk1JrEq9vc8BNXox4dy3SudV2wsZ
-dGV5FeiBzg9cBwuaOw3c86IMu30S2m7F7HYbCqQ0l+URvtJ8f9sR6zuBp1mi2KI=
-=2VsM
------END PGP SIGNATURE-----
-
---ibTvN161/egqYuK8--
 
