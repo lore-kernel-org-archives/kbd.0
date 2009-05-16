@@ -3,21 +3,24 @@ X-Spam-Checker-Version: SpamAssassin 3.2.5 (2008-06-10) on sa.int.altlinux.org
 X-Spam-Level: 
 X-Spam-Status: No, score=-2.6 required=5.0 tests=BAYES_00 autolearn=ham
 	version=3.2.5
-Date: Sat, 9 May 2009 19:57:50 +0200
+Date: Sat, 16 May 2009 21:15:25 +0200
 From: Michael Schutte <michi@uiae.at>
-To: Linux console tools development discussion <kbd@lists.altlinux.org>
-Message-ID: <20090509175750.GA4812@graeme>
-Mail-Followup-To: Linux console tools development discussion
-	<kbd@lists.altlinux.org>
-References: <20090506190608.GA4840@graeme> <4A041060.5000604@gmail.com>
+To: kbd@lists.altlinux.org
+Message-ID: <20090516191525.GA23674@graeme>
+Mail-Followup-To: kbd@lists.altlinux.org, 528357@bugs.debian.org,
+	Jakub Wilk <ubanus@users.sf.net>
+References: <20090512115626.GA7660@cavendish.icomputing.pl>
+	<20090516155022.GA10925@graeme>
+	<20090516162709.GA3212@cavendish.icomputing.pl>
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha1;
-	protocol="application/pgp-signature"; boundary="huq684BweRXVnRxX"
+	protocol="application/pgp-signature"; boundary="HcAYCG3uE/tztfnV"
 Content-Disposition: inline
-In-Reply-To: <4A041060.5000604@gmail.com>
+In-Reply-To: <20090516162709.GA3212@cavendish.icomputing.pl>
 Jabber-ID: schm@yne.at
 User-Agent: Mutt/1.5.17 (2007-11-01)
-Subject: Re: [kbd] Pull request for auto-convert-keymaps
+Cc: Jakub Wilk <ubanus@users.sf.net>, 528357@bugs.debian.org
+Subject: Re: [kbd] Bug#528357: /usr/bin/showconsolefont: produces garbage
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
 Precedence: list
@@ -30,62 +33,49 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
 	<mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Sat, 09 May 2009 17:58:10 -0000
+X-List-Received-Date: Sat, 16 May 2009 19:15:47 -0000
 
 
---huq684BweRXVnRxX
+--HcAYCG3uE/tztfnV
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
-On Fri, May 08, 2009 at 02:58:40PM +0400, Alexey Gladkov wrote:
-> On 06.05.2009 23:06, Michael Schutte wrote:
-> >     b9f77f5 Support bidirectional conversion of keysyms
->=20
-> +/* Directions for converting keysyms */
-> +#define TO_AUTO (-1)           /* use prefer_unicode */
-> +#define TO_8BIT 0
-> +#define TO_UNICODE 1
-> ...
-> +       else if (direction =3D=3D (code >=3D 0x1000))
-> +               result =3D code;          /* no conversion necessary */
-> +       else if (code < 0x80)
-> +               result =3D direction ? (code ^ 0xf000) : code;
-> +       else if ((code ^ 0xf000) < 0x80)
-> +               result =3D direction ? code : (code ^ 0xf000);
->=20
-> I almost broke the brain by reading it. You call convert_code() with
-> TO_{AUTO,8BIT,UNICODE} , but you do not using these definition in this
-> function.
->=20
-> >     68cbd1c Fix two problems with the keymap auto-conversion patch
->=20
-> @@ -1695,6 +1696,8 @@ set_charset(const char *charset) {
->                                 if(p->name[0])
->                                         syms[0].table[i] =3D p->name;
->                         }
-> +                       if (chosen_charset)
-> +                               free(chosen_charset);
->                         chosen_charset =3D strdup(charset);
->                         return 0;
->                 }
->=20
-> You fixed memory leak, but still have not released memory in all the
-> programs that use set_charset().
+Hi Alexey,
 
-You=E2=80=99re right on both counts, of course :-)  I=E2=80=99ve added two =
-more commits
-to address this stuff.  URL and branch are still
+Somewhere between 2.6.26 and 2.6.29, a change in the Linux kernel has
+caused showconsolefont to print garbage instead of spaces.  A Debian
+user has provided these two screenshots in his bug report [1]:
 
-    git pull git://git.debian.org/pkg-kbd/kbd.git auto-convert-keymaps
+    http://bugs.debian.org/cgi-bin/bugreport.cgi?msg=3D15;filename=3Dshowco=
+nsolefont-lenny.png;att=3D1;bug=3D528357=09
+    http://bugs.debian.org/cgi-bin/bugreport.cgi?msg=3D5;filename=3Dshowcon=
+solefont-garbage.png;att=3D1;bug=3D528357
 
-If you spot any other problems, feel free to complain.
+[1] http://bugs.debian.org/528357
+
+This happens only when the console is in Unicode mode, which makes it
+quite clear that the space character becomes something different in each
+unimap showconsolefont switches to.  And indeed, if "\xef\x80\xa0"
+(which is the UTF-8 representation of U+F020, a straight-to-font space)
+is used instead of " ", everything is fine again for Unicode consoles;
+but, not surprisingly, this produces rubbish in XLATE mode.
+
+One way to solve this would be to check which mode the VT is in and then
+using the appropriate way to print spaces.  Another idea is forcibly
+switching the console to Unicode mode, dumping the font using UTF-8
+characters, and then reverting the mode change if necessary, but that
+would involve a near-complete rewrite of showconsolefont.c.  There might
+be better solutions, but I don=E2=80=99t even know which commit from
+linux-2.6.git introduces these problems.
+
+Perhaps I=E2=80=99m also missing something obvious.  Any comments?
 
 All the best,
 --=20
 Michael Schutte <michi@uiae.at>
 
---huq684BweRXVnRxX
+--HcAYCG3uE/tztfnV
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: Digital signature
 Content-Disposition: inline
@@ -93,14 +83,14 @@ Content-Disposition: inline
 -----BEGIN PGP SIGNATURE-----
 Version: GnuPG v1.4.9 (GNU/Linux)
 
-iQEcBAEBAgAGBQJKBcQWAAoJEPPkEi8djCYaDs0H/1dp386humR8UifGxKacNJOf
-1ddcnR8VBfVe/NCxVY4ZaPjIpbASknbFGatwZJI1gCixuj76lBo1Knqs19h3GMy+
-TpqVF/VACM5ePHqQcRdBBsmA11K+zoUeBv6RXzHifspxvpSQZ0bUcDQTTa/odGg9
-czSVQChf/vwfVn/RgOgEzBIdXtBbqzvx04od1vr1edTzJk41G/U76n4twsq9YhXT
-/pFO2BqXR8xbGyZHcrKfPtQgQGkoiZ1OnI/MAU7oVo3VOMVDSJh667cmE8hORFxz
-saeEfni5Jo6EqmFrnZ/8qUAPvI4xd17wXkdAbi4OgbuqGzfi62COT/GyfmuarHw=
-=Hm6k
+iQEcBAEBAgAGBQJKDxDIAAoJEPPkEi8djCYafeIH/Ri2tSDjMjspFxxQYaqJsSde
+C4PfuHAUsrGLkgR3g5mN8/v4jFvaVFla4KWRb+fBhc8AygR+W1WggBKrWL+3/PB2
+L1pTXywksA36Rgua4hHK0dvU7yul1UDabcSKqhV0NTFaPnvP33oNiV0i6myUhWwt
+6Sdupcz5jwjm2ljHF3D7iU3WpWp/zzW2kifAN11hYicPohjh9Kyd6mViHLlO/gTj
+77vb70UsErjkyWD1HNlbohG2KnksDoREAOTS3beUdAZn5aDr8KhRw+KhUGZk700X
+NpGBVq3PaiwjRA/WeXKxUx0XzWp0UEt4NMwereB/FsVmflWPVs83Yj1yXgWS9o0=
+=jTJO
 -----END PGP SIGNATURE-----
 
---huq684BweRXVnRxX--
+--HcAYCG3uE/tztfnV--
 
