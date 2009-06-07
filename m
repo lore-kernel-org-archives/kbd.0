@@ -1,20 +1,23 @@
-Return-Path: <michi@uiae.at>
+Return-Path: <gladkov.alexey@gmail.com>
 X-Spam-Checker-Version: SpamAssassin 3.2.5 (2008-06-10) on sa.int.altlinux.org
 X-Spam-Level: 
-X-Spam-Status: No, score=-2.6 required=5.0 tests=BAYES_00 autolearn=ham
-	version=3.2.5
-From: Michael Schutte <michi@uiae.at>
-To: kbd@lists.altlinux.org
-Date: Mon,  1 Jun 2009 11:21:05 +0200
-Message-Id: <1243848065-6509-2-git-send-email-michi@uiae.at>
-X-Mailer: git-send-email 1.6.3.1
-In-Reply-To: <1243848065-6509-1-git-send-email-michi@uiae.at>
-References: <1243848065-6509-1-git-send-email-michi@uiae.at>
+X-Spam-Status: No, score=-1.9 required=5.0 tests=BAYES_00,SPF_NEUTRAL
+	autolearn=no version=3.2.5
+Message-ID: <4A2C2802.1000300@gmail.com>
+Date: Mon, 08 Jun 2009 00:50:10 +0400
+From: Alexey Gladkov <gladkov.alexey@gmail.com>
+User-Agent: Mozilla/5.0 (X11; U; Linux i686; ru;
+	rv:1.8.1.18) Gecko/20081202 Thunderbird/2.0.0.18 Mnenhy/0.7.5.0
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
-Subject: [kbd] =?utf-8?b?W1BBVENIXSBkdW1wa2V5czogVXNlIFUr4oCmIGluIOKAnGNv?=
-	=?utf-8?q?mpose=E2=80=9D_lines_if_KDGKBDIACRUC_is_available?=
+To: kbd@lists.altlinux.org
+References: <1243848065-6509-1-git-send-email-michi@uiae.at>
+In-Reply-To: <1243848065-6509-1-git-send-email-michi@uiae.at>
+X-Enigmail-Version: 0.96a
+Content-Type: text/plain; charset=windows-1252
+Content-Transfer-Encoding: 7bit
+Subject: Re: [kbd]
+ =?windows-1252?q?=5BPATCH=5D_Add_documentation_for_loadkeys?=
+ =?windows-1252?q?=92s_-q_option_to_loadkeys=2Ey?=
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
 Precedence: list
@@ -27,32 +30,15 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
 	<mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Mon, 01 Jun 2009 09:21:27 -0000
+X-List-Received-Date: Sun, 07 Jun 2009 20:51:46 -0000
 
-This makes dumpkeys | loadkeys idempotent even if no “-c charset” option
-is used with dumpkeys.
+01.06.2009 13:21, Michael Schutte wrote:
+> 86d0ca1 only altered loadkeys.c.  Subsequent modifications to the yacc
+> source file loadkeys.y made this change disappear again.
 
-Signed-off-by: Michael Schutte <michi@uiae.at>
----
- src/dumpkeys.c |    4 +---
- 1 files changed, 1 insertions(+), 3 deletions(-)
+Applied, thanks!
 
-diff --git a/src/dumpkeys.c b/src/dumpkeys.c
-index 30900a5..326ec37 100644
---- a/src/dumpkeys.c
-+++ b/src/dumpkeys.c
-@@ -249,9 +249,7 @@ dump_diacs(void) {
- 		outchar(kd.kbdiacruc[i].diacr & 0xff);
- 		printf(" ");
- 		outchar(kd.kbdiacruc[i].base & 0xff);
--		printf(" to ");
--		outchar(convert_code(kd.kbdiacruc[i].result ^ 0xf000, TO_8BIT));
--		printf("\n");
-+		printf(" to U+%04x\n", kd.kbdiacruc[i].result);
- 	}
- #else
- 	for (i = 0; i < kd.kb_cnt; i++) {
 -- 
-1.6.2.4
+Rgrds, legion
 
 
