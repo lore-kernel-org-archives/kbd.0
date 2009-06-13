@@ -3,20 +3,21 @@ X-Spam-Checker-Version: SpamAssassin 3.2.5 (2008-06-10) on sa.int.altlinux.org
 X-Spam-Level: 
 X-Spam-Status: No, score=-1.9 required=5.0 tests=BAYES_00,SPF_NEUTRAL
 	autolearn=no version=3.2.5
-Message-ID: <4A338BBB.1040500@gmail.com>
-Date: Sat, 13 Jun 2009 15:21:31 +0400
+Message-ID: <4A338BDB.1080007@gmail.com>
+Date: Sat, 13 Jun 2009 15:22:03 +0400
 From: Alexey Gladkov <gladkov.alexey@gmail.com>
 User-Agent: Mozilla/5.0 (X11; U; Linux i686; ru;
 	rv:1.8.1.18) Gecko/20081202 Thunderbird/2.0.0.18 Mnenhy/0.7.5.0
 MIME-Version: 1.0
 To: kbd@lists.altlinux.org
-References: <1244745505-29716-1-git-send-email-michi@uiae.at>
-In-Reply-To: <1244745505-29716-1-git-send-email-michi@uiae.at>
+References: <1244745497-29676-1-git-send-email-michi@uiae.at>
+In-Reply-To: <1244745497-29676-1-git-send-email-michi@uiae.at>
 X-Enigmail-Version: 0.96a
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Subject: Re: [kbd] [PATCH 2/2] Update setkeycodes manpage information about
- hardwired	keycodes
+Subject: Re: [kbd]
+ =?utf-8?b?W1BBVENIIDEvMl0gUmVwbGFjZSDigJwt4oCdIGJ5IOKAnFwt?=
+ =?utf-8?q?=E2=80=9D_in_some_manpages_when_options_are_mentioned?=
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
 Precedence: list
@@ -29,15 +30,15 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
 	<mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Sat, 13 Jun 2009 11:23:09 -0000
+X-List-Received-Date: Sat, 13 Jun 2009 11:23:50 -0000
 
 11.06.2009 22:38, Michael Schutte wrote:
-> At least newer kernels don’t use hardwired scancode-keycode mappings.
-> Rephrase the affected part of the setkeycodes(8) manpage.
+> “-” is treated as a hyphen (U+2010) by groff.  “\-” is the intended
+> ASCII minus sign.
 > 
 > Signed-off-by: Michael Schutte <michi@uiae.at>
 
-Thanks! Applied.
+Thanks!
 
 -- 
 Rgrds, legion
