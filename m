@@ -1,14 +1,21 @@
-Return-Path: <michi@uiae.at>
+Return-Path: <gladkov.alexey@gmail.com>
 X-Spam-Checker-Version: SpamAssassin 3.2.5 (2008-06-10) on sa.int.altlinux.org
 X-Spam-Level: 
-X-Spam-Status: No, score=-2.6 required=5.0 tests=BAYES_00 autolearn=ham
-	version=3.2.5
-From: Michael Schutte <michi@uiae.at>
+X-Spam-Status: No, score=-1.9 required=5.0 tests=BAYES_00,SPF_NEUTRAL
+	autolearn=no version=3.2.5
+Message-ID: <4A413549.5020402@gmail.com>
+Date: Wed, 24 Jun 2009 00:04:25 +0400
+From: Alexey Gladkov <gladkov.alexey@gmail.com>
+User-Agent: Mozilla/5.0 (X11; U; Linux i686; ru;
+	rv:1.8.1.18) Gecko/20081202 Thunderbird/2.0.0.18 Mnenhy/0.7.5.0
+MIME-Version: 1.0
 To: kbd@lists.altlinux.org
-Date: Wed, 17 Jun 2009 20:05:08 +0200
-Message-Id: <1245261908-9736-1-git-send-email-michi@uiae.at>
-X-Mailer: git-send-email 1.6.3.1
-Subject: [kbd] [PATCH] Add support for Brl_dot9 and Brl_dot10
+References: <1245261908-9736-1-git-send-email-michi@uiae.at>
+In-Reply-To: <1245261908-9736-1-git-send-email-michi@uiae.at>
+X-Enigmail-Version: 0.96a
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+Subject: Re: [kbd] [PATCH] Add support for Brl_dot9 and Brl_dot10
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
 Precedence: list
@@ -21,33 +28,18 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
 	<mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Wed, 17 Jun 2009 18:05:31 -0000
+X-List-Received-Date: Tue, 23 Jun 2009 20:06:35 -0000
 
-The keysyms have been supported by Linux kernels since 2.6.23.
+17.06.2009 22:05, Michael Schutte wrote:
+> The keysyms have been supported by Linux kernels since 2.6.23.
+> 
+> This patch was submitted by Samuel Thibault <sthibault@debian.org>.
+> 
+> Signed-off-by: Michael Schutte <michi@uiae.at>
 
-This patch was submitted by Samuel Thibault <sthibault@debian.org>.
+Thanks! Applied.
 
-Signed-off-by: Michael Schutte <michi@uiae.at>
----
- src/ksyms.c |    4 +++-
- 1 files changed, 3 insertions(+), 1 deletions(-)
-
-diff --git a/src/ksyms.c b/src/ksyms.c
-index a322f70..3b9dd78 100644
---- a/src/ksyms.c
-+++ b/src/ksyms.c
-@@ -1511,7 +1511,9 @@ static const char *brl_syms[] = {
- 	"Brl_dot5",
- 	"Brl_dot6",
- 	"Brl_dot7",
--	"Brl_dot8"
-+	"Brl_dot8",
-+	"Brl_dot9",
-+	"Brl_dot10"
- };
- 
- #define E(x) { x, sizeof(x) / sizeof(x[0]) }
 -- 
-1.6.3.1
+Rgrds, legion
 
 
