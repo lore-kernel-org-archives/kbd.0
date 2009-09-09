@@ -1,26 +1,19 @@
-Return-Path: <sndirsch@suse.de>
+Return-Path: <gladkov.alexey@gmail.com>
 X-Spam-Checker-Version: SpamAssassin 3.2.5 (2008-06-10) on sa.int.altlinux.org
 X-Spam-Level: 
-X-Spam-Status: No, score=-6.6 required=5.0 tests=AWL, BAYES_00,
-	RCVD_IN_DNSWL_HI autolearn=ham version=3.2.5
-Date: Tue, 8 Sep 2009 20:59:00 +0200
-From: Stefan Dirsch <sndirsch@suse.de>
-To: Victor Ibragimov <victor.ibragimov@gmail.com>
-Message-ID: <20090908185900.GA4958@suse.de>
-References: <shab1cjlpz.fsf@frechet.suse.de>
-	<200909041150.21328.jsuchome@suse.cz> <4AA0FE15.6040103@gmail.com>
-	<200909041411.57170.jsuchome@suse.cz> <4AA11525.3050509@gmail.com>
-	<4AA1195F.8090904@suse.cz> <4AA6956D.4050907@gmail.com>
+X-Spam-Status: No, score=-1.9 required=5.0 tests=BAYES_00,SPF_NEUTRAL
+	autolearn=no version=3.2.5
+Message-ID: <4AA8071D.3050105@gmail.com>
+Date: Wed, 09 Sep 2009 23:50:53 +0400
+From: Alexey Gladkov <gladkov.alexey@gmail.com>
+User-Agent: Mozilla/5.0 (X11; U; Linux i686; ru;
+	rv:1.8.1.18) Gecko/20081202 Thunderbird/2.0.0.18 Mnenhy/0.7.5.0
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-15
-Content-Disposition: inline
+To: kbd <kbd@lists.altlinux.org>
+X-Enigmail-Version: 0.97a
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <4AA6956D.4050907@gmail.com>
-User-Agent: Mutt/1.5.20 (2009-06-14)
-X-Mailman-Approved-At: Wed, 09 Sep 2009 19:31:03 +0000
-Cc: Michal Marek <mmarek@suse.cz>, Karl Eichwalder <ke@suse.de>,
-	=?utf-8?B?SmnFmcOt?= Suchomel <jsuchome@suse.cz>, kbd@lists.altlinux.org
-Subject: Re: [kbd] Tajik Keymap for OpenSUSE: NEW QWERTY LAYOUT
+Subject: [kbd] 1.15.1 schedule
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
 Precedence: list
@@ -33,33 +26,69 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
 	<mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Tue, 08 Sep 2009 18:59:19 -0000
+X-List-Received-Date: Wed, 09 Sep 2009 19:55:23 -0000
 
-On Tue, Sep 08, 2009 at 10:33:33PM +0500, Victor Ibragimov wrote:
-> To whom it may concern,
-> 
-> Could you please add Tajik (tj) keymap into the system.
+Greetings!
 
-It's already in xkeyboard-config.
+I think it's time to make a new release and try new auto-convert
+feature and other serious changes.
 
-> Though that would be nice if somebody check the correctness of Tajik
-> keymap regarding the picture of this URL:
-> http://www.kde.tj/uploads/Tajik-Standard-Keyboard.jpg
-> 
-> Or how tj keymap can be tested locally?
+1.15.1 schedule:
 
-In an Xsession run 'setxkbmap tj' to verify.
+    12 Sep 2009: 1.15.1-rc1
+    18 Sep 2009: 1.15.1-rc2 (strings freeze, po/*.po > TP.org)
+    24 Sep 2009: 1.15.1
 
-Best regards,
-Stefan
+Git repository:
 
-Public Key available
-------------------------------------------------------
-Stefan Dirsch (Res. & Dev.)   SUSE LINUX Products GmbH
-Tel: 0911-740 53 0            Maxfeldstra�e 5
-FAX: 0911-740 53 479          D-90409 N�rnberg
-http://www.suse.de            Germany 
------------------------------------------------------------------
-SUSE LINUX Products GmbH, GF: Markus Rex, HRB 16746 (AG N�rnberg)
------------------------------------------------------------------
+http://git.altlinux.org/people/legion/packages/kbd.git
+
+Here is a list of changes which are proposed for 1.15.1 :
+
+Alexey Gladkov (18):
+      Remove kbio.h include
+      [keymaps] Use -n option for gzip command
+      [BUILD] Fix build warnings
+      Fix format error
+      Update analyze.c
+      Update .gitignore
+      [keymaps] bg_pho-utf8 keycode 38 assignment fix
+      [consolefonts] Add U+2010, U+2012, U+2013, U+2018, U+2019,
+      U+2212 to the embedded character table
+      loadkeys: Document -q option
+      Regenerate loadkeys.c
+      [keymaps] Add Kirghiz keymap
+      Rename kir_alt_sh-UTF-8.map -> ky_alt_sh-UTF-8.map
+      [BUILD] klibc port
+      [keymaps] Add keymap for Colemak
+      [keymaps] Add keymap for German Intel based Macs
+      [keymaps] Add UK keymap for the Sun Type-6 keyboard
+      [keymaps] Add French keymap Dvorak
+      [BUILD] Fix problems at cross-compiling
+
+Herton Ronaldo Krzesinski (1):
+      Fix errors when building with -Werror=format-security gcc option
+
+Michael Schutte (16):
+      kbd_mode(1): Document the -C option
+      loadkeys: Auto-convert “traditional”/Unicode keysyms
+      Fix two problems with the keymap auto-conversion patch
+      Support bidirectional conversion of keysyms
+      Support Unicode compose tables
+      Regenerate analyze.c and loadkeys.c
+      Use static memory for chosen_charset
+      Clarify convert_code() and ksymtocode()
+      showconsolefont: Print adequate space chars
+      Add documentation for loadkeys’s -q option to loadkeys.y
+      dumpkeys: Use U+… in “compose” lines if KDGKBDIACRUC is
+      available
+      Replace “-” by “\-” in some manpages when options are mentioned
+      Update setkeycodes manpage information about hardwired keycodes
+      Add support for Brl_dot9 and Brl_dot10
+      Never handle plain ASCII characters as Unicode
+      Enable UNUMBERs in compose definitions
+
+-- 
+Rgrds, legion
+
 
