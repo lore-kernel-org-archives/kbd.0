@@ -1,19 +1,21 @@
 Return-Path: <gladkov.alexey@gmail.com>
 X-Spam-Checker-Version: SpamAssassin 3.2.5 (2008-06-10) on sa.int.altlinux.org
 X-Spam-Level: 
-X-Spam-Status: No, score=-2.1 required=5.0 tests=AWL,BAYES_00,SPF_NEUTRAL
+X-Spam-Status: No, score=-1.9 required=5.0 tests=BAYES_00,SPF_NEUTRAL
 	autolearn=no version=3.2.5
-Message-ID: <4AB76C76.6000607@gmail.com>
-Date: Mon, 21 Sep 2009 16:07:18 +0400
+Message-ID: <4AC13580.5040701@gmail.com>
+Date: Tue, 29 Sep 2009 02:15:28 +0400
 From: Alexey Gladkov <gladkov.alexey@gmail.com>
 User-Agent: Mozilla/5.0 (X11; U; Linux i686; ru;
 	rv:1.8.1.18) Gecko/20081202 Thunderbird/2.0.0.18 Mnenhy/0.7.5.0
 MIME-Version: 1.0
-To: Linux console tools development discussion <kbd@lists.altlinux.org>
+To: kbd@lists.altlinux.org
+References: <4AA8071D.3050105@gmail.com>
+In-Reply-To: <4AA8071D.3050105@gmail.com>
 X-Enigmail-Version: 0.97a
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-Subject: [kbd]  [ANNOUNCE] kbd-1.15.1-rc2
+Content-Transfer-Encoding: 7bit
+Subject: Re: [kbd] 1.15.1 schedule
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
 Precedence: list
@@ -26,44 +28,22 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
 	<mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Mon, 21 Sep 2009 12:12:12 -0000
+X-List-Received-Date: Mon, 28 Sep 2009 22:20:50 -0000
 
-kbd 1.15.1-rc2 Release Notes
-==========================
+On 09.09.2009 23:50, Alexey Gladkov wrote:
+> Greetings!
+> 
+> I think it's time to make a new release and try new auto-convert
+> feature and other serious changes.
+> 
+> 1.15.1 schedule:
+> 
+>     12 Sep 2009: 1.15.1-rc1
+>     18 Sep 2009: 1.15.1-rc2 (strings freeze, po/*.po > TP.org)
+>     24 Sep 2009: 1.15.1
 
-The kbd-1.15.1-rc2 is available at
-
-ftp://devel.altlinux.org/legion/kbd/
-
-Feedback and bug reports, as always, are welcomed.
-
-Changelog:
-----------
-
-o Build system:
-  - Add klibc support.
-  - Fix errors when building with -Werror=format-security
-    gcc option (Herton Ronaldo Krzesinski).
-  - Fix cross-compiling problems.
-
-o Programs:
-  - loadkeys: Auto-convert “traditional”/Unicode keysyms (Michael Schutte).
-  - loadkeys: Support bidirectional conversion of keysyms (Michael Schutte).
-  - loadkeys: Support Unicode compose tables (Michael Schutte).
-  - showconsolefont: Print adequate space chars (Michael Schutte).
-  - dumpkeys: Use U+… in “compose” lines if KDGKBDIACRUC is available (Michael Schutte).
-  - Add support for Brl_dot9 and Brl_dot10 (Michael Schutte).
-  - Never handle plain ASCII characters as Unicode (Michael Schutte).
-  - Enable UNUMBERs in compose definitions (Michael Schutte).
-
-o Keymaps:
-  - bg_pho-utf8 keycode 38 assignment fix.
-  - Add keymap for Colemak.
-  - Add keymap for German Intel based Macs.
-  - Add UK keymap for the Sun Type-6 keyboard.
-  - Add French keymap Dvorak.
-  - Add Kirghiz keymap.
-  - Add Tajik keymap.
+I have a some delay with translation. So, the release is postponed for
+a week.
 
 -- 
 Rgrds, legion
