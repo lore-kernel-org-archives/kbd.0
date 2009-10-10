@@ -1,19 +1,22 @@
-Return-Path: <gladkov.alexey@gmail.com>
+Return-Path: <g.esp@free.fr>
 X-Spam-Checker-Version: SpamAssassin 3.2.5 (2008-06-10) on sa.int.altlinux.org
 X-Spam-Level: 
-X-Spam-Status: No, score=-2.1 required=5.0 tests=AWL,BAYES_00,SPF_NEUTRAL
+X-Spam-Status: No, score=-2.9 required=5.0 tests=AWL,BAYES_00,WEIRD_PORT
 	autolearn=no version=3.2.5
-Message-ID: <4ACF541F.7070509@gmail.com>
-Date: Fri, 09 Oct 2009 19:17:51 +0400
-From: Alexey Gladkov <gladkov.alexey@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux i686; ru;
-	rv:1.8.1.18) Gecko/20081202 Thunderbird/2.0.0.18 Mnenhy/0.7.5.0
+Message-ID: <0b5101ca497b$5f177ba0$f9b5a8c0@pii350>
+From: "Gilles Espinasse" <g.esp@free.fr>
+To: <kbd@lists.altlinux.org>
+Date: Sat, 10 Oct 2009 09:29:15 +0200
 MIME-Version: 1.0
-To: Linux console tools development discussion <kbd@lists.altlinux.org>
-X-Enigmail-Version: 0.97a
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-Subject: [kbd] [ANNOUNCE] kbd-1.15.1 (stable)
+Content-Type: text/plain;
+	charset="iso-8859-1"
+Content-Transfer-Encoding: 7bit
+X-Priority: 3
+X-MSMail-Priority: Normal
+X-Mailer: Microsoft Outlook Express 6.00.2800.1983
+X-MimeOLE: Produced By Microsoft MimeOLE V6.00.2800.1983
+X-Mailman-Approved-At: Sat, 10 Oct 2009 20:28:10 +0000
+Subject: [kbd] kbd-1.15.1 missing configure
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
 Precedence: list
@@ -26,56 +29,19 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
 	<mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Fri, 09 Oct 2009 15:18:11 -0000
+X-List-Received-Date: Sat, 10 Oct 2009 07:36:53 -0000
 
-kbd 1.15.1 Release Notes
-==========================
+and trying to run autoconf produce
+configure.ac:6: error: possibly undefined macro: AM_INIT_AUTOMAKE
+      If this token and others are legitimate, please use m4_pattern_allow.
+      See the Autoconf documentation.
+configure.ac:16: error: possibly undefined macro: AM_PROG_CC_C_O
+configure.ac:54: error: possibly undefined macro: AM_CONDITIONAL
+make: *** [/usr/src/log_i486/02_base/kbd-1.15.1] Error 1
 
-The kbd-1.15.1 is available at
+[chroot-i486] root:/$ autoconf --version
+autoconf (GNU Autoconf) 2.64
+...
 
-ftp://ftp.kernel.org/pub/linux/utils/kbd/
-
-Fast links:
-
-ftp://ftp.kernel.org/pub/linux/utils/kbd/kbd-stable.lsm
-ftp://ftp.kernel.org/pub/linux/utils/kbd/kbd-stable.tar.gz
-
-Git repository:
-
-git://git.altlinux.org/people/legion/packages/kbd.git
-http://git.altlinux.org/people/legion/packages/kbd.git
-
-Feedback and bug reports, as always, are welcomed.
-
-Changelog:
-----------
-
-o Build system:
-  - Add klibc support.
-  - Fix errors when building with -Werror=format-security
-    gcc option (Herton Ronaldo Krzesinski).
-  - Fix cross-compiling problems.
-
-o Programs:
-  - loadkeys: Auto-convert “traditional”/Unicode keysyms (Michael Schutte).
-  - loadkeys: Support bidirectional conversion of keysyms (Michael Schutte).
-  - loadkeys: Support Unicode compose tables (Michael Schutte).
-  - showconsolefont: Print adequate space chars (Michael Schutte).
-  - dumpkeys: Use U+… in “compose” lines if KDGKBDIACRUC is available (Michael Schutte).
-  - Add support for Brl_dot9 and Brl_dot10 (Michael Schutte).
-  - Never handle plain ASCII characters as Unicode (Michael Schutte).
-  - Enable UNUMBERs in compose definitions (Michael Schutte).
-
-o Keymaps:
-  - bg_pho-utf8 keycode 38 assignment fix.
-  - Add keymap for Colemak.
-  - Add keymap for German Intel based Macs.
-  - Add UK keymap for the Sun Type-6 keyboard.
-  - Add French keymap Dvorak.
-  - Add Kirghiz keymap.
-  - Add Tajik keymap.
-
--- 
-Rgrds, legion
-
+Gilles
 
