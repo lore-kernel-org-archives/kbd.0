@@ -1,22 +1,20 @@
-Return-Path: <vapier@gentoo.org>
+Return-Path: <michi@uiae.at>
 X-Spam-Checker-Version: SpamAssassin 3.2.5 (2008-06-10) on sa.int.altlinux.org
 X-Spam-Level: 
-X-Spam-Status: No, score=-5.8 required=5.0 tests=AWL,BAYES_00,
-	RCVD_IN_DNSWL_MED,SPF_PASS,WEIRD_PORT autolearn=ham version=3.2.5
-From: Mike Frysinger <vapier@gentoo.org>
-Organization: wh0rd.org
+X-Spam-Status: No, score=-2.6 required=5.0 tests=BAYES_00 autolearn=ham
+	version=3.2.5
+Date: Sun, 15 Nov 2009 16:34:16 +0100
+From: Michael Schutte <michi@uiae.at>
 To: kbd@lists.altlinux.org
-Date: Sat, 10 Oct 2009 16:52:22 -0400
-User-Agent: KMail/1.12.1 (Linux/2.6.31; KDE/4.3.1; x86_64; ; )
-References: <0b5101ca497b$5f177ba0$f9b5a8c0@pii350>
-In-Reply-To: <0b5101ca497b$5f177ba0$f9b5a8c0@pii350>
+Message-ID: <20091115153416.GA7780@graeme>
+Mail-Followup-To: kbd@lists.altlinux.org
 MIME-Version: 1.0
-Content-Type: multipart/signed; boundary="nextPart6115055.tDtAbxbMjX";
-	protocol="application/pgp-signature"; micalg=pgp-sha1
-Content-Transfer-Encoding: 7bit
-Message-Id: <200910101652.23116.vapier@gentoo.org>
-Cc: Gilles Espinasse <g.esp@free.fr>
-Subject: Re: [kbd] kbd-1.15.1 missing configure
+Content-Type: multipart/signed; micalg=pgp-sha256;
+	protocol="application/pgp-signature"; boundary="2fHTh5uZTiUOsy+g"
+Content-Disposition: inline
+Jabber-ID: michi@uiae.at
+User-Agent: Mutt/1.5.17 (2007-11-01)
+Subject: [kbd] [PATCH] loadkeys -u: Switch to Unicode mode, if necessary
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
 Precedence: list
@@ -29,54 +27,219 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
 	<mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Sat, 10 Oct 2009 20:52:47 -0000
+X-List-Received-Date: Sun, 15 Nov 2009 15:34:40 -0000
 
---nextPart6115055.tDtAbxbMjX
-Content-Type: Text/Plain;
-  charset="iso-8859-1"
+
+--2fHTh5uZTiUOsy+g
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
-On Saturday 10 October 2009 03:29:15 Gilles Espinasse wrote:
-> and trying to run autoconf produce
-> configure.ac:6: error: possibly undefined macro: AM_INIT_AUTOMAKE
->       If this token and others are legitimate, please use m4_pattern_allo=
-w.
->       See the Autoconf documentation.
-> configure.ac:16: error: possibly undefined macro: AM_PROG_CC_C_O
-> configure.ac:54: error: possibly undefined macro: AM_CONDITIONAL
-> make: *** [/usr/src/log_i486/02_base/kbd-1.15.1] Error 1
+Make defkeys() KDSKBMODE to K_UNICODE before it starts to do KDSKBENT
+ioctls.  Switch back to the preceding keyboard mode after defining keys.
 
-you arent running autotools properly.  if you dont know the proper substeps=
-,=20
-then just run:
-	autoreconf
+This change is introduced for compatibility reasons, see
+<http://bugs.gentoo.org/289265>.  As a minor difference, the warning
+message telling users to run =E2=80=9Ckbd_mode -u=E2=80=9D is printed whene=
+ver =E2=80=9Cloadkeys
+-u=E2=80=9D is used, not only when actual Unicode keysyms are loaded.
 
-i dont know how the dist tarball is being created, but it really should be=
+Signed-off-by: Michael Schutte <michi@uiae.at>
+---
+ man/man1/loadkeys.1.in |   16 ++++++++++++-
+ src/loadkeys.y         |   54 ++++++++++++++++++++++++++++++++++++--------=
+---
+ 2 files changed, 55 insertions(+), 15 deletions(-)
+
+diff --git a/man/man1/loadkeys.1.in b/man/man1/loadkeys.1.in
+index 7e168e4..e39eb76 100644
+--- a/man/man1/loadkeys.1.in
++++ b/man/man1/loadkeys.1.in
+@@ -160,9 +160,21 @@ The
+ .I -u
+ (or
+ .IR --unicode )
+-switch tells
++switch forces
+ .B loadkeys
+-to bypass the check and assume that the console is in Unicode mode.
++to convert all keymaps to Unicode.  If the keyboard is in a
++non-Unicode mode, such as XLATE,
++.B loadkeys
++will change it to Unicode for the time of its execution.  A
++warning message will be printed in this case.
++.LP
++It is recommended to run
++.BR kbd_mode (1)
++before
++.B loadkeys
++instead of using the
++.I -u
++option.
+ .SH "OTHER OPTIONS"
+ .TP
+ .B \-h \-\-help
+diff --git a/src/loadkeys.y b/src/loadkeys.y
+index 6beba09..03654ac 100644
+--- a/src/loadkeys.y
++++ b/src/loadkeys.y
+@@ -68,7 +68,7 @@ static void killkey(int index, int table);
+ static void compose(int diacr, int base, int res);
+ static void do_constant(void);
+ static void do_constant_key (int, u_short);
+-static void loadkeys(char *console);
++static void loadkeys(char *console, int kbd_mode);
+ static void mktable(void);
+ static void bkeymap(void);
+ static void strings_as_usual(void);
+@@ -293,6 +293,7 @@ int optb =3D 0;
+ int optd =3D 0;
+ int optm =3D 0;
+ int opts =3D 0;
++int optu =3D 0;
+ int verbose =3D 0;
+ int quiet =3D 0;
+ int nocompose =3D 0;
+@@ -316,7 +317,8 @@ main(int argc, char *argv[]) {
+ 	};
+ 	int c;
+ 	int fd;
+-	int mode;
++	int kbd_mode;
++	int kd_mode;
+ 	char *console =3D NULL;
 =20
-with `make distcheck` so that these kind of common mistakes are prevented
-=2Dmike
+ 	set_progname(argv[0]);
+@@ -348,7 +350,7 @@ main(int argc, char *argv[]) {
+ 				opts =3D 1;
+ 				break;
+ 			case 'u':
+-				prefer_unicode =3D 1;
++				optu =3D 1;
+ 				break;
+ 			case 'q':
+ 				quiet =3D 1;
+@@ -364,16 +366,26 @@ main(int argc, char *argv[]) {
+ 		}
+ 	}
+=20
+-	if (!optm && !prefer_unicode) {
+-		/* no -u option: auto-enable it if console is in Unicode mode */
++	prefer_unicode =3D optu;
++	if (!optm) {
++		/* check whether the keyboard is in Unicode mode */
+ 		fd =3D getfd(NULL);
+-		if (ioctl(fd, KDGKBMODE, &mode)) {
++		if (ioctl(fd, KDGKBMODE, &kbd_mode)) {
+ 			perror("KDGKBMODE");
+-			fprintf(stderr, _("loadkeys: error reading keyboard mode\n"));
++			fprintf(stderr, _("%s: error reading keyboard mode\n"), progname);
+ 			exit(1);
+ 		}
+-		if (mode =3D=3D K_UNICODE)
++
++		if (kbd_mode =3D=3D K_UNICODE) {
+ 			prefer_unicode =3D 1;
++			/* reset -u option if keyboard is in K_UNICODE anyway */
++			optu =3D 0;
++		}
++		else if (optu && (ioctl(fd, KDGETMODE, &kd_mode) || (kd_mode !=3D KD_GRA=
+PHICS)))
++			fprintf(stderr, _("%s: warning: loading Unicode keymap on non-Unicode c=
+onsole\n"
++					  "    (perhaps you want to do `kbd_mode -u'?)\n"),
++				progname);
++
+ 		close(fd);
+ 	}
+=20
+@@ -402,14 +414,14 @@ main(int argc, char *argv[]) {
+ 		char ch =3D *e;
+ 		*e =3D '\0';
+ 		if (verbose) printf("%s\n", s);
+-	        loadkeys(s);
++	        loadkeys(s, kbd_mode);
+ 		*e =3D ch;
+ 		s =3D e;
+ 	      }
+ 	    free(buf);
+ 	  }
+ 	else
+-	  loadkeys(NULL);
++	  loadkeys(NULL, kbd_mode);
+ 	exit(0);
+ }
+=20
+@@ -847,11 +859,20 @@ compose(int diacr, int base, int res) {
+ }
+=20
+ static int
+-defkeys(int fd) {
++defkeys(int fd, int kbd_mode) {
+ 	struct kbentry ke;
+ 	int ct =3D 0;
+ 	int i,j,fail;
+=20
++	if (optu) {
++		/* temporarily switch to K_UNICODE while defining keys */
++		if (ioctl(fd, KDSKBMODE, K_UNICODE)) {
++			perror("KDSKBMODE");
++			fprintf(stderr, _("%s: could not switch to Unicode mode\n"), progname);
++			exit(1);
++		}
++	}
++
+ 	for(i=3D0; i<MAX_NR_KEYMAPS; i++) {
+ 	    if (key_map[i]) {
+ 		for(j=3D0; j<NR_KEYS; j++) {
+@@ -917,6 +938,13 @@ defkeys(int fd) {
+ 	    }
+ 	}
+=20
++	if (optu && ioctl(fd, KDSKBMODE, kbd_mode)) {
++		perror("KDSKBMODE");
++		fprintf(stderr, _("%s: could not return to original keyboard mode\n"),
++			progname);
++		exit(1);
++	}
++
+ 	return ct;
+ }
+=20
+@@ -1074,12 +1102,12 @@ do_constant (void) {
+ }
+=20
+ static void
+-loadkeys (char *console) {
++loadkeys (char *console, int kbd_mode) {
+         int fd;
+         int keyct, funcct, diacct =3D 0;
+=20
+ 	fd =3D getfd(console);
+-	keyct =3D defkeys(fd);
++	keyct =3D defkeys(fd, kbd_mode);
+ 	funcct =3D deffuncs(fd);
+ 	if (verbose) {
+ 	        printf(_("\nChanged %d %s and %d %s.\n"),
+--=20
+1.6.5
 
---nextPart6115055.tDtAbxbMjX
-Content-Type: application/pgp-signature; name=signature.asc 
-Content-Description: This is a digitally signed message part.
+--2fHTh5uZTiUOsy+g
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: Digital signature
+Content-Disposition: inline
 
 -----BEGIN PGP SIGNATURE-----
-Version: GnuPG v2.0.11 (GNU/Linux)
+Version: GnuPG v1.4.10 (GNU/Linux)
 
-iQIcBAABAgAGBQJK0PQHAAoJEEFjO5/oN/WBPyoQAKHNhJflS/Qcpsjcw61nZ0cj
-Iw0l74FOxn1L0+TcjlNLk4QCRWwPrqnHetIZ2NgwPJZ09SEeIhjp4s6o/EYen/8F
-6JzzF6qtGK3HZYlC3m9L2tu+58HO06r8N5xqfNRGtZwQsfzZcY1gzXXixAXBzj5Y
-5U36DPCkHxpkOfF8EYiYRTy5d0PE6hMuQi8qqrdrhzOH+POfGADh4OKIiUWcyjM6
-CjiRVynjeuPMiuw36at8CbIHyOb8gIod+wIjUOLGT5njMzvk0hUD1KLe4pZ83PLu
-o1n5vGPEKerSn0K78K+lVsEtiuKuZ6vbRJHVjQ/q6Y3MlZNbhsh1IItoDhIs6tYo
-8KtQHd8k+2Skmuf7szvqrPHN6JmgUFqIxpE8CnzvujvAd/BM7HnsA+cbFWFM0tH4
-u0UYgqecr7oOlyLABNvwrwxUcmmvWEDnLgYkgUQcZlRkSRfJDd22IH/fzFlovTOF
-KZSWvN4LwwV29Qi6sH7B6RxzKxWfqrMU/QA7PoltDvWVTlg/XgtCeiZp01R+Fcrv
-KlywLYMMM56t4MAxnEl+dLHz19Z5nRKxSqylF5GnHuBApEnK3Gnl4EWZCUDUrXuj
-RlBHK4qk1xW8W9YeTKLnNWIFmKmAb92jb2BdpW6b2ENNrrkbBG5j3ZFTkikORy1e
-hitsmxJIUEuz8SJHRNsZ
-=g+tv
+iQEcBAEBCAAGBQJLAB9vAAoJEPPkEi8djCYa+usH/0uKy8xloIKLMiOcvby7Gvs0
+Q9POeAvUFBgZJF8PPhEifzi+FXr8S97zNioZJnNupCzCU58zHSujHzBjF+tbtqaM
+q+07gP3/nX8YlH+WkMbSdv9XSbIlFfqgVLnZrQbzqv/YgOhjVpv810kPx/rJiLN5
+CoF4JecGBEQ2L8DJH5z/WxCYsQSDYrFfVdXybfQO8lRZZUSueU1+kmQROdt/BTCm
+k4jA5HLCpXAe1lx33R1fz+jttUIQrqkBkObWnYFUGiWfXS7uTRiFtnN2/2b5v1RK
+3/SWj77Ynt76FtxBgouiIkKAvqTBMjfk6swsfLQtRMHQNDoshJa/Ki+ixzlMHQk=
+=TzZJ
 -----END PGP SIGNATURE-----
 
---nextPart6115055.tDtAbxbMjX--
+--2fHTh5uZTiUOsy+g--
 
