@@ -3,19 +3,20 @@ X-Spam-Checker-Version: SpamAssassin 3.2.5 (2008-06-10) on sa.int.altlinux.org
 X-Spam-Level: 
 X-Spam-Status: No, score=0.6 required=5.0 tests=BAYES_00,FH_DATE_PAST_20XX
 	autolearn=no version=3.2.5
-Date: Fri, 1 Jan 2010 14:58:24 +0100
+Date: Fri, 1 Jan 2010 19:00:54 +0100
 From: Michael Schutte <michi@uiae.at>
 To: Roman Kyrylych <roman.kyrylych@gmail.com>,
 	Linux console tools development discussion <kbd@lists.altlinux.org>
-Message-ID: <20100101135824.GA3258@graeme>
+Message-ID: <20100101180054.GB2878@graeme>
 Mail-Followup-To: Roman Kyrylych <roman.kyrylych@gmail.com>,
 	Linux console tools development discussion <kbd@lists.altlinux.org>
 References: <577f15290912050408w2b277fe3l4bb30170fa0a188b@mail.gmail.com>
+	<20100101135824.GA3258@graeme>
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha256;
-	protocol="application/pgp-signature"; boundary="ReaqsoxgOBHFXBhH"
+	protocol="application/pgp-signature"; boundary="vkogqOf2sHV7VnPd"
 Content-Disposition: inline
-In-Reply-To: <577f15290912050408w2b277fe3l4bb30170fa0a188b@mail.gmail.com>
+In-Reply-To: <20100101135824.GA3258@graeme>
 Jabber-ID: michi@uiae.at
 User-Agent: Mutt/1.5.17 (2007-11-01)
 Subject: Re: [kbd] Error on 32-bit system with 64-bit kernel
@@ -31,35 +32,36 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
 	<mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Fri, 01 Jan 2010 13:58:41 -0000
+X-List-Received-Date: Fri, 01 Jan 2010 18:01:12 -0000
 
 
---ReaqsoxgOBHFXBhH
+--vkogqOf2sHV7VnPd
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
-Hi Roman,
-
-On Sat, Dec 05, 2009 at 02:08:38PM +0200, Roman Kyrylych wrote:
-> Users who use 32-bit system on 64-bit kernel get this error when
-> loading a keymap:
-> sudo /bin/loadkeys -q -u us
-> KDSKBDIACRUC: Invalid argument
+On Fri, Jan 01, 2010 at 02:58:24PM +0100, Michael Schutte wrote:
+> On Sat, Dec 05, 2009 at 02:08:38PM +0200, Roman Kyrylych wrote:
+> > Users who use 32-bit system on 64-bit kernel get this error when
+> > loading a keymap:
+> > sudo /bin/loadkeys -q -u us
+> > KDSKBDIACRUC: Invalid argument
+> >=20
+> > While only very few users use 32-bit system on 64-bit kernel (mostly de=
+velopers)
+> > it is valid setup and it would be nice to be able to use kbd.
 >=20
-> While only very few users use 32-bit system on 64-bit kernel (mostly deve=
-lopers)
-> it is valid setup and it would be nice to be able to use kbd.
+> This is a kernel issue (KDSKBDIACRUC is not in ioctl32()=E2=80=99s compat=
+ibility
+> list).  I=E2=80=99m seeing about it.
 
-This is a kernel issue (KDSKBDIACRUC is not in ioctl32()=E2=80=99s compatib=
-ility
-list).  I=E2=80=99m seeing about it.
+Try upgrading to 2.6.32; the problem is already fixed there.
 
-Cheers,
+Best regards,
 --=20
 Michael Schutte <michi@uiae.at>
 
---ReaqsoxgOBHFXBhH
+--vkogqOf2sHV7VnPd
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: Digital signature
 Content-Disposition: inline
@@ -67,14 +69,14 @@ Content-Disposition: inline
 -----BEGIN PGP SIGNATURE-----
 Version: GnuPG v1.4.10 (GNU/Linux)
 
-iQEcBAEBCAAGBQJLPf96AAoJEPPkEi8djCYawMwH/Amh+VnOXbdfv/PXAiJfxlRP
-Gru2IDnEFbCj13HpFK+7PKo1P2kdydIT+SEnYl2BlD83RzNPujd9ep5+c1/57Omb
-fBneKXIozZvNAKDbxgmCsXil+o2sgqW6sxGCFzL+fbnYYD2cnFTfLE8xOvABNvon
-ZDdeMl4+dPUkMK7b9qpxBm7I4Ahg+4pUzD7nuT5kECBJYh1q4jwBL8WIGvvnYYWN
-T3Y8A1cRiQh2ff16cU5wGRkb9u9Oq4I64WWhYngwozs3hn0SotY3N1Jaozpc3ttV
-CmrDVjasjONEU3/rhPXtU9dYaiT59iSPNBur5ituZb9087rR1fwS1eqMme5/EP0=
-=YevP
+iQEcBAEBCAAGBQJLPjhRAAoJEPPkEi8djCYaHfwH+wePpf8KYFMg7/FdJZrsr+AJ
+u98r/ipmjgTAVq9fuuwHLEGp0ZVq8TE75CPyz6lXXkW7mzDY/TVmjx6V80SIfhUC
+SbZB/nBikrTjQAjhR7zFV8AtrUnx5uaCQPbymZRJIi6AAAa60ohffeLHJTeJbzZz
+BZc/7vBqCCMNyYhhNqGOIA/dCBIg9cAdsmwDOfLlEb514PiMf/EQTWQfwnX4eU8y
+/X09Ey5RHGrdCxwwZIMaZlsvaJ5no6gftFLAnxMgHS2MPgA5GBv90jb3CgcWWm4O
+Sb1FJJE8++9UMitdFOB9vx06aScsEkskWHWxnMs/Q607SrNldZhv6iHqIZAH0Dg=
+=rWqm
 -----END PGP SIGNATURE-----
 
---ReaqsoxgOBHFXBhH--
+--vkogqOf2sHV7VnPd--
 
