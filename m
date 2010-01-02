@@ -1,14 +1,20 @@
-Return-Path: <michi@uiae.at>
+Return-Path: <gladkov.alexey@gmail.com>
 X-Spam-Checker-Version: SpamAssassin 3.2.5 (2008-06-10) on sa.int.altlinux.org
-X-Spam-Level: 
-X-Spam-Status: No, score=0.6 required=5.0 tests=BAYES_00,FH_DATE_PAST_20XX
-	autolearn=no version=3.2.5
-From: Michael Schutte <michi@uiae.at>
+X-Spam-Level: *
+X-Spam-Status: No, score=1.3 required=5.0 tests=BAYES_00,FH_DATE_PAST_20XX,
+	SPF_NEUTRAL autolearn=no version=3.2.5
+Message-ID: <4B3FDD09.3070504@gmail.com>
+Date: Sun, 03 Jan 2010 02:55:53 +0300
+From: Alexey Gladkov <gladkov.alexey@gmail.com>
+User-Agent: Mozilla/5.0 (X11; U; Linux i686; en-US;
+	rv:1.9.1.6pre) Gecko/20091129 Lightning/1.0b1pre
+	Thunderbird/3.0.1pre
+MIME-Version: 1.0
 To: kbd@lists.altlinux.org
-Date: Sat,  2 Jan 2010 17:34:40 +0100
-Message-Id: <1262450081-7229-1-git-send-email-michi@uiae.at>
-X-Mailer: git-send-email 1.6.5
-Subject: [kbd] [PATCH] Change misleading kbd_mode message for XLATE mode
+X-Enigmail-Version: 0.97a
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+Subject: [kbd] NR_KEYS value
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
 Precedence: list
@@ -21,38 +27,22 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
 	<mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Sat, 02 Jan 2010 16:35:05 -0000
+X-List-Received-Date: Sat, 02 Jan 2010 23:56:25 -0000
 
-The text said “default (ASCII) mode”, which is wrong in two respects:
-XLATE isn’t limited to 7-bit ASCII, but works with various 8-bit
-charsets, and the XLATE mode hasn’t been the kernel default for a while.
-Thanks for the hint go to Samuel Thibault <sthibault@debian.org>.
+Greetings!
 
-The usage of kbd_mode together with grep in shell scripts might become
-an issue with this commit, though cursory research with
-codesearch.google.com shows only the BiCon project
-<http://sourceforge.net/projects/bicon/>, which does “kbd_mode | grep -q
--i Unicode” and is thus unaffected.
+I think that the value of the macro NR_KEYS in kernel much behind the
+times. Now there are many keyboards with a lot of keys (notebooks,
+media keyboard, etc).
 
-Signed-off-by: Michael Schutte <michi@uiae.at>
+include/linux/keyboard.h:#define NR_KEYS 256
 
----
- src/kbd_mode.c |    2 +-
- 1 files changed, 1 insertions(+), 1 deletions(-)
+First way is simple: increase NR_KEYS.
+Second way is much more harder: create a sysctl value to define NR_KEYS.
 
-diff --git a/src/kbd_mode.c b/src/kbd_mode.c
-index b286678..fe4e233 100644
---- a/src/kbd_mode.c
-+++ b/src/kbd_mode.c
-@@ -89,7 +89,7 @@ main(int argc, char *argv[]){
- 		printf(_("The keyboard is in mediumraw (keycode) mode\n"));
- 		break;
- 	      case K_XLATE:
--		printf(_("The keyboard is in the default (ASCII) mode\n"));
-+		printf(_("The keyboard is in xlate (8-bit) mode\n"));
- 		break;
- 	      case K_UNICODE:
- 		printf(_("The keyboard is in Unicode (UTF-8) mode\n"));
+I don't really understand how best to fix it.
+
 -- 
-tg: (dab334b..) fixes/kbd_mode (depends on: upstream/master)
+Rgrds, legion
+
 
