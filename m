@@ -1,34 +1,23 @@
-Return-Path: <roman.kyrylych@gmail.com>
+Return-Path: <vapier@gentoo.org>
 X-Spam-Checker-Version: SpamAssassin 3.2.5 (2008-06-10) on sa.int.altlinux.org
 X-Spam-Level: 
-X-Spam-Status: No, score=0.6 required=5.0 tests=BAYES_00,FH_DATE_PAST_20XX,
-	SPF_PASS autolearn=no version=3.2.5
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:in-reply-to:references
-	:from:date:message-id:subject:to:content-type
-	:content-transfer-encoding;
-	bh=F5SafHdYNTZivY9nfmv6XJn0X+znJiMV2noefCtNGbY=;
-	b=QQ9d0oJuMGyNK8qae19nXt6gllABI67LOitJcSHIGEdxNwU2XsTIJnbIGITlem2sLW
-	bTP3YPqM/jG9V8NyM2yuSSfHfinapFKyV1q+1t9d2o8gS0sCR8SfvQpt6Ff6Yz8uBzCS
-	HCZKMDQTYyXXHsJ8eABq/ngQZIMn+fwUe/KA8=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:in-reply-to:references:from:date:message-id:subject:to
-	:content-type:content-transfer-encoding;
-	b=JcyxSi76aCxIr5OS9t63vfdryiZ2udVv0OGRjw156OCR3TUglCI0rvD9KHst+qSpsO
-	T3Pd9SyIdBGXT57EOIvw+WovWHkQZHVloNlMrgbEZOI208OtLkbKG+eBWbhSE3gdEI9f
-	Wr5PzubaOdlC8fcDW+zZD49qN6oNOXPtKlBzU=
+X-Spam-Status: No, score=-4.2 required=5.0 tests=AWL,BAYES_00,
+	FH_DATE_PAST_20XX, RCVD_IN_DNSWL_MED,
+	SPF_PASS autolearn=ham version=3.2.5
+From: Mike Frysinger <vapier@gentoo.org>
+Organization: wh0rd.org
+To: kbd@lists.altlinux.org
+Date: Mon, 4 Jan 2010 19:28:36 -0500
+User-Agent: KMail/1.12.4 (Linux/2.6.32.2; KDE/4.3.4; x86_64; ; )
+References: <4B3FDD09.3070504@gmail.com>
+In-Reply-To: <4B3FDD09.3070504@gmail.com>
 MIME-Version: 1.0
-In-Reply-To: <20100101180054.GB2878@graeme>
-References: <577f15290912050408w2b277fe3l4bb30170fa0a188b@mail.gmail.com> 
-	<20100101135824.GA3258@graeme> <20100101180054.GB2878@graeme>
-From: Roman Kyrylych <roman.kyrylych@gmail.com>
-Date: Sun, 3 Jan 2010 13:05:09 +0200
-Message-ID: <577f15291001030305o549890beo3c0ac27a4ec44997@mail.gmail.com>
-To: Roman Kyrylych <roman.kyrylych@gmail.com>, 
-	Linux console tools development discussion <kbd@lists.altlinux.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [kbd] Error on 32-bit system with 64-bit kernel
+Content-Type: multipart/signed; boundary="nextPart8428371.m3RzfKReej";
+	protocol="application/pgp-signature"; micalg=pgp-sha1
+Content-Transfer-Encoding: 7bit
+Message-Id: <201001041928.36955.vapier@gentoo.org>
+Cc: Alexey Gladkov <gladkov.alexey@gmail.com>
+Subject: Re: [kbd] NR_KEYS value
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
 Precedence: list
@@ -41,30 +30,51 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
 	<mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Sun, 03 Jan 2010 11:05:47 -0000
+X-List-Received-Date: Tue, 05 Jan 2010 00:29:00 -0000
 
-On Fri, Jan 1, 2010 at 20:00, Michael Schutte <michi@uiae.at> wrote:
-> On Fri, Jan 01, 2010 at 02:58:24PM +0100, Michael Schutte wrote:
->> On Sat, Dec 05, 2009 at 02:08:38PM +0200, Roman Kyrylych wrote:
->> > Users who use 32-bit system on 64-bit kernel get this error when
->> > loading a keymap:
->> > sudo /bin/loadkeys -q -u us
->> > KDSKBDIACRUC: Invalid argument
->> >
->> > While only very few users use 32-bit system on 64-bit kernel (mostly d=
-evelopers)
->> > it is valid setup and it would be nice to be able to use kbd.
->>
->> This is a kernel issue (KDSKBDIACRUC is not in ioctl32()=E2=80=99s compa=
-tibility
->> list). =C2=A0I=E2=80=99m seeing about it.
->
-> Try upgrading to 2.6.32; the problem is already fixed there.
+--nextPart8428371.m3RzfKReej
+Content-Type: Text/Plain;
+  charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 
-Will try.
-Thank you.
+On Saturday 02 January 2010 18:55:53 Alexey Gladkov wrote:
+> Greetings!
+>=20
+> I think that the value of the macro NR_KEYS in kernel much behind the
+> times. Now there are many keyboards with a lot of keys (notebooks,
+> media keyboard, etc).
+>=20
+> include/linux/keyboard.h:#define NR_KEYS 256
+>=20
+> First way is simple: increase NR_KEYS.
+> Second way is much more harder: create a sysctl value to define NR_KEYS.
+>=20
+> I don't really understand how best to fix it.
 
---=20
-Roman Kyrylych (=D0=A0=D0=BE=D0=BC=D0=B0=D0=BD =D0=9A=D0=B8=D1=80=D0=B8=D0=
-=BB=D0=B8=D1=87)
+since it's a kernel issue, perhaps it'd be better to e-mail lkml about it ?
+=2Dmike
+
+--nextPart8428371.m3RzfKReej
+Content-Type: application/pgp-signature; name=signature.asc 
+Content-Description: This is a digitally signed message part.
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v2.0.14 (GNU/Linux)
+
+iQIcBAABAgAGBQJLQoe0AAoJEEFjO5/oN/WB8soP/1ms7nbpgV1BpqnCUGRiA2Uz
+51VPgVEi2RYPV/cI2EigntMlhWzCzayIXPy3XdaEPQlZDegpQ6jNFsF3uf01R+UJ
+e5Q1LCXVvTn2YLKnFDQjYYnGpcCYjjXxUmiE+37XtZ9U/Uk3YUs/qVJjPp+fHMaE
+yDK+N6JJyIZLrnSI3uH8GOhTTG4YGJSBN1PiGYJ19Ybcd5q1ZgHYrpLP1Gwym+Dm
+j8dayoKmPbq2+4k4I2vx8OoF0OuCfpySkxcRFw4mCwVixU7s5y6HHNSg3mDdb/7j
+IsCqN4CHaqSM4NiP+VuzRbOMRjmwm8tyEAFY2igzrGO/yaD3ZBo8uwQrN9LwFcMR
+RUItXRpV1rFHUJTFsqh5XVO2Lk+QL08I1jS4u6zXMNnEntmvlWIyYpxCml3WoNtr
+Hh2aZ40/m+iebZ9k09eOkzBRzNQXFc2ICEdR3245tR92OSsApMf9QMHYZfpNyJN3
+5udlRGfb5PGp9h6VeBKxrlou1Y5JR1yt4Q2C5FCtd0RAS8k4kD2K9IfiQ+hIr8pl
+PtNZFzcVPELspDCAaTKAatlF3VVcXXGsCWh9pfYtBxXi04jCEOdUrF6xC0ekyx+j
+QKZHwJWbJKz3GuvIKavbSQ/6ZH3UDCxxlsYiQ9cd5x+QSPkol3PrMuLt9vo0kN8P
+wCpLk/vc6wxxsQBsncZt
+=ZhB8
+-----END PGP SIGNATURE-----
+
+--nextPart8428371.m3RzfKReej--
 
