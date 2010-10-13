@@ -1,24 +1,14 @@
-Return-Path: <gladkov.alexey@gmail.com>
+Return-Path: <michi@uiae.at>
 X-Spam-Checker-Version: SpamAssassin 3.2.5 (2008-06-10) on sa.int.altlinux.org
 X-Spam-Level: 
-X-Spam-Status: No, score=-0.8 required=5.0 tests=BAYES_00, DNS_FROM_OPENWHOIS, 
-	SPF_NEUTRAL autolearn=no version=3.2.5
-Message-ID: <4C8805C7.7020002@gmail.com>
-Date: Thu, 09 Sep 2010 01:53:11 +0400
-From: Alexey Gladkov <gladkov.alexey@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux i686; en-US;
-	rv:1.9.2.9pre) Gecko/20100815 Lightning/1.0b2pre
-	Thunderbird/3.1.3pre
-MIME-Version: 1.0
+X-Spam-Status: No, score=-1.5 required=5.0 tests=BAYES_00,DNS_FROM_OPENWHOIS
+	autolearn=no version=3.2.5
+From: Michael Schutte <michi@uiae.at>
 To: kbd@lists.altlinux.org
-References: <1282773735.2037.32.camel@nicolas-eisti>	<4C7A4CA2.9040803@gmail.com>
-	<1283104206.2052.42.camel@nicolas-home>	<20100829213733.GA5127@deepthought>	<1283121148.6204.15.camel@nicolas-home>	<20100829225216.GA6462@deepthought>	<1283471403.10528.22.camel@nicolas-home>
-	<1283715553.2881.40.camel@nicolas-home>
-In-Reply-To: <1283715553.2881.40.camel@nicolas-home>
-X-Enigmail-Version: 1.1.2
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-Subject: Re: [kbd] Please support narrow no-break space (U+202F)
+Date: Wed, 13 Oct 2010 17:07:26 +0200
+Message-Id: <1286982446-15811-1-git-send-email-michi@uiae.at>
+X-Mailer: git-send-email 1.7.1
+Subject: [kbd] [PATCH] Fix "compose as usual" for Unicode diacritics
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
 Precedence: list
@@ -31,16 +21,33 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
 	<mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Wed, 08 Sep 2010 21:53:18 -0000
+X-List-Received-Date: Wed, 13 Oct 2010 15:07:41 -0000
 
-05.09.2010 23:39, Nicolas Delvaux wrote:
-> Does it feel as a proper fix for you? If not, how can I improve it?
+struct ccc in compose_as_usua[() uses three char members of unspecified
+signedness; in case the compiler decides that they should be signed,
+negative integers will end up in the accent table for c3 > 127.
 
-I added your patch and new fonts, but I need more testing it. Thanks!
+Avoid the problem by explicitly using unsigned chars.
 
-http://git.altlinux.org/people/legion/packages/kbd.git?p=kbd.git;a=commitdiff;h=50f674d1775bc75f799c583b887c3329088ff620
+Signed-off-by: Michael Schutte <michi@uiae.at>
+---
+ src/loadkeys.y |    2 +-
+ 1 files changed, 1 insertions(+), 1 deletions(-)
 
+diff --git a/src/loadkeys.y b/src/loadkeys.y
+index c8bb7cc..cc7e2ab 100644
+--- a/src/loadkeys.y
++++ b/src/loadkeys.y
+@@ -1181,7 +1181,7 @@ compose_as_usual(char *charset) {
+ 		exit(1);
+ 	} else {
+ 		struct ccc {
+-			char c1, c2, c3;
++			unsigned char c1, c2, c3;
+ 		} def_latin1_composes[68] = {
+ 			{ '`', 'A', 0300 }, { '`', 'a', 0340 },
+ 			{ '\'', 'A', 0301 }, { '\'', 'a', 0341 },
 -- 
-Rgrds, legion
+1.7.1
 
 
