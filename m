@@ -1,30 +1,22 @@
-Return-Path: <weberkai@gmail.com>
+Return-Path: <gladkov.alexey@gmail.com>
 X-Spam-Checker-Version: SpamAssassin 3.2.5 (2008-06-10) on sa.int.altlinux.org
 X-Spam-Level: 
-X-Spam-Status: No, score=-2.5 required=5.0 tests=BAYES_00, DNS_FROM_OPENWHOIS, 
-	RCVD_IN_DNSWL_LOW,SPF_PASS autolearn=no version=3.2.5
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:received:sender:received:date
-	:x-google-sender-auth:message-id:subject:from:to:content-type;
-	bh=Akm/Uj0ufTa6s82AGTQC6049uHUdgyQvtF/3rhawojA=;
-	b=tI639c5xkW/XufROqlWkPOqwIotTyvB3G25G7oToiUUaqJPnBy3nJilxuy2dI1ZU3P
-	8U2Z+qvWdEQ8vuDYx4YRzNn2zXmz1u6vcLfPBGVraCI3vMleSGwMaaFIyrhETceqJMzQ
-	yeTQDB37xCa8y9OVj2Z5zeVGVoP8jKM98uM/Q=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:sender:date:x-google-sender-auth:message-id:subject
-	:from:to:content-type;
-	b=xgcSToPh5Vs7NB0iNf4WGydY2MUi+BrzdbU/UOScFfTEFrh5vf9sDeemzLO2yBeFZB
-	ccJOUJDXGhHveri4nw0JbrkIK6AtIXTEU1JMjeo7iVtFDTZLbkK31ihkj9UFC5pxAEu7
-	EJJynxpRVtbQBiX8aeHJfjLMMDxpNLcdJNCVE=
+X-Spam-Status: No, score=-0.8 required=5.0 tests=BAYES_00, DNS_FROM_OPENWHOIS, 
+	SPF_NEUTRAL autolearn=no version=3.2.5
+Message-ID: <4CFAC336.9070403@gmail.com>
+Date: Sun, 05 Dec 2010 01:39:50 +0300
+From: Alexey Gladkov <gladkov.alexey@gmail.com>
+User-Agent: Mozilla/5.0 (X11; U; Linux i686; en-US;
+	rv:1.9.2.9pre) Gecko/20100817 Lightning/1.0b2pre
+	Thunderbird/3.1.3pre
 MIME-Version: 1.0
-Sender: weberkai@gmail.com
-Date: Sat, 4 Dec 2010 16:22:36 -0200
-X-Google-Sender-Auth: 0uvOKKwa7gahEDOibELAnTGBWpU
-Message-ID: <AANLkTi=22vOXZ8bBcbSXqE_qDY55GZ0MjUBAcAcari3j@mail.gmail.com>
-From: "Weber K." <weberkai@yahoo.com.br>
 To: kbd@lists.altlinux.org
+References: <AANLkTi=22vOXZ8bBcbSXqE_qDY55GZ0MjUBAcAcari3j@mail.gmail.com>
+In-Reply-To: <AANLkTi=22vOXZ8bBcbSXqE_qDY55GZ0MjUBAcAcari3j@mail.gmail.com>
+X-Enigmail-Version: 1.1.2
 Content-Type: text/plain; charset=ISO-8859-1
-Subject: [kbd] [New User]Question: Where do I report a bug?
+Content-Transfer-Encoding: 7bit
+Subject: Re: [kbd] [New User]Question: Where do I report a bug?
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
 Precedence: list
@@ -37,41 +29,17 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
 	<mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Sat, 04 Dec 2010 18:22:47 -0000
+X-List-Received-Date: Sat, 04 Dec 2010 22:40:05 -0000
 
-Hi!
+04.12.2010 21:22, Weber K. wrote:
+> Please I need some help:
+> Its already fixed in current? How can I participate in solving it?
 
-My name is Weber and I am brazilian.
+Can you try the current HEAD ?
 
-I fixed errors for the br-abnt2 keyboard in xkb:
-https://bugs.freedesktop.org/show_bug.cgi?id=28972
+http://git.altlinux.org/people/legion/packages/kbd.git
 
-Now I found an error for the br-abnt2 in kbd, and I want to help fixing it.
+-- 
+Rgrds, legion
 
-I run slackware 13.1 and kbd 1.15.2 configured like this:
-
-1) In lilo.conf: append=vt.default_utf8=1
-2) In /etc/profile.d/lang.sh changed LANG=pt_BR.UTF-8
-3) In /etc/rc.d/rc.font changed setfont -v lat1-16.psfu.gz
-4) In /etc/rc.d/rc.keymap changed /usr/bin/loadkeys br-abnt2
-
-I can type (c cedil) but cannot type (accented letters).
-
-I know the error is in this declaration, but I cant fix it:
-compose as usual for "iso-8859-1"
-
-I made a temporary solution:
-1) copied  br-abnt2.map to br-abnt2-UTF-8.map
-2) commented #compose as usual for "iso-8859-1" in new br-abnt2-UTF-8.map
-3) inserted "compose" instructions from us-acentos.map to new br-abnt2-UTF-8.map
-4) /usr/bin/loadkeys br-abnt2-UTF-8
-
-Now most of the accented letters are working, but this is only a work
-around. We need a fix for it.
-
-Please I need some help:
-Its already fixed in current? How can I participate in solving it?
-
-Thank you very much!
-Weber K.
 
