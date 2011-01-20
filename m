@@ -3,8 +3,8 @@ X-Spam-Checker-Version: SpamAssassin 3.2.5 (2008-06-10) on sa.int.altlinux.org
 X-Spam-Level: 
 X-Spam-Status: No, score=-0.8 required=5.0 tests=BAYES_00, DNS_FROM_OPENWHOIS, 
 	SPF_NEUTRAL autolearn=no version=3.2.5
-Message-ID: <4D378E3C.9050700@gmail.com>
-Date: Thu, 20 Jan 2011 04:22:04 +0300
+Message-ID: <4D37935D.8070601@gmail.com>
+Date: Thu, 20 Jan 2011 04:43:57 +0300
 From: Alexey Gladkov <gladkov.alexey@gmail.com>
 User-Agent: Mozilla/5.0 (X11; U; Linux i686; en-US;
 	rv:1.9.2.9pre) Gecko/20100817 Lightning/1.0b2pre
@@ -31,7 +31,7 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
 	<mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Thu, 20 Jan 2011 01:22:16 -0000
+X-List-Received-Date: Thu, 20 Jan 2011 01:44:06 -0000
 
 20.01.2011 03:30, Ken Moffat wrote:
 >  There was a link on freshmeat pointing to acid.ch.pw.edu.pl but I
@@ -39,9 +39,11 @@ X-List-Received-Date: Thu, 20 Jan 2011 01:22:16 -0000
 > links to versions of kbd.  Archive.org seems to have nothing for
 > iso02-12x22, nor for that site, nor for Jacek Lipkowski himself.
 
-http://web.archive.org/web/*/http://acid.ch.pw.edu.pl
+The page that you are probably looking for:
 
-Last update: Mar 13, 2008	
+http://web.archive.org/web/20050502080709/acid.ch.pw.edu.pl/~sq5bpf/pl_linux/index-en.html
+
+Unfortunately iso02-12x22.tar.gz has not been preserved.
 
 -- 
 Rgrds, legion
