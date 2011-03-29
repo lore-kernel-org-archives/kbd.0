@@ -1,34 +1,18 @@
-Return-Path: <dustin.kirkland@gmail.com>
-X-Spam-Checker-Version: SpamAssassin 3.2.5 (2008-06-10) on sa.int.altlinux.org
-X-Spam-Level: 
-X-Spam-Status: No, score=-2.5 required=5.0 tests=BAYES_00, DNS_FROM_OPENWHOIS, 
-	RCVD_IN_DNSWL_LOW,SPF_PASS autolearn=no version=3.2.5
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:sender:in-reply-to:references:date
-	:x-google-sender-auth:message-id:subject:from:to:cc:content-type;
-	bh=A4KqvazDzPQj4o6TN8F9d0Uhz0IVpLsE1wRfykFAHl8=;
-	b=ai9W+cCP9AsBsjI1TzHRdI7H41ihZlfm/uG+HYomhpkHDzXftGKQ0Ctm3tRw+INKZt
-	/Z85aPeUGnSZewkZ3eh7G6Lm07QwtumParckB2AI5O25iGMiMSUyRbzKkWdGOPyZvNnq
-	nE+TM9lJbh1dCcnbRayF+3x68EZRewhZHF4m0=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:sender:in-reply-to:references:date
-	:x-google-sender-auth:message-id:subject:from:to:cc:content-type;
-	b=udEpnLqiC+aCPjboORz5dZsCwbEeGw+CxXAgd/oZ3z22n9cowGdG/BQEtlT/FLt5TH
-	XUR5QFDC7U0+JEhkS4UceZFKc/jTu2iRlMhSgUQI3MslzobTvDgKG+ZObsWFncZ7J8m0
-	2w78g88ys8lzL6vgUHYfGezcFCSORvIrh9lh0=
-MIME-Version: 1.0
-Sender: dustin.kirkland@gmail.com
-In-Reply-To: <AANLkTinA-dur8+mqEpMLHorD-OOPCJZiDTk3fO+X68Op@mail.gmail.com>
-References: <AANLkTinA-dur8+mqEpMLHorD-OOPCJZiDTk3fO+X68Op@mail.gmail.com>
-Date: Mon, 28 Mar 2011 15:29:06 -0500
-X-Google-Sender-Auth: wVhNVqX_UpqtCJBDgHjIRh9zANE
-Message-ID: <AANLkTi=pvp8zcCLEvwTuFE3EMmavA4OPD6Pi-exHWBax@mail.gmail.com>
-From: Dustin Kirkland <kirkland@ubuntu.com>
-To: kbd@lists.altlinux.org
-Content-Type: multipart/mixed; boundary=bcaec51f986190829d049f90cbef
-X-Mailman-Approved-At: Mon, 28 Mar 2011 21:08:08 +0000
-Cc: Michael Schutte <michi@debian.org>
-Subject: [kbd] Feature Request: add the setvtrgb utility
+Return-Path: <ldv@altlinux.org>
+Date: Wed, 30 Mar 2011 01:51:39 +0400
+From: "Dmitry V. Levin" <ldv@altlinux.org>
+To: Linux console tools development discussion <kbd@lists.altlinux.org>
+Message-ID: <20110329215138.GE28581@altlinux.org>
+References: <20110321214236.GA13370@graeme> <4D8C9693.9040006@gmail.com>
+	<20110326223322.GA21591@altlinux.org> <4D8F0463.1050207@gmail.com>
+	<20110328111918.GC15694@altlinux.org> <4D90F890.9000703@gmail.com>
+Mime-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha1;
+	protocol="application/pgp-signature"; boundary="FN+gV9K+162wdwwF"
+Content-Disposition: inline
+In-Reply-To: <4D90F890.9000703@gmail.com>
+X-fingerprint: FE4C 93AB E19A 2E4C CB5D  3E4E 7CAB E6AC 9E35 361E
+Subject: Re: [kbd] New vt_mode tool for kbd?
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
 Precedence: list
@@ -41,210 +25,48 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
 	<mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Mon, 28 Mar 2011 20:29:16 -0000
+X-List-Received-Date: Tue, 29 Mar 2011 21:51:40 -0000
 
---bcaec51f986190829d049f90cbef
-Content-Type: text/plain; charset=ISO-8859-1
+
+--FN+gV9K+162wdwwF
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
-Howdy!
+On Tue, Mar 29, 2011 at 01:07:28AM +0400, Alexey Gladkov wrote:
+> 28.03.2011 15:19, Dmitry V. Levin wrote:
+> > This interface would be both script-friendly and extensible.
+>=20
+> Ok. Another implementation. How about this ?
 
-We're carrying a new feature in Ubuntu's kbd package, provided by a
-neat little utility called /sbin/setvtrgb.
+Fine with me.
 
-I recently became aware of a nifty little ioctl, ioctl(fd, PIO_CMAP,
-cmap), which is able to dynamically modify the console colors in all
-virtual terminals.
+> static int
+> answer(char *ans) {
 
-Providing this utility gives distributions, as well as interested
-system administrators, a really convenient way to make the console's
-color scheme easier on the eyes, or higher contrast for the
-vision-impaired.
+I'd change this and some others "char *" to "const char *", but it's not
+important.
 
-See the included manpage for detailed operation.
+> 		return !strcasecmp(value, ans) ? EXIT_SUCCESS : EXIT_FAILURE;
 
-As for values, we are using the following values selected by the
-Ubuntu Design Team, which are within the current Ubuntu color scheme:
-
-/etc/vtrgb:
-1,222,57,255,0,118,44,204,128,255,0,255,0,255,0,255
-1,56,181,199,111,38,181,204,128,0,255,255,0,0,255,255
-1,43,74,6,184,113,233,204,128,0,0,0,255,255,255,255
-
-Alternatively, the stock, default Linux kernel's VGA values are:
-0,170,0,170,0,170,0,170,85,255,85,255,85,255,85,255
-0,0,170,85,0,0,170,170,85,85,255,255,85,85,255,255
-0,0,0,0,170,170,170,170,85,85,85,85,255,255,255,255
-
-You can place these values, or a modified version of them in a file,
-and then run "sudo setvtrgb [FILE]" to test this. =A0The three lines of
-configuration represent 16 red values, 16 green values, and 16 blue
-values. =A0The format matches those exported by the kernel in sysfs.
-See:
-=A0$ cat /sys/module/vt/parameters/default_{red,grn,blu}
-
-I'm attaching a patch. =A0You may choose to put something like the
-following in a changelog entry if you apply my patch:
-
-[ Dustin Kirkland <kirkland@ubuntu.com> ]
-=A0* src/setvtrgb.c, man/man8/setvtrgb.8, COPYING, debian/rules,
-=A0 =A0debian/copyright: LP: #730672
-=A0 =A0- Add a 'setvtrgb' utility to configure vt/console colors
-=A0 =A0- add to udeb (so that this can improve installer usability)
-=A0 =A0- add to /sbin, run by root
-=A0 =A0- update copyright statement
+I'd code it a bit differently:
+		return strcasecmp(value, ans) ? EXIT_FAILURE : EXIT_SUCCESS;
 
 
---
-:-Dustin
+--=20
+ldv
 
-Dustin Kirkland
-Ubuntu Core Developer
+--FN+gV9K+162wdwwF
+Content-Type: application/pgp-signature
+Content-Disposition: inline
 
---bcaec51f986190829d049f90cbef
-Content-Type: text/x-patch; charset=UTF-8; name="kbd-setvtrgb.patch"
-Content-Disposition: attachment; filename="kbd-setvtrgb.patch"
-Content-Transfer-Encoding: base64
-X-Attachment-Id: f_gll6qak90
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.10 (GNU/Linux)
 
-ZGlmZiAtdSBrYmQtMS4xNS9kZWJpYW4vY29weXJpZ2h0IGtiZC0xLjE1L2RlYmlhbi9jb3B5cmln
-aHQKLS0tIGtiZC0xLjE1L2RlYmlhbi9jb3B5cmlnaHQKKysrIGtiZC0xLjE1L2RlYmlhbi9jb3B5
-cmlnaHQKQEAgLTYzLDAgKzY0LDYgQEAKKworRmlsZXM6IHNldHZ0cmdiLmMKK0NvcHlyaWdodCDC
-qSAyMDExIENhbm9uaWNhbCBMdGQuCitMaWNlbnNlOiBHUEwtMisKK0F1dGhvcnM6IFNldGggRm9y
-c2hlZSA8c2V0aC5mb3JzaGVlQGNhbm9uaWNhbC5jb20+CisgICAgICAgICBEdXN0aW4gS2lya2xh
-bmQgPGtpcmtsYW5kQGNhbm9uaWNhbC5jb20+CmRpZmYgLXUga2JkLTEuMTUvZGViaWFuL3J1bGVz
-IGtiZC0xLjE1L2RlYmlhbi9ydWxlcwotLS0ga2JkLTEuMTUvZGViaWFuL3J1bGVzCisrKyBrYmQt
-MS4xNS9kZWJpYW4vcnVsZXMKQEAgLTQsMTIgKzQsMTIgQEAKIEtCRCA9ICQoVE9QRElSKS9kZWJp
-YW4va2JkCiBLQkRfVURFQiA9ICQoVE9QRElSKS9kZWJpYW4va2JkLXVkZWIKIAotVURFQl9CSU5B
-UklFUyA9IGxvYWRrZXlzIGtiZF9tb2RlIHNldGZvbnQKK1VERUJfQklOQVJJRVMgPSBsb2Fka2V5
-cyBrYmRfbW9kZSBzZXRmb250IHNldHZ0cmdiCiBFWFRSQV9CSU5BUklFUyA9IHNjcmVlbmR1bXAg
-c2V0bG9nY29ucyBzZXR2ZXNhYmxhbmsKIENPTlRSSUJfQklOQVJJRVMgPSBjb2RlcGFnZSBzcGxp
-dGZvbnQgdmNzdGltZQogCiBNT1ZFX1RPX0JJTiA9IGtiZF9tb2RlIHNldGZvbnQgZmdjb25zb2xl
-IG9wZW52dCBjaHZ0IGR1bXBrZXlzIHVuaWNvZGVfc3RhcnQgbG9hZGtleXMKLU1PVkVfVE9fU0JJ
-TiA9IGtiZHJhdGUKK01PVkVfVE9fU0JJTiA9IGtiZHJhdGUgc2V0dnRyZ2IKIE1PVkVfVE9fVVNS
-X1NCSU4gPSB2Y3N0aW1lIHNldHZlc2FibGFuawogCiBjb25maWd1cmU6IGNvbmZpZ3VyZS1zdGFt
-cApvbmx5IGluIHBhdGNoMjoKdW5jaGFuZ2VkOgotLS0ga2JkLTEuMTUub3JpZy9DT1BZSU5HCisr
-KyBrYmQtMS4xNS9DT1BZSU5HCkBAIC0yOCw2ICsyOCwxMiBAQAogKGFuZCBjaGFuZ2VzIHRvIGVh
-cmxpZXIgbWVudGlvbmVkIHByb2dyYW1zKQogYXJlIENvcHlyaWdodCAoQykgMTk5NC0xOTk5IEFu
-ZHJpZXMgRS4gQnJvdXdlci4KIAorVGhlIGZpbGUKKwlzZXR2dHJnYi5jCitpcyBDb3B5cmlnaHQg
-KEMpIDIwMTEgQ2Fub25pY2FsIEx0ZC4KKyAgICAgQXV0aG9yczogU2V0aCBGb3JzaGVlIDxzZXRo
-LmZvcnNoZWVAY2Fub25pY2FsLmNvbT4KKyAgICAgICAgICAgICAgRHVzdGluIEtpcmtsYW5kIDxr
-aXJrbGFuZEBjYW5vbmljYWwuY29tPgorCiBBbGwgZmlsZXMgaW4gdGhpcyBwYWNrYWdlIG1heSBi
-ZSBmcmVlbHkgY29waWVkIHVuZGVyIHRoZSB0ZXJtcwogb2YgdGhlIEdOVSBHZW5lcmFsIFB1Ymxp
-YyBMaWNlbnNlIChHUEwpLCB2ZXJzaW9uIDIsIG9yIGF0IHlvdXIKIG9wdGlvbiBhbnkgbGF0ZXIg
-dmVyc2lvbiAtIGV4Y2VwdCBwb3NzaWJseSBmb3IgdGhlIHJlc3RyaWN0aW9ucwpvbmx5IGluIHBh
-dGNoMjoKdW5jaGFuZ2VkOgotLS0ga2JkLTEuMTUub3JpZy9tYW4vbWFuOC9zZXR2dHJnYi44Cisr
-KyBrYmQtMS4xNS9tYW4vbWFuOC9zZXR2dHJnYi44CkBAIC0wLDAgKzEsMjEgQEAKKy5cIiBAKCMp
-bWFuL21hbjgvc2V0dnRyZ2IuOAkxLjAgTWFyICAzIDEyOjMyOjE4IENTVCAyMDExCisuVEggU0VU
-VlRSR0IgOCAiMyBNYXIgMjAxMSIgIlNldCBWaXJ0dWFsIFRlcm1pbmFsIFJHQiBDb2xvcnMiCisu
-U0ggTkFNRQorc2V0dnRyZ2IgXC0gc2V0IHRoZSB2aXJ0dWFsIHRlcm1pbmFsIFJHQiBjb2xvcnMK
-Ky5TSCBTWU5PUFNJUworLkIgc2V0dnRyZ2IKKy5JIHZnYXxbRklMRV0KKy5TSCBERVNDUklQVElP
-TgorVGhlCisuSSBzZXR2dHJnYgorY29tbWFuZCB0YWtlcyBhIHNpbmdsZSBhcmd1bWVudCwgZWl0
-aGVyIHRoZSBzdHJpbmcgInZnYSIsIG9yIGEgcGF0aCB0byBhIGZpbGUgY29udGFpbmluZyB0aGUg
-cmVkLCBncmVlbiwgYW5kIGJsdWUgY29sb3JzIHRvIGJlIHVzZWQgYnkgdGhlIExpbnV4IHZpcnR1
-YWwgdGVybWluYWxzLgorCitJZiB5b3UgdXNlIHRoZSBGSUxFIHBhcmFtZXRlciwgRklMRSBzaG91
-bGQgYmUgZXhhY3RseSAzIGxpbmVzIG9mIDE2IGNvbW1hLXNlcGFyYXRlZCBkZWNpbWFsIHZhbHVl
-cyBmb3IgUkVELCBHUkVFTiwgYW5kIEJMVUUuCisKK1RvIHNlZWQgYSB2YWxpZCBGSUxFOgorICBj
-YXQgL3N5cy9tb2R1bGUvdnQvcGFyYW1ldGVycy9kZWZhdWx0X3tyZWQsZ3JuLGJsdX0gPiBGSUxF
-CisKK0FuZCB0aGVuIGVkaXQgdGhlIHZhbHVlcyBpbiBGSUxFLgorCisuU0ggQVVUSE9SCitUaGlz
-IG1hbnBhZ2UgYW5kIHRoZSB1dGlsaXR5IHdlcmUgd3JpdHRlbiBieSBEdXN0aW4gS2lya2xhbmQg
-PGtpcmtsYW5kQGNhbm9uaWNhbC5jb20+IGZvciBVYnVudHUgc3lzdGVtcyAoYnV0IG1heSBiZSB1
-c2VkIGJ5IG90aGVycykuICAgUGVybWlzc2lvbiBpcyAgZ3JhbnRlZCB0byBjb3B5LCBkaXN0cmli
-dXRlIGFuZC9vciBtb2RpZnkgdGhpcyBkb2N1bWVudCBhbmQgdGhlIHV0aWxpdHkgdW5kZXIgdGhl
-IHRlcm1zIG9mIHRoZSBHTlUgR2VuZXJhbCBQdWJsaWMgTGljZW5zZSwgVmVyc2lvbiAyIG9yIGFu
-eSBsYXRlciB2ZXJzaW9uIHB1Ymxpc2hlZCBieSB0aGUgRnJlZSBTb2Z0d2FyZSBGb3VuZGF0aW9u
-LiAgVGhlIGNvbXBsZXRlIHRleHQgIG9mICB0aGUgIEdOVSAgR2VuZXJhbCAgUHVibGljICBMaWNl
-bnNlICBjYW4gIGJlICBmb3VuZCAgaW4gIC91c3Ivc2hhcmUvY29tbW9uLWxpY2Vuc2VzL0dQTC0y
-ICBvbiAgRGViaWFuL1VidW50dSAgc3lzdGVtcywgb3Igb24gdGhlIHdlYiBhdCBodHRwOi8vd3d3
-LmdudS5vcmcvbGljZW5zZXMvZ3BsMi50eHQuCm9ubHkgaW4gcGF0Y2gyOgp1bmNoYW5nZWQ6Ci0t
-LSBrYmQtMS4xNS5vcmlnL21hbi9tYW44L01ha2VmaWxlLmFtCisrKyBrYmQtMS4xNS9tYW4vbWFu
-OC9NYWtlZmlsZS5hbQpAQCAtMSw2ICsxLDYgQEAKIGdlbl9NQU5TID0gbG9hZHVuaW1hcC44IG1h
-cHNjcm4uOCBzZXRmb250LjgKIGRpc3RfbWFuX01BTlMgPSBnZXRrZXljb2Rlcy44IGtiZHJhdGUu
-OCByZXNpemVjb25zLjggc2V0a2V5Y29kZXMuOCBcCi0JCXNob3djb25zb2xlZm9udC44ICQoZ2Vu
-X01BTlMpCisJCXNob3djb25zb2xlZm9udC44IHNldHZ0cmdiLjggJChnZW5fTUFOUykKIAogaW5z
-dGFsbC1kYXRhLWhvb2s6CiAJY2QgJChERVNURElSKSQobWFuZGlyKS9tYW44ICYmIFwKb25seSBp
-biBwYXRjaDI6CnVuY2hhbmdlZDoKLS0tIGtiZC0xLjE1Lm9yaWcvc3JjL01ha2VmaWxlLmFtCisr
-KyBrYmQtMS4xNS9zcmMvTWFrZWZpbGUuYW0KQEAgLTQsNyArNCw3IEBACiBQUk9HUyA9IFwKIAlk
-dW1wa2V5cyBsb2Fka2V5cyBzaG93a2V5IHNldGZvbnQgc2hvd2NvbnNvbGVmb250IFwKIAlzZXRs
-ZWRzIHNldG1ldGFtb2RlIGtiZF9tb2RlIGNodnQgZGVhbGxvY3Z0IFwKLQlwc2Z4dGFibGUga2Jk
-cmF0ZSBmZ2NvbnNvbGUgb3BlbnZ0CisJcHNmeHRhYmxlIGtiZHJhdGUgZmdjb25zb2xlIG9wZW52
-dCBzZXR2dHJnYgogCiBpZiBLRVlDT0RFU19QUk9HUwogUFJPR1MgKz0gZ2V0a2V5Y29kZXMgc2V0
-a2V5Y29kZXMKQEAgLTU0LDYgKzU0LDcgQEAKIHNjcmVlbmR1bXBfU09VUkNFUyAgICAgID0gJChB
-TExfUykgc2NyZWVuZHVtcC5jICQoWE1BTF9TKQogc2V0Zm9udF9TT1VSQ0VTICAgICAgICAgPSAk
-KEFMTF9TKSBzZXRmb250LmMgJChGSU5EX1MpICQoWE1BTF9TKSAkKEdFVEZEX1MpIG1hcHNjcm4u
-YyAkKEtETUFfUykgJChQU0ZfUykgJChVVEY4X1MpIGtkZm9udG9wLmMga2Rmb250b3AuaCAkKFVO
-SU1fUykKIHNldGtleWNvZGVzX1NPVVJDRVMgICAgID0gJChBTExfUykgc2V0a2V5Y29kZXMuYyAk
-KEdFVEZEX1MpCitzZXR2dHJnYl9TT1VSQ0VTICAgICAgICA9ICQoQUxMX1MpIHNldHZ0cmdiLmMg
-JChHRVRGRF9TKQogc2V0bG9nY29uc19TT1VSQ0VTICAgICAgPSAkKEFMTF9TKSBzZXRsb2djb25z
-LmMgJChHRVRGRF9TKQogc2V0cGFsZXR0ZV9TT1VSQ0VTICAgICAgPSAkKEFMTF9TKSBzZXRwYWxl
-dHRlLmMgJChHRVRGRF9TKQogc2V0dmVzYWJsYW5rX1NPVVJDRVMgICAgPSAkKEFMTF9TKSBzZXR2
-ZXNhYmxhbmsuYyAkKEdFVEZEX1MpCm9ubHkgaW4gcGF0Y2gyOgp1bmNoYW5nZWQ6Ci0tLSBrYmQt
-MS4xNS5vcmlnL3NyYy9zZXR2dHJnYi5jCisrKyBrYmQtMS4xNS9zcmMvc2V0dnRyZ2IuYwpAQCAt
-MCwwICsxLDEzNiBAQAorLyoKKyAqICAgIHNldHZ0cmdiIC0gc2V0IHRoZSB2aXJ0dWFsIHRlcm1p
-bmFsIFJHQiBjb2xvcnMKKyAqICAgIENvcHlyaWdodCAoQykgMjAxMSBDYW5vbmljYWwgTHRkLgor
-ICoKKyAqICAgIEF1dGhvcnM6IFNldGggRm9yc2hlZSA8c2V0aC5mb3JzaGVlQGNhbm9uaWNhbC5j
-b20+CisgKgkgICAgICAgRHVzdGluIEtpcmtsYW5kIDxraXJrbGFuZEBjYW5vbmljYWwuY29tPgor
-ICoKKyAqICAgIFRoaXMgcHJvZ3JhbSBpcyBmcmVlIHNvZnR3YXJlOyB5b3UgY2FuIHJlZGlzdHJp
-YnV0ZSBpdCBhbmQvb3IgbW9kaWZ5CisgKiAgICBpdCB1bmRlciB0aGUgdGVybXMgb2YgdGhlIEdO
-VSBHZW5lcmFsIFB1YmxpYyBMaWNlbnNlIGFzIHB1Ymxpc2hlZCBieQorICogICAgdGhlIEZyZWUg
-U29mdHdhcmUgRm91bmRhdGlvbjsgZWl0aGVyIHZlcnNpb24gMiBvZiB0aGUgTGljZW5zZSwgb3IK
-KyAqICAgIChhdCB5b3VyIG9wdGlvbikgYW55IGxhdGVyIHZlcnNpb24uCisgKiAgIAorICogICAg
-VGhpcyBwcm9ncmFtIGlzIGRpc3RyaWJ1dGVkIGluIHRoZSBob3BlIHRoYXQgaXQgd2lsbCBiZSB1
-c2VmdWwsCisgKiAgICBidXQgV0lUSE9VVCBBTlkgV0FSUkFOVFk7IHdpdGhvdXQgZXZlbiB0aGUg
-aW1wbGllZCB3YXJyYW50eSBvZgorICogICAgTUVSQ0hBTlRBQklMSVRZIG9yIEZJVE5FU1MgRk9S
-IEEgUEFSVElDVUxBUiBQVVJQT1NFLiAgU2VlIHRoZQorICogICAgR05VIEdlbmVyYWwgUHVibGlj
-IExpY2Vuc2UgZm9yIG1vcmUgZGV0YWlscy4KKyAqIAorICogICAgWW91IHNob3VsZCBoYXZlIHJl
-Y2VpdmVkIGEgY29weSBvZiB0aGUgR05VIEdlbmVyYWwgUHVibGljIExpY2Vuc2UgYWxvbmcKKyAq
-ICAgIHdpdGggdGhpcyBwcm9ncmFtOyBpZiBub3QsIHdyaXRlIHRvIHRoZSBGcmVlIFNvZnR3YXJl
-IEZvdW5kYXRpb24sIEluYy4sCisgKiAgICA1MSBGcmFua2xpbiBTdHJlZXQsIEZpZnRoIEZsb29y
-LCBCb3N0b24sIE1BIDAyMTEwLTEzMDEgVVNBLgorICoKKyAqLworCisjaW5jbHVkZSA8c3RkaW8u
-aD4KKyNpbmNsdWRlIDxzdGRsaWIuaD4KKyNpbmNsdWRlIDxzdHJpbmcuaD4KKyNpbmNsdWRlIDxz
-eXMvdHlwZXMuaD4KKyNpbmNsdWRlIDxzeXMvc3RhdC5oPgorI2luY2x1ZGUgPGZjbnRsLmg+Cisj
-aW5jbHVkZSA8dW5pc3RkLmg+CisjaW5jbHVkZSA8c3lzL2lvY3RsLmg+CisjaW5jbHVkZSA8bGlu
-dXgva2QuaD4KKyNpbmNsdWRlIDxlcnJuby5oPgorCisvKiBTdGFuZGFyZCBWR0EgdGVybWluYWwg
-Y29sb3JzLCBtYXRjaGluZyB0aG9zZSBoYXJkY29kZWQgaW4gdGhlIExpbnV4IGtlcm5lbCdzCisg
-KiBkcml2ZXJzL3R0eS92dC92dC5jCisgKi8KK3Vuc2lnbmVkIGNoYXIgdmdhX2NvbG9yc1tdID0g
-eworCTB4MDAsIDB4MDAsIDB4MDAsCisJMHhhYSwgMHgwMCwgMHgwMCwKKwkweDAwLCAweGFhLCAw
-eDAwLAorCTB4YWEsIDB4NTUsIDB4MDAsCisJMHgwMCwgMHgwMCwgMHhhYSwKKwkweGFhLCAweDAw
-LCAweGFhLAorCTB4MDAsIDB4YWEsIDB4YWEsCisJMHhhYSwgMHhhYSwgMHhhYSwKKwkweDU1LCAw
-eDU1LCAweDU1LAorCTB4ZmYsIDB4NTUsIDB4NTUsCisJMHg1NSwgMHhmZiwgMHg1NSwKKwkweGZm
-LCAweGZmLCAweDU1LAorCTB4NTUsIDB4NTUsIDB4ZmYsCisJMHhmZiwgMHg1NSwgMHhmZiwKKwkw
-eDU1LCAweGZmLCAweGZmLAorCTB4ZmYsIDB4ZmYsIDB4ZmYsCit9OworCisvKiBVc2FnZSBzdGF0
-ZW1lbnQgKi8KK3ZvaWQgdXNhZ2Uodm9pZCkgeworCWZwcmludGYoc3RkZXJyLAorIlxuVVNBR0U6
-IHNldHZ0cmdiIHZnYXxbRklMRV1cbiIKKyJcbiIKKyJJZiB5b3UgdXNlIHRoZSBGSUxFIHBhcmFt
-ZXRlciwgRklMRSBzaG91bGQgYmUgZXhhY3RseSAzIGxpbmVzIG9mXG4iCisiY29tbWEtc2VwYXJh
-dGVkIGRlY2ltYWwgdmFsdWVzIGZvciBSRUQsIEdSRUVOLCBhbmQgQkxVRS5cbiIKKyJcbiIKKyJU
-byBzZWVkIGEgdmFsaWQgRklMRTpcbiIKKyIgIGNhdCAvc3lzL21vZHVsZS92dC9wYXJhbWV0ZXJz
-L2RlZmF1bHRfe3JlZCxncm4sYmx1fSA+IEZJTEVcbiIKKyJcbiIKKyJBbmQgdGhlbiBlZGl0IHRo
-ZSB2YWx1ZXMgaW4gRklMRS5cblxuIgorKTsKKwlleGl0KEVJTlZBTCk7Cit9CisKK2ludCBtYWlu
-KGludCBhcmdjLCBjb25zdCBjaGFyICphcmd2W10pIHsKKwlpbnQgZmQ7CisJRklMRSAqZnAgPSBO
-VUxMOworCWludCBpLCBqOworCWNoYXIgKmM7CisJdW5zaWduZWQgY2hhciAqY21hcDsKKwljaGFy
-IHNbMTAyNF07CisKKwkvKiBNdXN0IGhhdmUgYXQgbGVhc3Qgb25lIGFyZ3VtZW50ICovCisJaWYg
-KGFyZ2MgIT0gMikKKwkJdXNhZ2UoKTsKKworCWlmIChzdHJjbXAoYXJndlsxXSwgInZnYSIpID09
-IDApCisJCS8qIFVzZSB0aGUgU3RhbmRhcmQgVkdBIGNvbG9ycyAqLworCQljbWFwID0gdmdhX2Nv
-bG9yczsKKwllbHNlIGlmIChmcCA9IGZvcGVuKGFyZ3ZbMV0sICJyIiApKSB7CisJCS8qIFVzZSBh
-IGNvbG9yIHBhbGV0dGUgc3BlY2lmaWVkIGluIGEgZmlsZSAqLworCQkvKiBBbGxvY2F0ZSBhIDQ4
-IGNoYXJhY3RlciBhcnJheSAqLworCQljbWFwID0gY2FsbG9jKDMqMTYsIHNpemVvZih1bnNpZ25l
-ZCBjaGFyKSk7CisJCWZvciAoaT0wOyBpPDM7IGkrKykgeworCQkJaiA9IDA7CisJCQkvKiBSZXRy
-aWV2ZSBhIGxpbmUgZnJvbSBmaWxlICovCisJCQkvKiBUb2tlbml6ZSB0aGUgQ1NWIHN0cmluZywg
-Y29udmVydCB0byBpbnQsIHRoZW4gdG8gY2hhciAqLworCQkJaWYgKGZnZXRzKHMsIHNpemVvZihz
-KSwgZnApKSB7CisJCQkJaWYgKChjID0gc3RydG9rKHMsICIsIikpICE9IE5VTEwpCisJCQkJCWNt
-YXBbaStqKjNdID0gKHVuc2lnbmVkIGNoYXIpYXRvaShjKTsKKwkJCQllbHNlIHsKKwkJCQkJZnBy
-aW50ZihzdGRlcnIsICJFUlJPUjogRXJyb3IgcmVhZGluZyBjb2xvciB2YWx1ZSBhdCBsaW5lIFsl
-ZF0sIHBvc2l0aW9uIFslZF0sIGZpbGUgWyVzXVxuIiwgaSsxLCAxLCBhcmd2WzFdKTsKKwkJCQkJ
-dXNhZ2UoKTsKKwkJCQl9CisJCQkJZm9yIChqPTE7IGo8MTY7IGorKykgeworCQkJCQlpZiAoKGMg
-PSBzdHJ0b2soTlVMTCwgIiwiKSkgIT0gTlVMTCkKKwkJCQkJCWNtYXBbaStqKjNdID0gKHVuc2ln
-bmVkIGNoYXIpYXRvaShjKTsKKwkJCQkJZWxzZSB7CisJCQkJCQlmcHJpbnRmKHN0ZGVyciwgIkVS
-Uk9SOiBFcnJvciByZWFkaW5nIGNvbG9yIHZhbHVlIGF0IGxpbmUgWyVkXSwgcG9zaXRpb24gWyVk
-XSwgZmlsZSBbJXNdXG4iLCBpKzEsIGorMSwgYXJndlsxXSk7CisJCQkJCQl1c2FnZSgpOworCQkJ
-CQl9CisJCQkJfQorCQkJfSBlbHNlIHsKKwkJCQlmcHJpbnRmKHN0ZGVyciwgIkVSUk9SOiBJbnZh
-bGlkIGZpbGUgYXQgWyVzXVxuIiwgYXJndlsxXSk7CisJCQkJdXNhZ2UoKTsKKwkJCX0KKwkJfQor
-CQlmY2xvc2UoZnApOworCX0gZWxzZSB7CisJCXBlcnJvcihhcmd2WzFdKTsKKwkJdXNhZ2UoKTsK
-Kwl9CisKKwkvKiBFbnN1cmUgdGhhdCB0aGlzIHVzZXIgY2FuIG9wZW4gdHR5LCBiZWZvcmUgZ29p
-bmcgZnVydGhlciAqLworCWZkID0gb3BlbigiL2Rldi90dHkwIiwgT19SRE9OTFkpOworCWlmIChm
-ZCA8IDApIHsKKwkJcGVycm9yKGFyZ3ZbMV0pOworCQlleGl0KGVycm5vKTsKKwl9CisKKwkvKiBB
-cHBseSB0aGUgY29sb3IgbWFwIHRvIHRoZSB0dHkgdmlhIGlvY3RsICovCisJaWYgKGlvY3RsKGZk
-LCBQSU9fQ01BUCwgY21hcCkgPCAwKSB7CisJCXBlcnJvcigiaW9jdGwiKTsKKwkJZXhpdChlcnJu
-byk7CisJfQorCWNsb3NlKGZkKTsKKwlyZXR1cm4oMCk7Cit9Cg==
---bcaec51f986190829d049f90cbef--
+iEYEARECAAYFAk2SVGoACgkQfKvmrJ41Nh6F3ACfT1wFOaEHgINID4HEJPevPbW3
+kpsAn3nIAMV+NMoiBCFtbriEvgZ9QN1e
+=XZke
+-----END PGP SIGNATURE-----
+
+--FN+gV9K+162wdwwF--
 
