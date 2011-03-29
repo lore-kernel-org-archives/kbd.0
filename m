@@ -1,17 +1,24 @@
-Return-Path: <ldv@altlinux.org>
-Date: Wed, 30 Mar 2011 01:51:39 +0400
-From: "Dmitry V. Levin" <ldv@altlinux.org>
-To: Linux console tools development discussion <kbd@lists.altlinux.org>
-Message-ID: <20110329215138.GE28581@altlinux.org>
-References: <20110321214236.GA13370@graeme> <4D8C9693.9040006@gmail.com>
-	<20110326223322.GA21591@altlinux.org> <4D8F0463.1050207@gmail.com>
-	<20110328111918.GC15694@altlinux.org> <4D90F890.9000703@gmail.com>
-Mime-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha1;
-	protocol="application/pgp-signature"; boundary="FN+gV9K+162wdwwF"
-Content-Disposition: inline
-In-Reply-To: <4D90F890.9000703@gmail.com>
-X-fingerprint: FE4C 93AB E19A 2E4C CB5D  3E4E 7CAB E6AC 9E35 361E
+Return-Path: <gladkov.alexey@gmail.com>
+X-Spam-Checker-Version: SpamAssassin 3.2.5 (2008-06-10) on sa.int.altlinux.org
+X-Spam-Level: 
+X-Spam-Status: No, score=-0.8 required=5.0 tests=BAYES_00, DNS_FROM_OPENWHOIS, 
+	SPF_NEUTRAL autolearn=no version=3.2.5
+Message-ID: <4D925CE8.8020303@gmail.com>
+Date: Wed, 30 Mar 2011 02:27:52 +0400
+From: Alexey Gladkov <gladkov.alexey@gmail.com>
+User-Agent: Mozilla/5.0 (X11; U; Linux i686; en-US;
+	rv:1.9.2.16pre) Gecko/20110308 Lightning/1.0b3pre
+	Thunderbird/3.1.10pre
+MIME-Version: 1.0
+To: kbd@lists.altlinux.org
+References: <20110321214236.GA13370@graeme>
+	<4D8C9693.9040006@gmail.com>	<20110326223322.GA21591@altlinux.org>
+	<4D8F0463.1050207@gmail.com>	<20110328111918.GC15694@altlinux.org>
+	<4D90F890.9000703@gmail.com> <20110329215138.GE28581@altlinux.org>
+In-Reply-To: <20110329215138.GE28581@altlinux.org>
+X-Enigmail-Version: 1.1.2
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 Subject: Re: [kbd] New vt_mode tool for kbd?
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
@@ -25,48 +32,16 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
 	<mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Tue, 29 Mar 2011 21:51:40 -0000
+X-List-Received-Date: Tue, 29 Mar 2011 22:27:58 -0000
 
+30.03.2011 01:51, Dmitry V. Levin wrote:
+> Fine with me.
 
---FN+gV9K+162wdwwF
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+http://git.altlinux.org/people/legion/packages/kbd.git?p=kbd.git;a=commitdiff;h=4578bbc6
 
-On Tue, Mar 29, 2011 at 01:07:28AM +0400, Alexey Gladkov wrote:
-> 28.03.2011 15:19, Dmitry V. Levin wrote:
-> > This interface would be both script-friendly and extensible.
->=20
-> Ok. Another implementation. How about this ?
+Applied. Thanks, Dmitry for your advices!
 
-Fine with me.
+-- 
+Rgrds, legion
 
-> static int
-> answer(char *ans) {
-
-I'd change this and some others "char *" to "const char *", but it's not
-important.
-
-> 		return !strcasecmp(value, ans) ? EXIT_SUCCESS : EXIT_FAILURE;
-
-I'd code it a bit differently:
-		return strcasecmp(value, ans) ? EXIT_FAILURE : EXIT_SUCCESS;
-
-
---=20
-ldv
-
---FN+gV9K+162wdwwF
-Content-Type: application/pgp-signature
-Content-Disposition: inline
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.10 (GNU/Linux)
-
-iEYEARECAAYFAk2SVGoACgkQfKvmrJ41Nh6F3ACfT1wFOaEHgINID4HEJPevPbW3
-kpsAn3nIAMV+NMoiBCFtbriEvgZ9QN1e
-=XZke
------END PGP SIGNATURE-----
-
---FN+gV9K+162wdwwF--
 
