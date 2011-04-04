@@ -1,44 +1,29 @@
-Return-Path: <dustin.kirkland@gmail.com>
+Return-Path: <michi@uiae.at>
 X-Spam-Checker-Version: SpamAssassin 3.2.5 (2008-06-10) on sa.int.altlinux.org
 X-Spam-Level: 
-X-Spam-Status: No, score=-2.5 required=5.0 tests=BAYES_00, DNS_FROM_OPENWHOIS, 
-	RCVD_IN_DNSWL_LOW,SPF_PASS autolearn=no version=3.2.5
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:mime-version:sender:in-reply-to:references:date
-	:x-google-sender-auth:message-id:subject:from:to:cc:content-type
-	:content-transfer-encoding;
-	bh=UvOktEaAvToTJk0fbsgYZAu0rz3QNhXWrXAmUl1Zgzw=;
-	b=q9JqJ++NkImtcezKSqMxduddgD53NGCDhzT+SF31Ow8MeMZCaTdFTgbeyAGdn+nypn
-	LsMJxfhDDQlrISEPIoDcC/jRB82pDgXJEYPxFTG8Hd/ihfNssJz4r6fNnSLFJvy3D6AF
-	hRg2SW6R/A3CeYFfHK6nC78fCtKqyyZhOwhIA=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=mime-version:sender:in-reply-to:references:date
-	:x-google-sender-auth:message-id:subject:from:to:cc:content-type
-	:content-transfer-encoding;
-	b=uGCliRhad6BFDvfGm9SKIg5IOFxAxKflW4JaHsUthr+PzhY8iYcqNpK16CFAlhMvM5
-	vD6WelQsDNXQ5+lpdfLInqqsD1Cb1vmWDHodB6nAOnKt23i6wiVnjHzI5AHPw+IlbAzs
-	STK8WCp2iw+q6r65Zx6fAkDSsYIXAGg9vlB+Y=
-MIME-Version: 1.0
-Sender: dustin.kirkland@gmail.com
-In-Reply-To: <4D99DA77.8060408@gmail.com>
+X-Spam-Status: No, score=-1.5 required=5.0 tests=BAYES_00,DNS_FROM_OPENWHOIS
+	autolearn=no version=3.2.5
+Date: Mon, 4 Apr 2011 18:38:12 +0200
+From: Michael Schutte <michi@uiae.at>
+To: Linux console tools development discussion <kbd@lists.altlinux.org>
+Message-ID: <20110404163812.GA4908@graeme>
+Mail-Followup-To: Linux console tools development discussion
+	<kbd@lists.altlinux.org>, 
+	Dustin Kirkland <kirkland@ubuntu.com>
 References: <AANLkTinA-dur8+mqEpMLHorD-OOPCJZiDTk3fO+X68Op@mail.gmail.com>
 	<AANLkTi=pvp8zcCLEvwTuFE3EMmavA4OPD6Pi-exHWBax@mail.gmail.com>
 	<4D966218.1000909@gmail.com>
 	<BANLkTinW4DQpVTWNqHv2StnJDEnvXPAbBw@mail.gmail.com>
 	<4D99D1B4.1070303@gmail.com>
 	<BANLkTikH3OJJK89aJ_82L23mSq+2L75vjA@mail.gmail.com>
-	<4D99DA77.8060408@gmail.com>
-Date: Mon, 4 Apr 2011 10:02:36 -0500
-X-Google-Sender-Auth: Yuqc18TXmbqKIx9pWngxa_pn82A
-Message-ID: <BANLkTin3_bnWZ=7ysqRxG5e_pAJjyXJ1XA@mail.gmail.com>
-From: Dustin Kirkland <kirkland@ubuntu.com>
-To: Alexey Gladkov <gladkov.alexey@gmail.com>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-X-Mailman-Approved-At: Mon, 04 Apr 2011 15:40:44 +0000
-Cc: Seth Forshee <seth.forshee@canonical.com>,
-	Michael Schutte <michi@debian.org>,
-	Linux console tools development discussion <kbd@lists.altlinux.org>
+MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha256;
+	protocol="application/pgp-signature"; boundary="0F1p//8PRICkK4MW"
+Content-Disposition: inline
+In-Reply-To: <BANLkTikH3OJJK89aJ_82L23mSq+2L75vjA@mail.gmail.com>
+Jabber-ID: michi@uiae.at
+User-Agent: Mutt/1.5.17 (2007-11-01)
+Cc: Dustin Kirkland <kirkland@ubuntu.com>
 Subject: Re: [kbd] Feature Request: add the setvtrgb utility
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
@@ -52,36 +37,45 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
 	<mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Mon, 04 Apr 2011 15:02:43 -0000
+X-List-Received-Date: Mon, 04 Apr 2011 16:38:28 -0000
 
-On Mon, Apr 4, 2011 at 9:49 AM, Alexey Gladkov <gladkov.alexey@gmail.com> w=
-rote:
-> 04.04.2011 18:24, Dustin Kirkland wrote:
->>> Historically, all authors are listed in the COPYING. Of course, I have
->>> listed you among the authors. Look at my commit.
->>>
->>> Is it ok for you ?
->>
->> Looks good! =A0Thanks so much for being a great upstream, reviewing,
->> rewriting, and accepting this upstream in such a timely manner ;-)
->>
->> Do you have any roadmap or schedule for the next kbd release that
->> would include this utility?
->
-> I'd really like to solve the problem of duplication of names of files
-> in directories (it's the goal for 1.6). I am currently working on
-> optimizing loadkeys. If you need this utility I can do an 1.15.3
-> release. But I need help to test the refs/heads/loadkeys branch.
 
-It's not urgent, per se.  We're carrying the diff we need in Ubuntu
-for now.  Ideally, we'll re-sync Ubuntu with Debian in ~3 months or
-so.  Hopefully by that time, a) you've released 1.6 or a 1.15.3, and
-b) the Debian maintainer (Michael Schutte on CC) has merged your new
-release into Debian's unstable.
+--0F1p//8PRICkK4MW
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
+Alexey,
+
+On Mon, Apr 04, 2011 at 09:24:01AM -0500, Dustin Kirkland wrote:
+> Looks good!  Thanks so much for being a great upstream, reviewing,
+> rewriting, and accepting this upstream in such a timely manner ;-)
+
+Same from me, thanks a lot for being so responsive!  We really
+appreciate that in the downstream department :-)
+
+Cheers,
 --=20
-:-Dustin
+Michael Schutte                   | michi@{uiae.at,debian.org}
+Innsbruck, Austria                | happily accepting encrypted mail
+OpenPGP: 0x16fb 517b a866 c3f6 8f11 1485 f3e4 122f 1D8C 261A
 
-Dustin Kirkland
-Ubuntu Core Developer
+--0F1p//8PRICkK4MW
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: Digital signature
+Content-Disposition: inline
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.11 (GNU/Linux)
+
+iQEcBAEBCAAGBQJNmfPwAAoJEPPkEi8djCYa4+4H/jR4hGoZXbYxqD50O8H4OCg+
+2ZrWXQ+gpPWpEl95MoCUJ432wWwqeFnTCZkGpbdjH33B8ED3DFxjWeW/lF9z5qWv
+zikIBswgsSmbloPEgaAfS1fKXSrfbGd8KrXJrEDu+bkIQjMpRfrzkKj5yCsd5O5x
+c0qd7Gz8XZMHxdzV9+XLC5XzWuinT2Nh0H8ojJv0iFgTVtwS4Fs+EfRcVDSrGXvK
+m2XLft3BYrxAo63cDK97AVp3dbIo8DArpMuvFOldwPohx3KY7XRwfAW6YSW4ohPe
+KU3g7PRpazR7ZHrYvzvvj70/6lJvcqs+FGTBaU2iVnwO3VHBhgakROUuIHf675U=
+=QPr4
+-----END PGP SIGNATURE-----
+
+--0F1p//8PRICkK4MW--
 
