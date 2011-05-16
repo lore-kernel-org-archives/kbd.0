@@ -1,20 +1,23 @@
-Return-Path: <gladkov.alexey@gmail.com>
+Return-Path: <vapier@gentoo.org>
 X-Spam-Checker-Version: SpamAssassin 3.2.5 (2008-06-10) on sa.int.altlinux.org
 X-Spam-Level: 
-X-Spam-Status: No, score=-0.8 required=5.0 tests=BAYES_00, DNS_FROM_OPENWHOIS, 
-	SPF_NEUTRAL autolearn=no version=3.2.5
-Message-ID: <4DCF0F6B.506@gmail.com>
-Date: Sun, 15 May 2011 03:25:31 +0400
-From: Alexey Gladkov <gladkov.alexey@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux i686; en-US;
-	rv:1.9.2.17pre) Gecko/20110409 Lightning/1.0b3pre
-	Thunderbird/3.1.10pre
+X-Spam-Status: No, score=-5.4 required=5.0 tests=AWL,BAYES_00,
+	DNS_FROM_OPENWHOIS, RCVD_IN_DNSWL_MED,
+	SPF_PASS autolearn=ham version=3.2.5
+From: Mike Frysinger <vapier@gentoo.org>
+Organization: wh0rd.org
+To: kbd@lists.altlinux.org
+Date: Sun, 15 May 2011 22:21:02 -0400
+User-Agent: KMail/1.13.7 (Linux/2.6.37.3; KDE/4.6.3; x86_64; ; )
+References: <4DCF0F6B.506@gmail.com>
+In-Reply-To: <4DCF0F6B.506@gmail.com>
 MIME-Version: 1.0
-To: Linux console tools development discussion <kbd@lists.altlinux.org>
-X-Enigmail-Version: 1.1.2
-Content-Type: text/plain; charset=ISO-8859-1
+Content-Type: multipart/signed; boundary="nextPart2175172.FPLQqb5lEZ";
+	protocol="application/pgp-signature"; micalg=pgp-sha1
 Content-Transfer-Encoding: 7bit
-Subject: [kbd] [ANNOUNCE] kbd-1.15.3 (stable)
+Message-Id: <201105152221.03095.vapier@gentoo.org>
+Cc: Alexey Gladkov <gladkov.alexey@gmail.com>
+Subject: Re: [kbd] [ANNOUNCE] kbd-1.15.3 (stable)
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
 Precedence: list
@@ -27,39 +30,99 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
 	<mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Sat, 14 May 2011 23:25:37 -0000
+X-List-Received-Date: Mon, 16 May 2011 02:21:19 -0000
 
-kbd 1.15.3 Release Notes
-==========================
+--nextPart2175172.FPLQqb5lEZ
+Content-Type: Text/Plain;
+  charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 
-The kbd-1.15.3 is available at
+seems like the gettext integration isnt quite right.  using gettext-0.18.1=
+=20
+over here ...
 
-ftp://ftp.kernel.org/pub/linux/utils/kbd/
-ftp://ftp.altlinux.org/pub/people/legion/kbd/
+first, the timestamps are off:
+$ tar xf kbd-1.15.3.tar.gz
+$ cd kbd-1.15.3
+$ ./configure -q
+$ make -d >& log
+=2E..
+     Considering target file `aclocal.m4'.
+       Pruning file `m4/gettext.m4'.
+       Pruning file `m4/iconv.m4'.
+       Pruning file `m4/lib-ld.m4'.
+       Pruning file `m4/lib-link.m4'.
+       Pruning file `m4/lib-prefix.m4'.
+       Pruning file `m4/nls.m4'.
+       Pruning file `m4/po.m4'.
+       Pruning file `m4/progtest.m4'.
+       Pruning file `configure.ac'.
+      Finished prerequisites of target file `aclocal.m4'.
+      Prerequisite `m4/gettext.m4' is older than target `aclocal.m4'.
+      Prerequisite `m4/iconv.m4' is older than target `aclocal.m4'.
+      Prerequisite `m4/lib-ld.m4' is older than target `aclocal.m4'.
+      Prerequisite `m4/lib-link.m4' is older than target `aclocal.m4'.
+      Prerequisite `m4/lib-prefix.m4' is older than target `aclocal.m4'.
+      Prerequisite `m4/nls.m4' is older than target `aclocal.m4'.
+      Prerequisite `m4/po.m4' is older than target `aclocal.m4'.
+      Prerequisite `m4/progtest.m4' is older than target `aclocal.m4'.
+      Prerequisite `configure.ac' is newer than target `aclocal.m4'.
+     Must remake target `aclocal.m4'.
+Invoking recipe from Makefile:266 to update target `aclocal.m4'.
+CDPATH=3D"${ZSH_VERSION+.}:" && cd . && /bin/sh /usr/local/gentoo-x86/sys-
+apps/kbd/kbd-1.15.3/config/missing --run aclocal-1.11 -I m4
+=2E..
 
-Feedback and bug reports, as always, are welcomed.
+next, the translation files themselves seem to be a bit outdated:
+$ make
+=2E..
+make[3]: Entering directory `.../kbd-1.15.3/po'
+make[3]: `cs.gmo' is up to date.
+make[3]: `da.gmo' is up to date.
+make[3]: `de.gmo' is up to date.
+make[3]: `el.gmo' is up to date.
+make[3]: `eo.gmo' is up to date.
+rm -f es.gmo && /usr/bin/gmsgfmt -c --statistics -o es.gmo es.po
+es.po:1366: 'msgstr' is not a valid C format string, unlike 'msgid'. Reason=
+:=20
+The string refers to arguments both through absolute argument numbers and=20
+through unnumbered argument specifications.
+/usr/bin/gmsgfmt: found 1 fatal error
+204 translated messages, 38 fuzzy translations, 50 untranslated messages.
+make[3]: *** [es.gmo] Error 1
+=2E..
 
-Changelog:
-----------
+unrelated, `make dist` doesnt seem to work at all:
+$ make dist
+=2E..
+make[1]: Entering directory `.../kbd-1.15.3/src'
+make[1]: *** No rule to make target `analyze.l', needed by `analyze.c'.  St=
+op.
+make[1]: Leaving directory `.../kbd-1.15.3/src'
+=2E..
+=2Dmike
 
-o Build system:
-  - Drop klibc support.
-o Programs:
-  - kbdinfo: New utility to obtain information about console.
-  - setvtrgb: New utility to set the virtual terminal RGB colors.
-  - loadkeys: Add LOADKEYS_KEYMAP_PATH env variable.
-  - loadkeys: Fix some memory leaks.
-  - loadkeys: Do not set prefer_unicode for iso-8859-1.
-  - loadkeys -a: Switch to ASCII mode.
-  - loadkeys: Fix "compose as usual" for Unicode diacritics (Michael
-Schutte).
-o Keymaps:
-  - Add dvorak-ru keymap.
-o Fonts:
-  - Add LatGrkCyr fonts.
+--nextPart2175172.FPLQqb5lEZ
+Content-Type: application/pgp-signature; name=signature.asc 
+Content-Description: This is a digitally signed message part.
 
--- 
-Rgrds, legion
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v2.0.17 (GNU/Linux)
 
+iQIcBAABAgAGBQJN0IoPAAoJEEFjO5/oN/WBgHAP/j9qp8RK0QHC+b/9u6RcbvkF
+7DN40eo9BI8WCsYEMG4UE5KhgVYvAGMWXEEx53tm6CLb375nbFz3Z/QsE/7Myy8r
+zw/NLBmDtsuinvf4Xo82CJAW2nwFGjcbiU4EdnyTfXThS7NuV6aiy9Fuffa0AlEW
+1diKGBUiwLJBDjQGKDfnmV06OZG4m3WaBh54cA06tniAqPwTgBU9EWeP4PXIlR9N
+aET41N1YJLeXvS/TTXU54oGGZbmRZ+eGplLPeYRRAYKvVahWlRUflvAe4dswuTSr
+wCaiIWl4XuHCmtPpeqb1W4z8BC2BqVK2kgCz/YQkNrAW9oy+ye0X9P5wdHZy1w2v
+nmYNb42wabQ+atEcGULDT6u2SV+kWvL+qI/uG1KOmY6EuKFULsY4CJi7NQYRQG8Y
+2l8XFmOpgdwtgIdpZ81v/Xo4qolGbJfpkyc51pumggM8QydHgIzLvodH5+pg5c7f
+N3xsTfY4+jwF0fDzj1z7l76SiPJZftke/YP9FlWkHF+vdgbtHcydtN2rEHDBvWen
+ooGpgG/SglT9AoqLIjQN2VUW+/zAsJ2Frg85hn4TY/cDK0itpuCs8aT8uRJ01VIY
+gnyZs8wWGtirPj3uh3GB8exNc8+TPtcVQAatfD9dqKqXAvyw20hPREBgT33Bwohd
+mB9uKfNV5dxSDt3oUDLl
+=WJfj
+-----END PGP SIGNATURE-----
 
+--nextPart2175172.FPLQqb5lEZ--
 
