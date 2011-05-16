@@ -1,24 +1,15 @@
-Return-Path: <gladkov.alexey@gmail.com>
+Return-Path: <vapier@gentoo.org>
 X-Spam-Checker-Version: SpamAssassin 3.2.5 (2008-06-10) on sa.int.altlinux.org
 X-Spam-Level: 
-X-Spam-Status: No, score=-0.8 required=5.0 tests=BAYES_00, DNS_FROM_OPENWHOIS, 
-	SPF_NEUTRAL autolearn=no version=3.2.5
-Message-ID: <4DD1A225.9000105@gmail.com>
-Date: Tue, 17 May 2011 02:16:05 +0400
-From: Alexey Gladkov <gladkov.alexey@gmail.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux i686; en-US;
-	rv:1.9.2.17pre) Gecko/20110409 Lightning/1.0b3pre
-	Thunderbird/3.1.10pre
-MIME-Version: 1.0
+X-Spam-Status: No, score=-5.4 required=5.0 tests=AWL,BAYES_00,
+	DNS_FROM_OPENWHOIS, RCVD_IN_DNSWL_MED,
+	SPF_PASS autolearn=ham version=3.2.5
+From: Mike Frysinger <vapier@gentoo.org>
 To: kbd@lists.altlinux.org
-References: <4DCF0F6B.506@gmail.com>
-	<201105152221.03095.vapier@gentoo.org>	<4DD19610.8070009@gmail.com>
-	<20110516214241.GA14686@milliways>
-In-Reply-To: <20110516214241.GA14686@milliways>
-X-Enigmail-Version: 1.1.2
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-Subject: Re: [kbd] [ANNOUNCE] kbd-1.15.3 (stable)
+Date: Mon, 16 May 2011 19:13:29 -0400
+Message-Id: <1305587609-10904-1-git-send-email-vapier@gentoo.org>
+X-Mailer: git-send-email 1.7.5.rc3
+Subject: [kbd] [PATCH] ignore all files ending in ~
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
 Precedence: list
@@ -31,18 +22,31 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
 	<mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Mon, 16 May 2011 22:16:11 -0000
+X-List-Received-Date: Mon, 16 May 2011 23:13:36 -0000
 
-17.05.2011 01:42, Ken Moffat wrote:
->  I had it on my ToDo list, but only glanced at your post, and
-> convinced myself I had more time.  Apologies.  If I wished to split
-> hairs, I would say that the messages above are from "make install",
-> but 'make' itself ends with the same error.  It looks as if all
-> languages after 'es' have not been processed.
+Signed-off-by: Mike Frysinger <vapier@gentoo.org>
+---
+ .gitignore |    2 +-
+ 1 files changed, 1 insertions(+), 1 deletions(-)
 
-All of these bugs are fixed in git.
-
+diff --git a/.gitignore b/.gitignore
+index 4bdf45f..a3044e1 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -1,3 +1,4 @@
++*~
+ *.o
+ *.1
+ *.8
+@@ -6,7 +7,6 @@ Makefile.in
+ !po/Makefile.in
+ aclocal.m4
+ config.h
+-config.h.in~
+ config.guess
+ config.status
+ config.sub
 -- 
-Rgrds, legion
+1.7.5.rc3
 
 
