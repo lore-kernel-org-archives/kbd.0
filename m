@@ -1,19 +1,23 @@
-Return-Path: <gladkov.alexey@gmail.com>
+Return-Path: <vcrhonek@redhat.com>
 X-Spam-Checker-Version: SpamAssassin 3.2.5 (2008-06-10) on sa.int.altlinux.org
 X-Spam-Level: 
-X-Spam-Status: No, score=-0.8 required=5.0 tests=BAYES_00, DNS_FROM_OPENWHOIS, 
-	SPF_NEUTRAL autolearn=no version=3.2.5
-Message-ID: <4E596BA5.5000002@gmail.com>
-Date: Sun, 28 Aug 2011 02:11:49 +0400
-From: Alexey Gladkov <gladkov.alexey@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux i686;
-	rv:6.0) Gecko/20110825 Thunderbird/6.0
+X-Spam-Status: No, score=-6.9 required=5.0 tests=AWL,BAYES_00,
+	DNS_FROM_OPENWHOIS, RCVD_IN_DNSWL_HI, SPF_HELO_PASS,
+	SPF_PASS autolearn=ham version=3.2.5
+Message-ID: <4E5B96AC.6000904@redhat.com>
+Date: Mon, 29 Aug 2011 15:39:56 +0200
+From: Vitezslav Crhonek <vcrhonek@redhat.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:5.0) Gecko/20110707 Thunderbird/5.0
 MIME-Version: 1.0
-To: kbd@lists.altlinux.org
-X-Enigmail-Version: 1.4a1pre
-Content-Type: text/plain; charset=UTF-8
+To: Linux console tools development discussion <kbd@lists.altlinux.org>
+References: <4E539D54.1000008@redhat.com> <4E56BA58.7040907@gmail.com>
+In-Reply-To: <4E56BA58.7040907@gmail.com>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: 7bit
-Subject: [kbd] New keymaps directory structure
+X-Scanned-By: MIMEDefang 2.68 on 10.5.11.23
+Subject: Re: [kbd] New keymap (French Canadian Dvorak),
+ missing description of dumpkeys option in man page
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
 Precedence: list
@@ -26,21 +30,26 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
 	<mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Sat, 27 Aug 2011 22:11:57 -0000
+X-List-Received-Date: Mon, 29 Aug 2011 13:40:10 -0000
 
-Greetings!
+On 08/25/2011 11:10 PM, Alexey Gladkov wrote:
+> On 23.08.2011 16:30, Vitezslav Crhonek wrote:
+>> I'd like to propose you new keymap - French Canadian Dvorak (attached).
+>> Originally requested in [1].
+>
+> dvorak-fr keymap is already there.
+>
+> Maybe call the file as something else?
 
-I'd like to ask you for help. For a long time I'm trying to find a way
-how to reorganize data/keymaps directory structure to get rid of name
-and code duplication in (keybord?) layouts. I've failed to think up it
-so far. The matter is complicated by some layouts that have no
-intelligible description and therefore require manual handling. Also,
-there are layouts supporting three languages simultaneously. I've
-looked at console-setup, but their approach also seems wrong.
+Right, I missed that. dvorak-ca-fr?
 
-Does anybody have ideas on this subject?
-
--- 
-Rgrds, legion
+>
+>> There's also patch bellow, which adds missing description of
+>> --separate-lines option to the dumpkeys manpage. This option was printed
+>> in help (dumpkeys --help), but it's not mentioned in the manpage. More
+>> info is in [2].
+>
+> Thanks!
+>
 
 
