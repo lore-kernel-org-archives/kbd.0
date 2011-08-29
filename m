@@ -1,21 +1,21 @@
-Return-Path: <vcrhonek@redhat.com>
+Return-Path: <gladkov.alexey@gmail.com>
 X-Spam-Checker-Version: SpamAssassin 3.2.5 (2008-06-10) on sa.int.altlinux.org
 X-Spam-Level: 
-X-Spam-Status: No, score=-6.9 required=5.0 tests=AWL,BAYES_00,
-	DNS_FROM_OPENWHOIS, RCVD_IN_DNSWL_HI, SPF_HELO_PASS,
-	SPF_PASS autolearn=ham version=3.2.5
-Message-ID: <4E5B96AC.6000904@redhat.com>
-Date: Mon, 29 Aug 2011 15:39:56 +0200
-From: Vitezslav Crhonek <vcrhonek@redhat.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:5.0) Gecko/20110707 Thunderbird/5.0
+X-Spam-Status: No, score=-0.8 required=5.0 tests=BAYES_00, DNS_FROM_OPENWHOIS, 
+	SPF_NEUTRAL autolearn=no version=3.2.5
+Message-ID: <4E5B997B.7040902@gmail.com>
+Date: Mon, 29 Aug 2011 17:51:55 +0400
+From: Alexey Gladkov <gladkov.alexey@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux i686;
+	rv:6.0) Gecko/20110825 Thunderbird/6.0
 MIME-Version: 1.0
-To: Linux console tools development discussion <kbd@lists.altlinux.org>
+To: kbd@lists.altlinux.org
 References: <4E539D54.1000008@redhat.com> <4E56BA58.7040907@gmail.com>
-In-Reply-To: <4E56BA58.7040907@gmail.com>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+	<4E5B96AC.6000904@redhat.com>
+In-Reply-To: <4E5B96AC.6000904@redhat.com>
+X-Enigmail-Version: 1.4a1pre
+Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
-X-Scanned-By: MIMEDefang 2.68 on 10.5.11.23
 Subject: Re: [kbd] New keymap (French Canadian Dvorak),
  missing description of dumpkeys option in man page
 X-BeenThere: kbd@lists.altlinux.org
@@ -30,26 +30,14 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
 	<mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Mon, 29 Aug 2011 13:40:10 -0000
+X-List-Received-Date: Mon, 29 Aug 2011 13:52:05 -0000
 
-On 08/25/2011 11:10 PM, Alexey Gladkov wrote:
-> On 23.08.2011 16:30, Vitezslav Crhonek wrote:
->> I'd like to propose you new keymap - French Canadian Dvorak (attached).
->> Originally requested in [1].
->
-> dvorak-fr keymap is already there.
->
-> Maybe call the file as something else?
+29.08.2011 17:39, Vitezslav Crhonek wrote:
+> Right, I missed that. dvorak-ca-fr?
 
-Right, I missed that. dvorak-ca-fr?
+Excellent! I like it!
 
->
->> There's also patch bellow, which adds missing description of
->> --separate-lines option to the dumpkeys manpage. This option was printed
->> in help (dumpkeys --help), but it's not mentioned in the manpage. More
->> info is in [2].
->
-> Thanks!
->
+-- 
+Rgrds, legion
 
 
