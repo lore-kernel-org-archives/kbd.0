@@ -1,23 +1,20 @@
-Return-Path: <gladkov.alexey@gmail.com>
+Return-Path: <jskarvad@redhat.com>
 X-Spam-Checker-Version: SpamAssassin 3.2.5 (2008-06-10) on sa.int.altlinux.org
 X-Spam-Level: 
-X-Spam-Status: No, score=-0.8 required=5.0 tests=BAYES_00, DNS_FROM_OPENWHOIS, 
-	SPF_NEUTRAL autolearn=no version=3.2.5
-Message-ID: <4E5B997B.7040902@gmail.com>
-Date: Mon, 29 Aug 2011 17:51:55 +0400
-From: Alexey Gladkov <gladkov.alexey@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux i686;
-	rv:6.0) Gecko/20110825 Thunderbird/6.0
-MIME-Version: 1.0
+X-Spam-Status: No, score=-7.5 required=5.0 tests=BAYES_00, DNS_FROM_OPENWHOIS, 
+	LOCALPART_IN_SUBJECT, RCVD_IN_DNSWL_HI, SPF_HELO_PASS,
+	SPF_PASS autolearn=ham version=3.2.5
+Date: Mon, 10 Oct 2011 03:48:07 -0400 (EDT)
+From: Jaroslav Skarvada <jskarvad@redhat.com>
 To: kbd@lists.altlinux.org
-References: <4E539D54.1000008@redhat.com> <4E56BA58.7040907@gmail.com>
-	<4E5B96AC.6000904@redhat.com>
-In-Reply-To: <4E5B96AC.6000904@redhat.com>
-X-Enigmail-Version: 1.4a1pre
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Subject: Re: [kbd] New keymap (French Canadian Dvorak),
- missing description of dumpkeys option in man page
+Message-ID: <d6c36c03-81db-44da-88cc-bb16393aaad8@zmail07.collab.prod.int.phx2.redhat.com>
+In-Reply-To: <4e91987dc0f88_cf8efca43c177@hb3xhf1.ch3.sourceforge.com.tmail>
+Content-Type: multipart/mixed;
+	boundary="=_b0716786-991e-482b-858a-3f15e4d7cce3"
+MIME-Version: 1.0
+X-Originating-IP: [10.34.24.56]
+X-Mailer: Zimbra 7.1.2_GA_3268 (ZimbraWebClient - FF3.0 (Linux)/7.1.2_GA_3268)
+Subject: [kbd] kbd: loadkeys -d doesn't work
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
 Precedence: list
@@ -30,14 +27,37 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
 	<mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Mon, 29 Aug 2011 13:52:05 -0000
+X-List-Received-Date: Mon, 10 Oct 2011 07:48:19 -0000
 
-29.08.2011 17:39, Vitezslav Crhonek wrote:
-> Right, I missed that. dvorak-ca-fr?
+--=_b0716786-991e-482b-858a-3f15e4d7cce3
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
 
-Excellent! I like it!
+The loadkeys -d doesn't work any more (kbd-1.15.3).
+According to man and previous behaviour, I think it
+should work. Possible fix is attached
 
--- 
-Rgrds, legion
+regards
 
+Jaroslav
+
+--=_b0716786-991e-482b-858a-3f15e4d7cce3
+Content-Type: text/x-patch; name=kbd-1.15.3-fix-load-defkeymap.patch
+Content-Disposition: attachment; filename=kbd-1.15.3-fix-load-defkeymap.patch
+Content-Transfer-Encoding: base64
+
+ZGlmZiAtdXAga2JkLTEuMTUuMy9zcmMvbG9hZGtleXMuYy5vcmlnIGtiZC0xLjE1LjMvc3JjL2xv
+YWRrZXlzLmMKLS0tIGtiZC0xLjE1LjMvc3JjL2xvYWRrZXlzLmMub3JpZwkyMDExLTA1LTA3IDIy
+OjMzOjQyLjAwMDAwMDAwMCArMDIwMAorKysga2JkLTEuMTUuMy9zcmMvbG9hZGtleXMuYwkyMDEx
+LTEwLTA5IDE0OjM0OjUyLjUzMzU0OTIxNSArMDIwMApAQCAtMjk1OCw3ICsyOTU4LDcgQEAgaW50
+IG1haW4oaW50IGFyZ2MsIGNoYXIgKmFyZ3ZbXSkKIAkJY2xvc2UoZmQpOwogCX0KIAotCWZvciAo
+aSA9IG9wdGluZDsgYXJndltpXTsgaSsrKSB7CisJZm9yIChpID0gb3B0aW5kOyBhcmd2W2ldIHx8
+IG9wdGQ7IGkrKykgewogCQlGSUxFICpmOwogCQljaGFyICpldjsKIApAQCAtMjk3NCw2ICsyOTc0
+LDcgQEAgaW50IG1haW4oaW50IGFyZ2MsIGNoYXIgKmFyZ3ZbXSkKIAkJaWYgKG9wdGQpIHsKIAkJ
+CS8qIGZpcnN0IHJlYWQgZGVmYXVsdCBtYXAgLSBzZWFyY2ggc3RhcnRzIGluIC4gKi8KIAkJCW9w
+dGQgPSAwOworCQkJaS0tOwogCQkJaWYgKChmID0gZmluZGZpbGUoREVGTUFQLCBkaXJwYXRoLCBz
+dWZmaXhlcykpID09IE5VTEwpIHsKIAkJCQlmcHJpbnRmKHN0ZGVyciwgXygiQ2Fubm90IGZpbmQg
+JXNcbiIpLCBERUZNQVApOwogCQkJCWV4aXQoRVhJVF9GQUlMVVJFKTsK
+
+--=_b0716786-991e-482b-858a-3f15e4d7cce3--
 
