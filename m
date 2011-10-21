@@ -1,19 +1,20 @@
-Return-Path: <jskarvad@redhat.com>
+Return-Path: <gladkov.alexey@gmail.com>
 X-Spam-Checker-Version: SpamAssassin 3.2.5 (2008-06-10) on sa.int.altlinux.org
 X-Spam-Level: 
-X-Spam-Status: No, score=-9.5 required=5.0 tests=BAYES_00, DNS_FROM_OPENWHOIS, 
-	RCVD_IN_DNSWL_HI, SPF_HELO_PASS,
-	SPF_PASS autolearn=ham version=3.2.5
-Date: Fri, 21 Oct 2011 10:56:28 -0400 (EDT)
-From: Jaroslav Skarvada <jskarvad@redhat.com>
-To: Linux console tools development discussion <kbd@lists.altlinux.org>
-Message-ID: <b4ac641f-87d0-440c-9509-13da9129c169@zmail07.collab.prod.int.phx2.redhat.com>
-In-Reply-To: <4EA14C88.5060302@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 7bit
+X-Spam-Status: No, score=-0.8 required=5.0 tests=BAYES_00, DNS_FROM_OPENWHOIS, 
+	SPF_NEUTRAL autolearn=no version=3.2.5
+Message-ID: <4EA1F81D.3060504@gmail.com>
+Date: Sat, 22 Oct 2011 02:54:21 +0400
+From: Alexey Gladkov <gladkov.alexey@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux i686;
+	rv:6.0.1) Gecko/20110906 Thunderbird/6.0.1
 MIME-Version: 1.0
-X-Originating-IP: [10.34.24.56]
-X-Mailer: Zimbra 7.1.2_GA_3268 (ZimbraWebClient - FF3.0 (Linux)/7.1.2_GA_3268)
+To: kbd@lists.altlinux.org
+References: <b4ac641f-87d0-440c-9509-13da9129c169@zmail07.collab.prod.int.phx2.redhat.com>
+In-Reply-To: <b4ac641f-87d0-440c-9509-13da9129c169@zmail07.collab.prod.int.phx2.redhat.com>
+X-Enigmail-Version: 1.4a1pre
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 Subject: Re: [kbd] kbd: loadkeys -d doesn't work
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
@@ -27,45 +28,18 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
 	<mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Fri, 21 Oct 2011 14:56:36 -0000
+X-List-Received-Date: Fri, 21 Oct 2011 22:54:29 -0000
 
+21.10.2011 18:56, Jaroslav Skarvada wrote:
+> I think it shouldn't read stdin in case of optd
 
------ Original Message -----
-> 10.10.2011 11:48, Jaroslav Skarvada wrote:
-> > The loadkeys -d doesn't work any more (kbd-1.15.3).
-> > According to man and previous behaviour, I think it
-> > should work. Possible fix is attached
-> 
-> I fixed this bug in my git. Sorry for long delay.
-> Can you confirm fix ?
-> 
-I think it shouldn't read stdin in case of optd
+But in your previous email to you, do exactly the same.
+What has changed?
 
-Jaroslav
+Why behavior when the file must be different from the standard input
+handle ? I don't see any difference.
 
+-- 
+Rgrds, legion
 
-diff -up kbd-1.15.3/src/loadkeys.c.orig kbd-1.15.3/src/loadkeys.c
---- kbd-1.15.3/src/loadkeys.c.orig      2011-10-21 16:42:09.304296233 +0200
-+++ kbd-1.15.3/src/loadkeys.c   2011-10-21 16:41:01.595072657 +0200
-@@ -3021,7 +3021,7 @@ int main(int argc, char *argv[])
-                parse_keymap(f);
-        }
-
--       if (optind == argc) {
-+       if (!optd && optind == argc) {
-                strcpy(pathname, "<stdin>");
-                parse_keymap(stdin);
-        }
-diff -up kbd-1.15.3/src/loadkeys.y.orig kbd-1.15.3/src/loadkeys.y
---- kbd-1.15.3/src/loadkeys.y.orig      2011-10-21 12:16:39.000000000 +0200
-+++ kbd-1.15.3/src/loadkeys.y   2011-10-21 16:42:41.192924078 +0200
-@@ -1210,7 +1210,7 @@ int main(int argc, char *argv[])
-                parse_keymap(f);
-        }
-
--       if (optind == argc) {
-+       if (!optd && optind == argc) {
-                strcpy(pathname, "<stdin>");
-                parse_keymap(stdin);
-        }
 
