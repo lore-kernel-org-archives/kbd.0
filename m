@@ -1,19 +1,20 @@
-Return-Path: <jskarvad@redhat.com>
+Return-Path: <gladkov.alexey@gmail.com>
 X-Spam-Checker-Version: SpamAssassin 3.2.5 (2008-06-10) on sa.int.altlinux.org
 X-Spam-Level: 
-X-Spam-Status: No, score=-9.5 required=5.0 tests=BAYES_00, DNS_FROM_OPENWHOIS, 
-	RCVD_IN_DNSWL_HI, SPF_HELO_PASS,
-	SPF_PASS autolearn=ham version=3.2.5
-Date: Sat, 22 Oct 2011 07:35:42 -0400 (EDT)
-From: Jaroslav Skarvada <jskarvad@redhat.com>
-To: Linux console tools development discussion <kbd@lists.altlinux.org>
-Message-ID: <ac803265-97f4-4c3a-a69f-24095e2ed778@zmail07.collab.prod.int.phx2.redhat.com>
-In-Reply-To: <4EA1F81D.3060504@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 7bit
+X-Spam-Status: No, score=-0.8 required=5.0 tests=BAYES_00, DNS_FROM_OPENWHOIS, 
+	SPF_NEUTRAL autolearn=no version=3.2.5
+Message-ID: <4EA31F06.4030404@gmail.com>
+Date: Sat, 22 Oct 2011 23:52:38 +0400
+From: Alexey Gladkov <gladkov.alexey@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux i686;
+	rv:6.0.1) Gecko/20110906 Thunderbird/6.0.1
 MIME-Version: 1.0
-X-Originating-IP: [10.36.116.27]
-X-Mailer: Zimbra 7.1.2_GA_3268 (ZimbraWebClient - FF3.0 (Linux)/7.1.2_GA_3268)
+To: kbd@lists.altlinux.org
+References: <ac803265-97f4-4c3a-a69f-24095e2ed778@zmail07.collab.prod.int.phx2.redhat.com>
+In-Reply-To: <ac803265-97f4-4c3a-a69f-24095e2ed778@zmail07.collab.prod.int.phx2.redhat.com>
+X-Enigmail-Version: 1.4a1pre
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 Subject: Re: [kbd] kbd: loadkeys -d doesn't work
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
@@ -27,23 +28,17 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
 	<mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Sat, 22 Oct 2011 11:35:53 -0000
+X-List-Received-Date: Sat, 22 Oct 2011 19:52:46 -0000
 
-> 21.10.2011 18:56, Jaroslav Skarvada wrote:
-> > I think it shouldn't read stdin in case of optd
-> 
-> But in your previous email to you, do exactly the same.
-> What has changed?
-> 
-> Why behavior when the file must be different from the standard input
-> handle ? I don't see any difference.
-> 
-I tried your git head, loadkeys -d loads defkeymap as expected
-but it then blocks on reading stdin. According to doc I think it
-should return after the defkeymap is loaded. Sorry if I missed
-anything
+22.10.2011 15:35, Jaroslav Skarvada wrote:
+> I tried your git head, loadkeys -d loads defkeymap as expected
+> but it then blocks on reading stdin. According to doc I think it
+> should return after the defkeymap is loaded. Sorry if I missed
+> anything
 
-regards
+You are right. "loadkeys -d" should load defkeymap only.
 
-Jaroslav
+-- 
+Rgrds, legion
+
 
