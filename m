@@ -1,21 +1,14 @@
-Return-Path: <gladkov.alexey@gmail.com>
+Return-Path: <vapier@gentoo.org>
 X-Spam-Checker-Version: SpamAssassin 3.2.5 (2008-06-10) on sa.int.altlinux.org
 X-Spam-Level: 
-X-Spam-Status: No, score=-0.8 required=5.0 tests=BAYES_00, DNS_FROM_OPENWHOIS, 
-	SPF_NEUTRAL autolearn=no version=3.2.5
-Message-ID: <4EA31F06.4030404@gmail.com>
-Date: Sat, 22 Oct 2011 23:52:38 +0400
-From: Alexey Gladkov <gladkov.alexey@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux i686;
-	rv:6.0.1) Gecko/20110906 Thunderbird/6.0.1
-MIME-Version: 1.0
+X-Spam-Status: No, score=-6.0 required=5.0 tests=AWL,BAYES_00,
+	RCVD_IN_DNSWL_MED,SPF_PASS autolearn=ham version=3.2.5
+From: Mike Frysinger <vapier@gentoo.org>
 To: kbd@lists.altlinux.org
-References: <ac803265-97f4-4c3a-a69f-24095e2ed778@zmail07.collab.prod.int.phx2.redhat.com>
-In-Reply-To: <ac803265-97f4-4c3a-a69f-24095e2ed778@zmail07.collab.prod.int.phx2.redhat.com>
-X-Enigmail-Version: 1.4a1pre
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-Subject: Re: [kbd] kbd: loadkeys -d doesn't work
+Date: Sun, 30 Oct 2011 19:36:27 -0400
+Message-Id: <1320017787-16466-1-git-send-email-vapier@gentoo.org>
+X-Mailer: git-send-email 1.7.6.1
+Subject: [kbd] [PATCH] ignore all files ending in ~
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
 Precedence: list
@@ -28,17 +21,31 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
 	<mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Sat, 22 Oct 2011 19:52:46 -0000
+X-List-Received-Date: Sun, 30 Oct 2011 23:36:49 -0000
 
-22.10.2011 15:35, Jaroslav Skarvada wrote:
-> I tried your git head, loadkeys -d loads defkeymap as expected
-> but it then blocks on reading stdin. According to doc I think it
-> should return after the defkeymap is loaded. Sorry if I missed
-> anything
+Signed-off-by: Mike Frysinger <vapier@gentoo.org>
+---
+ .gitignore |    2 +-
+ 1 files changed, 1 insertions(+), 1 deletions(-)
 
-You are right. "loadkeys -d" should load defkeymap only.
-
+diff --git a/.gitignore b/.gitignore
+index 4bdf45f..a3044e1 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -1,3 +1,4 @@
++*~
+ *.o
+ *.1
+ *.8
+@@ -6,7 +7,6 @@ Makefile.in
+ !po/Makefile.in
+ aclocal.m4
+ config.h
+-config.h.in~
+ config.guess
+ config.status
+ config.sub
 -- 
-Rgrds, legion
+1.7.6.1
 
 
