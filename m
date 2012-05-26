@@ -1,19 +1,17 @@
-Return-Path: <gladkov.alexey@gmail.com>
+Return-Path: <dap@open.by>
 X-Spam-Checker-Version: SpamAssassin 3.2.5 (2008-06-10) on sa.int.altlinux.org
 X-Spam-Level: 
-X-Spam-Status: No, score=-1.9 required=5.0 tests=BAYES_00,SPF_NEUTRAL
-	autolearn=no version=3.2.5
-Message-ID: <4EE0979C.3020401@gmail.com>
-Date: Thu, 08 Dec 2011 14:55:24 +0400
-From: Alexey Gladkov <gladkov.alexey@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux i686;
-	rv:8.0) Gecko/20111116 Thunderbird/8.0
-MIME-Version: 1.0
+X-Spam-Status: No, score=-2.6 required=5.0 tests=BAYES_00,SPF_PASS
+	autolearn=ham version=3.2.5
+Content-Type: text/plain; charset=utf-8; format=flowed; delsp=yes
 To: kbd@lists.altlinux.org
-X-Enigmail-Version: 1.3.3
-Content-Type: text/plain; charset=UTF-8
+Date: Sat, 26 May 2012 23:45:10 +0300
+MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
-Subject: [kbd] I: site
+From: "Dmitriy Perlow" <dap@open.by>
+Message-ID: <op.wexnxkbfodbuyo@darkness>
+User-Agent: Opera Mail/11.64 (Linux)
+Subject: [kbd] New keymap addition
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
 Precedence: list
@@ -26,16 +24,12 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
 	<mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Thu, 08 Dec 2011 10:55:34 -0000
+X-List-Received-Date: Sat, 26 May 2012 20:44:33 -0000
 
-Hi!
-
-I did a little site that has collected useful links for this project.
-I think that for want of anything better you can call it home page :)
-
-http://www.kbd-project.org
+Hello.
+Could you add this (http://paste.debian.net/171301/) keymap in order to  
+have possibility to switch languages via pressing Alt+Shift?
 
 -- 
-Rgrds, legion
-
+Dmitriy DarkneSS Perlow / Linux x64
 
