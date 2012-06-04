@@ -1,17 +1,21 @@
-Return-Path: <dap@open.by>
+Return-Path: <gladkov.alexey@gmail.com>
 X-Spam-Checker-Version: SpamAssassin 3.2.5 (2008-06-10) on sa.int.altlinux.org
 X-Spam-Level: 
-X-Spam-Status: No, score=-2.6 required=5.0 tests=BAYES_00,SPF_PASS
-	autolearn=ham version=3.2.5
-Content-Type: text/plain; charset=utf-8; format=flowed; delsp=yes
-To: kbd@lists.altlinux.org
-Date: Sat, 26 May 2012 23:45:10 +0300
+X-Spam-Status: No, score=-1.9 required=5.0 tests=BAYES_00,SPF_NEUTRAL
+	autolearn=no version=3.2.5
+Message-ID: <4FCD1AA0.5090807@gmail.com>
+Date: Tue, 05 Jun 2012 00:29:20 +0400
+From: Alexey Gladkov <gladkov.alexey@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:12.0) Gecko/20120509 Thunderbird/12.0.1
 MIME-Version: 1.0
+To: kbd@lists.altlinux.org
+References: <op.wexnxkbfodbuyo@darkness>
+In-Reply-To: <op.wexnxkbfodbuyo@darkness>
+X-Enigmail-Version: 1.5pre
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-From: "Dmitriy Perlow" <dap@open.by>
-Message-ID: <op.wexnxkbfodbuyo@darkness>
-User-Agent: Opera Mail/11.64 (Linux)
-Subject: [kbd] New keymap addition
+Subject: Re: [kbd] New keymap addition
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
 Precedence: list
@@ -24,12 +28,16 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
 	<mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Sat, 26 May 2012 20:44:33 -0000
+X-List-Received-Date: Mon, 04 Jun 2012 20:29:35 -0000
 
-Hello.
-Could you add this (http://paste.debian.net/171301/) keymap in order to  
-have possibility to switch languages via pressing Alt+Shift?
+27.05.2012 00:45, Dmitriy Perlow wrote:
+> Hello.
+> Could you add this (http://paste.debian.net/171301/) keymap in order to  
+> have possibility to switch languages via pressing Alt+Shift?
+
+Hi! I'm sorry, can you attach this keymap ?
 
 -- 
-Dmitriy DarkneSS Perlow / Linux x64
+Rgrds, legion
+
 
