@@ -3,22 +3,21 @@ X-Spam-Checker-Version: SpamAssassin 3.2.5 (2008-06-10) on sa.int.altlinux.org
 X-Spam-Level: 
 X-Spam-Status: No, score=-1.9 required=5.0 tests=BAYES_00,SPF_NEUTRAL
 	autolearn=no version=3.2.5
-Message-ID: <50A81F58.7000002@gmail.com>
-Date: Sun, 18 Nov 2012 03:35:52 +0400
+Message-ID: <50B1F3A6.2090102@gmail.com>
+Date: Sun, 25 Nov 2012 14:32:06 +0400
 From: Alexey Gladkov <gladkov.alexey@gmail.com>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:16.0) Gecko/20121101 Thunderbird/16.0.2
+	rv:17.0) Gecko/17.0 Thunderbird/17.0
 MIME-Version: 1.0
-To: Mike Frysinger <vapier@gentoo.org>
-References: <50A791CD.70001@gmail.com> <201211171317.09393.vapier@gentoo.org>
-In-Reply-To: <201211171317.09393.vapier@gentoo.org>
+To: kbd@lists.altlinux.org
+References: <CAE8zHmRJ574XPEngF_gbprDiVFwDVYRR9A5Me6iCPr6Pk050JA@mail.gmail.com>
+In-Reply-To: <CAE8zHmRJ574XPEngF_gbprDiVFwDVYRR9A5Me6iCPr6Pk050JA@mail.gmail.com>
 X-Enigmail-Version: 1.5a1pre
 OpenPGP: id=4CFFD434;
 	url=http://pgp.mit.edu:11371/pks/lookup?op=vindex&fingerprint=on&search=0xA45ABA544CFFD434
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-Cc: kbd@lists.altlinux.org
-Subject: Re: [kbd] 1.15.4 schedule
+Subject: Re: [kbd] mapscrn: cannot open map file _8859-15_
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
 Precedence: list
@@ -31,44 +30,79 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
 	<mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Sat, 17 Nov 2012 23:36:01 -0000
+X-List-Received-Date: Sun, 25 Nov 2012 10:32:11 -0000
 
-17.11.2012 22:17, Mike Frysinger wrote:
-> On Saturday 17 November 2012 08:31:57 Alexey Gladkov wrote:
->> I think it's time to make a new release and try new auto-convert
->> feature and other serious changes.
+25.11.2012 04:53, Raphael Yoshimura wrote:
+> Hello all,
+> I'm having an annoying issue with kbd that I can't seem to resolve:
+> When I boot, during the boot screen after GRUB I see an error saying:
+> "mapscrn: cannot open map file _8859-15_"
 > 
-> the latest versions have caused problems with default names:
-> # loadkeys es
-> Loading /usr/share/keymaps/i386/olpc/es.map.gz
-> assuming iso-8859-1 diaeresis -> this message could be related
+> I'm using Mageia 2 Linux and my secondary language is Bulgarian.
 > 
-> whereas older versions:
-> # loadkeys es
-> Loading /usr/share/keymaps/i386/qwerty/es.map.gz
+> This is how my /etc/sysconfig/i18n looked like;
 > 
-> we rename the maps in our builds to avoid this:
-> 	cd data/keymaps/i386
-> 	mv dvorak/no.map dvorak/no-dvorak.map
-> 	mv fgGIod/trf.map fgGIod/trf-fgGIod.map
-> 	mv olpc/es.map olpc/es-olpc.map
-> 	mv olpc/pt.map olpc/pt-olpc.map
-> 	mv qwerty/cz.map qwerty/cz-qwerty.map
+> SYSFONTACM=8859-15
+>> LANGUAGE=en_US:en
+>> LC_ADDRESS=bg_BG
+>> LC_COLLATE=en_US
+>> LC_NAME=bg_BG
+>> LC_NUMERIC=bg_BG
+>> LC_MEASUREMENT=bg_BG
+>> LC_TIME=en_US
+>> LANG=en_US
+>> LC_IDENTIFICATION=bg_BG
+>> LC_MESSAGES=en_US
+>> LC_CTYPE=en_US
+>> LC_TELEPHONE=bg_BG
 > 
-> fedora does the same thing
+> 
+> I was having unicode issues aside, so when I enabled UTF-8 from Mageia
+> Control Center, the first line disappeared. Now it looks like this.
+> 
+> LANGUAGE=en_US:en
+>> LC_ADDRESS=bg_BG
+>> LC_COLLATE=en_US
+>> LC_NAME=bg_BG
+>> LC_NUMERIC=bg_BG
+>> LC_MEASUREMENT=bg_BG
+>> LC_TIME=en_US
+>> LANG=en_US
+>> LC_IDENTIFICATION=bg_BG
+>> LC_MESSAGES=en_US
+>> LC_CTYPE=en_US
+>> LC_TELEPHONE=bg_BG
+> 
+> 
+> However the error still exists.
+> 
+> One person running Archlinux on initramfs solved his issue this way:
+> 
+> removed the keymap HOOK in the configuration file / etc / mkinitcpio.conf
+>> and regenerated the initramfs
+> 
+> 
+> However I'm not running Archlinux, I don't have a /etc/mkinitcpio.conf and
+> I'm on a ext4 not an initramfs.
+> 
+> Any ideas will be greatly appreciated.
 
-I know about this bug. This is a big problem across the keymap
-directory - the unique names in all tree. For me this is the biggest
-problem.
+https://wiki.mageia.org/en/Mageia_2_beta2#initrd
 
-Now I don't want to begin global renaming because it won't solve the
-main problem.
+"Mageia 2 will default to dracut as tool for creating initrds (initial
+ramdisk, used during boot). We still provide mkinitrd for those that
+need that, but will only support it when used with initscripts. Users
+of systemd must use dracut."
 
-I'm currently working on a very large changes in a separate branch. I
-hope that these changes will finally resolve this issue and some others.
+So for initrd you can use either the mkinitrd or dracut. It depends on
+the configuration. So, do you have a systemd ?
 
-This release is made to push new utilities and new keymaps and to fix
-bugs in the previous release.
+You are using dracut if you have a systemd. Here's how to set up the
+console in dracut:
+
+http://www.kernel.org/pub/linux/utils/boot/dracut/dracut.html#_i18n
+
+Check out your /etc/vconsole.conf.
 
 -- 
 Rgrds, legion
