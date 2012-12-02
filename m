@@ -5,10 +5,12 @@ X-Spam-Status: No, score=-8.2 required=5.0 tests=AWL, BAYES_00,
 	RCVD_IN_DNSWL_HI, SPF_PASS autolearn=ham version=3.2.5
 From: Mike Frysinger <vapier@gentoo.org>
 To: kbd@lists.altlinux.org
-Date: Sun,  2 Dec 2012 16:16:44 -0500
-Message-Id: <1354483006-17453-1-git-send-email-vapier@gentoo.org>
+Date: Sun,  2 Dec 2012 16:16:45 -0500
+Message-Id: <1354483006-17453-2-git-send-email-vapier@gentoo.org>
 X-Mailer: git-send-email 1.7.12.4
-Subject: [kbd] [PATCH 1/3] fix various vlock build errors
+In-Reply-To: <1354483006-17453-1-git-send-email-vapier@gentoo.org>
+References: <1354483006-17453-1-git-send-email-vapier@gentoo.org>
+Subject: [kbd] [PATCH 2/3] fix loadkeys.analyze lex handling
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
 Precedence: list
@@ -21,40 +23,42 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
 	<mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Sun, 02 Dec 2012 21:16:53 -0000
+X-List-Received-Date: Sun, 02 Dec 2012 21:16:55 -0000
 
-The current code assumes the build is done in-tree and sets up -I paths
-according to that.  As such, out-of-tree builds fail.  Fix AM_CPPFLAGS
-to work in either case.
+The loadkeys.analyze.c file is listed in EXTRA_DIST, but the header file
+is not.  So it isn't included in the tarball and regenerated.
 
-No build system should hardcode optimization/pipe flags.  So delete that
-AM_CFLAGS line and let the configure/user build settings work.
-
-Finally, EXTRA_DIST should not be conditional.  Otherwise, the configure
-flags will impact the tarball created by `make distcheck`.
+Further, the automake lex targets have issues with parallel builds, so
+add a fake dependency target to avoid that.
 
 Signed-off-by: Mike Frysinger <vapier@gentoo.org>
 ---
- src/vlock/Makefile.am | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ src/Makefile.am | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/src/vlock/Makefile.am b/src/vlock/Makefile.am
-index 3f074f4..fa9f5be 100644
---- a/src/vlock/Makefile.am
-+++ b/src/vlock/Makefile.am
-@@ -1,9 +1,9 @@
--AM_CPPFLAGS = -I.. -D_GNU_SOURCE -DLOCALEDIR=\"$(localedir)\"
--AM_CFLAGS = -pipe -O2
-+AM_CPPFLAGS = -I$(srcdir)/.. -I$(builddir)/.. -D_GNU_SOURCE -DLOCALEDIR=\"$(localedir)\"
-+
-+EXTRA_DIST = README.vlock
+diff --git a/src/Makefile.am b/src/Makefile.am
+index 0c420d6..4b5012b 100644
+--- a/src/Makefile.am
++++ b/src/Makefile.am
+@@ -27,8 +27,8 @@ dist_bin_SCRIPTS = unicode_start unicode_stop
+ bin_PROGRAMS = $(OLDPROGS) $(PROGS)
  
- if VLOCK
- bin_PROGRAMS = vlock
--EXTRA_DIST = README.vlock
- endif
+ EXTRA_DIST = \
+-	loadkeys.analyze.c loadkeys.analyze.l wctomb.c totextmode.c \
+-	README.cad README.init README.openvt \
++	loadkeys.analyze.c loadkeys.analyze.h loadkeys.analyze.l wctomb.c \
++	totextmode.c README.cad README.init README.openvt \
+ 	cad
  
- vlock_SOURCES  = \
+ ALL_S   = modifiers.h nls.h paths.h version.h kbd.h
+@@ -72,6 +72,7 @@ AM_YFLAGS = -d
+ AM_LFLAGS = --header-file=$(CURDIR)/loadkeys.analyze.h
+ BUILT_SOURCES = loadkeys.c loadkeys.analyze.c loadkeys.h loadkeys.analyze.h
+ loadkeys_SOURCES = loadkeys.y loadkeys.analyze.l $(GETFD_S) $(KSYMS_S) $(XMAL_S) $(FIND_S)
++loadkeys.analyze.h: loadkeys.analyze.c ; @true
+ 
+ install-exec-hook:
+ 	for i in psfaddtable psfgettable psfstriptable; do \
 -- 
 1.7.12.4
 
