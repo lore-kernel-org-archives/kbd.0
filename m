@@ -1,17 +1,23 @@
-Return-Path: <dap@open.by>
+Return-Path: <gladkov.alexey@gmail.com>
 X-Spam-Checker-Version: SpamAssassin 3.2.5 (2008-06-10) on sa.int.altlinux.org
 X-Spam-Level: 
-X-Spam-Status: No, score=-2.0 required=5.0 tests=BAYES_00,RCVD_IN_SORBS_WEB,
-	SPF_PASS autolearn=no version=3.2.5
-Content-Type: multipart/mixed; boundary=----------F3PMwE6fkmweFSTSxrsXW2
+X-Spam-Status: No, score=-1.9 required=5.0 tests=BAYES_00,SPF_NEUTRAL
+	autolearn=no version=3.2.5
+Message-ID: <50BB9FC2.4040309@gmail.com>
+Date: Sun, 02 Dec 2012 22:36:50 +0400
+From: Alexey Gladkov <gladkov.alexey@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:17.0) Gecko/17.0 Thunderbird/17.0
+MIME-Version: 1.0
 To: kbd@lists.altlinux.org
 References: <50BB4266.3010408@gmail.com> <op.woow3weiodbuyo@darkness>
-Date: Sun, 02 Dec 2012 18:48:56 +0300
-MIME-Version: 1.0
-From: "Dmitriy Perlow" <dap@open.by>
-Message-ID: <op.woo4vutaodbuyo@darkness>
-In-Reply-To: <op.woow3weiodbuyo@darkness>
-User-Agent: Opera Mail/12.12 (Linux)
+	<op.woo4vutaodbuyo@darkness>
+In-Reply-To: <op.woo4vutaodbuyo@darkness>
+X-Enigmail-Version: 1.5a1pre
+OpenPGP: id=4CFFD434;
+	url=http://pgp.mit.edu:11371/pks/lookup?op=vindex&fingerprint=on&search=0xA45ABA544CFFD434
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 Subject: Re: [kbd] [ANNOUNCE] kbd-1.15.4 (stable)
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
@@ -25,36 +31,23 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
 	<mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Sun, 02 Dec 2012 15:48:39 -0000
+X-List-Received-Date: Sun, 02 Dec 2012 18:37:03 -0000
 
-------------F3PMwE6fkmweFSTSxrsXW2
-Content-Type: text/plain; charset=utf-8; format=flowed; delsp=yes
-Content-Transfer-Encoding: Base64
+02.12.2012 19:48, Dmitriy Perlow wrote:
+> Dmitriy Perlow <dap@open.by> писал(а) в своём письме Sun, 02 Dec 2012  
+> 16:00:58 +0300:
+> 
+>> Alexey Gladkov <gladkov.alexey@gmail.com> писал(а) в своём письме Sun,  
+>> 02 Dec 2012 14:58:30 +0300:
+>>
+>> Hello. I've got a build error:
+>>
+> 
+> I've solved it. The patch is included.
 
-RG1pdHJpeSBQZXJsb3cgPGRhcEBvcGVuLmJ5PiDQv9C40YHQsNC7KNCwKSDQsiDR
-gdCy0L7RkdC8INC/0LjRgdGM0LzQtSBTdW4sIDAyIERlYyAyMDEyICANCjE2OjAw
-OjU4ICswMzAwOg0KDQo+IEFsZXhleSBHbGFka292IDxnbGFka292LmFsZXhleUBn
-bWFpbC5jb20+INC/0LjRgdCw0Lso0LApINCyINGB0LLQvtGR0Lwg0L/QuNGB0YzQ
-vNC1IFN1biwgIA0KPiAwMiBEZWMgMjAxMiAxNDo1ODozMCArMDMwMDoNCj4NCj4g
-SGVsbG8uIEkndmUgZ290IGEgYnVpbGQgZXJyb3I6DQo+DQoNCkkndmUgc29sdmVk
-IGl0LiBUaGUgcGF0Y2ggaXMgaW5jbHVkZWQuDQoNCi0tIA0KRG1pdHJpeSBEYXJr
-bmVTUyBQZXJsb3cgLyBMaW51eCB4NjQ=
+Oh ... my mistake. Applied!
 
-------------F3PMwE6fkmweFSTSxrsXW2
-Content-Disposition: attachment; filename=kbd-1.15.3-po-es.patch
-Content-Type: application/octet-stream; name=kbd-1.15.3-po-es.patch
-Content-Transfer-Encoding: Base64
-
-SW5kZXg6IGtiZC0xLjE1LjMvcG8vZXMucG8KPT09PT09PT09PT09PT09PT09PT09
-PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PQot
-LS0ga2JkLTEuMTUuMy5vcmlnL3BvL2VzLnBvCisrKyBrYmQtMS4xNS4zL3BvL2Vz
-LnBvCkBAIC0xMzYxLDcgKzEzNjEsNiBAQCBtc2dpZCAiRm91bmQgbm90aGluZyB0
-byBzYXZlXG4iCiBtc2dzdHIgIk5vIHNlIGVuY29udHLDsyBuYWRhIHF1ZSBndWFy
-ZGFyXG4iCiAKICM6IHNyYy9zZXRmb250LmM6NjgyCi0jLCBjLWZvcm1hdAogbXNn
-aWQgIlNhdmVkICVkLWNoYXIgJWR4JWQgZm9udCBmaWxlIG9uICVzXG4iCiBtc2dz
-dHIgIiIKICJTZSBoYSBndWFyZGFkbyBlbCBmaWNoZXJvIGRlIHRpcG9zICUyJGR4
-JTMkZCBkZSAlMSRkIGNhcmFjdGVyZXMgZW4gJXNcbiIK
-
-------------F3PMwE6fkmweFSTSxrsXW2--
+-- 
+Rgrds, legion
 
 
