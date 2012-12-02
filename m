@@ -1,20 +1,20 @@
-Return-Path: <dap@open.by>
+Return-Path: <vapier@gentoo.org>
 X-Spam-Checker-Version: SpamAssassin 3.2.5 (2008-06-10) on sa.int.altlinux.org
 X-Spam-Level: 
-X-Spam-Status: No, score=-2.0 required=5.0 tests=BAYES_00,RCVD_IN_SORBS_WEB,
-	SPF_PASS autolearn=no version=3.2.5
-Content-Type: text/plain; charset=utf-8; format=flowed; delsp=yes
+X-Spam-Status: No, score=-8.2 required=5.0 tests=AWL, BAYES_00,
+	RCVD_IN_DNSWL_HI, SPF_PASS autolearn=ham version=3.2.5
+From: Mike Frysinger <vapier@gentoo.org>
+Organization: wh0rd.org
 To: kbd@lists.altlinux.org
+Date: Sun, 2 Dec 2012 15:46:18 -0500
+User-Agent: KMail/1.13.7 (Linux/3.6.5; KDE/4.6.5; x86_64; ; )
 References: <50BB4266.3010408@gmail.com> <op.woow3weiodbuyo@darkness>
-	<op.woo4vutaodbuyo@darkness> <20121202184906.GB9477@altlinux.org>
-	<op.wopdehb4odbuyo@darkness> <20121202191635.GC9663@altlinux.org>
-Date: Sun, 02 Dec 2012 22:30:08 +0300
+In-Reply-To: <op.woow3weiodbuyo@darkness>
 MIME-Version: 1.0
-Content-Transfer-Encoding: Quoted-Printable
-From: "Dmitriy Perlow" <dap@open.by>
-Message-ID: <op.wope4is9odbuyo@darkness>
-In-Reply-To: <20121202191635.GC9663@altlinux.org>
-User-Agent: Opera Mail/12.12 (Linux)
+Content-Type: multipart/signed; boundary="nextPart1404815.zYq8DPN5Pi";
+	protocol="application/pgp-signature"; micalg=pgp-sha1
+Content-Transfer-Encoding: 7bit
+Message-Id: <201212021546.18921.vapier@gentoo.org>
 Subject: Re: [kbd] [ANNOUNCE] kbd-1.15.4 (stable)
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
@@ -28,30 +28,46 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
 	<mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Sun, 02 Dec 2012 19:29:52 -0000
+X-List-Received-Date: Sun, 02 Dec 2012 20:46:26 -0000
 
-Dmitry V. Levin <ldv@altlinux.org> =D0=BF=D0=B8=D1=81=D0=B0=D0=BB(=D0=B0=
-) =D0=B2 =D1=81=D0=B2=D0=BE=D1=91=D0=BC =D0=BF=D0=B8=D1=81=D1=8C=D0=BC=D0=
-=B5 Sun, 02 Dec  =
+--nextPart1404815.zYq8DPN5Pi
+Content-Type: Text/Plain;
+  charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 
-2012 22:16:35 +0300:
+On Sunday 02 December 2012 08:00:58 Dmitriy Perlow wrote:
+> [   33s] rm -f es.gmo && /usr/bin/msgfmt -c --statistics -o es.gmo es.po
 
-> The right fix is as simple as this:
->
->  msgid "Saved %d-char %dx%d font file on %s\n"
-> -msgstr "Se ha guardado el fichero de tipos %2$dx%3$d de %1$d caracter=
-es  =
+i wonder why gettext is being run at all.  looks like the tarball was creat=
+ed=20
+incorrectly -- it should have had the .gmo files in there.  seems like ther=
+e=20
+are ~ files too in the tarball.
 
-> en %s\n"
-> +msgstr "Se ha guardado el fichero de tipos %2$dx%3$d de %1$d caracter=
-es  =
+is it just not being created with `make distcheck` ?
+=2Dmike
 
-> en %4$s\n"
->
+--nextPart1404815.zYq8DPN5Pi
+Content-Type: application/pgp-signature; name=signature.asc 
+Content-Description: This is a digitally signed message part.
 
-Thanks! It works too.
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v2.0.17 (GNU/Linux)
 
--- =
+iQIcBAABAgAGBQJQu74aAAoJEEFjO5/oN/WBuq4P/3FDNwXh5uA+YdrSJZZGhoPU
+QyhGLrZNqdUd2JXpA26Y0NpNKwLS9vdzHWVFpvxIcreaqcSnkucONf+iE30hBBUC
+1w20kxE5CD9rEJIZt+t3meDyi8hEmWLcvOB8z1gPIyXGLNLaKvADxSQS934OW9zb
+1HfN15BmZaITj04CXbCsfOsegaVrAulOyEQdWrTtLyO6tfxhq8FQ/pAmoKgdLo2m
+GHhkG2wy7TFxK+Bvpv/yFKHzOT1ik1v2kclqH+PqhHPIDWRRTz3VS0a96tqzmneP
+J4TOkxq2xA5Lkxy82lMdjxvpQ0xSJ6ndDjtmr5VXRYx2gFU9DLcBlT+uAK4hyOvZ
+lqSJ6XohBbQ/PdXcez3Q+Xry7Ps1fAB7M316Fu40D218Ks2UQf2custWGM4HClOj
+KAZhi6OX7bvmu+arglhrl059WXvt5m6YEGmI2+EaZQYiigPeBMhsJWwCMfGrrx9i
+pgqW/vYnN0xuK2oDbgjKnQ8S/ON0kdLtOn9VO18zNjnbEnaioOlQmayq1ljM9cEt
+cQsaSz/4s3gu1INGFQ4eSStZ+FqQ60JcNUfzwqqtcc58w4HLXR1u/RW1j7ox3ASV
+y2xw5lM1RUkqjGchF3VubFMCNVsJ8TaIgvMXL6MF/R3PbXsSgd1nMIpfmqOQsGZ0
+nQYzWz85HpxbICNE7KMH
+=prK3
+-----END PGP SIGNATURE-----
 
-Dmitriy DarkneSS Perlow / Linux x64
+--nextPart1404815.zYq8DPN5Pi--
 
