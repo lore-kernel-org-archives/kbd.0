@@ -1,24 +1,21 @@
-Return-Path: <gladkov.alexey@gmail.com>
+Return-Path: <matthew@linuxfromscratch.org>
 X-Spam-Checker-Version: SpamAssassin 3.2.5 (2008-06-10) on sa.int.altlinux.org
 X-Spam-Level: 
-X-Spam-Status: No, score=-1.9 required=5.0 tests=BAYES_00,SPF_NEUTRAL
-	autolearn=no version=3.2.5
-Message-ID: <50C9DAC0.6010608@gmail.com>
-Date: Thu, 13 Dec 2012 17:40:16 +0400
-From: Alexey Gladkov <gladkov.alexey@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:17.0) Gecko/17.0 Thunderbird/17.0
-MIME-Version: 1.0
-To: kbd@lists.altlinux.org
+X-Spam-Status: No, score=-3.6 required=5.0 tests=BAYES_00,RCVD_IN_DNSWL_LOW
+	autolearn=ham version=3.2.5
+Message-ID: <1355519614.1650.6.camel@kyoto.localdomain>
+From: Matt Burgess <matthew@linuxfromscratch.org>
+To: Linux console tools development discussion <kbd@lists.altlinux.org>
+Date: Fri, 14 Dec 2012 21:13:34 +0000
+In-Reply-To: <50C9DAC0.6010608@gmail.com>
 References: <50C70BE2.7050508@gmail.com>
 	<56c902e731b99df3bbbe0990ed6de9b1@quantum.linuxfromscratch.org>
 	<50C7A51E.8050606@gmail.com>
 	<1355340664.1612.5.camel@kyoto.localdomain>
-In-Reply-To: <1355340664.1612.5.camel@kyoto.localdomain>
-X-Enigmail-Version: 1.5a1pre
-OpenPGP: id=4CFFD434;
-	url=http://pgp.mit.edu:11371/pks/lookup?op=vindex&fingerprint=on&search=0xA45ABA544CFFD434
-Content-Type: text/plain; charset=UTF-8
+	<50C9DAC0.6010608@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+X-Mailer: Evolution 3.4.4 (3.4.4-2.fc17) 
+Mime-Version: 1.0
 Content-Transfer-Encoding: 7bit
 Subject: Re: [kbd] Kbd-1.15.5 fails to loadkeys
 X-BeenThere: kbd@lists.altlinux.org
@@ -33,48 +30,60 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
 	<mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Thu, 13 Dec 2012 13:40:05 -0000
+X-List-Received-Date: Fri, 14 Dec 2012 21:13:53 -0000
 
-12.12.2012 23:31, Matt Burgess wrote:
-> On Wed, 2012-12-12 at 01:26 +0400, Alexey Gladkov wrote:
+On Thu, 2012-12-13 at 17:40 +0400, Alexey Gladkov wrote:
+
+> Are you sure that you do not regenerated loadkeys.analyze.{c,h} ?
+
+There's no LEX line in the output, so I assume not.
+
+> I using following test:
 > 
->> This is really strange. I think you're doing something wrong.
->> In an attachment the generated files.
+> ./loadkeys -u /lib/kbd/keymaps/i386/qwerty/bg_bds-utf8.map.gz
+> dumpkeys > keymap-old.map
+> dumpkeys | ../loadkeys -u
+> dumpkeys > keymap-new.map
+> cmp keymap-old.map keymap-new.map &&
+>    echo 'FILES ARE SAME' || echo "DIFF"
 > 
-> Thanks for taking the trouble to generate those for me.  Unfortunately,
-> I still see the same errors.  For completeness, here's the instructions
-> I'm using:
+> I have the following result:
 > 
-> tar -xf kbd-1.15.5.tar.gz
-> cd kbd-1.15.5
-> cp ../loadkeys.analyze.{c,h} src/
-> ./configure --prefix=/usr --datadir=/lib/kbd --disable-vlock
-> make
-> make install
-> mv -v /usr/bin/{kbd_mode,loadkeys,openvt,setfont} /bin
+> Loading /lib/kbd/keymaps/i386/qwerty/bg_bds-utf8.map.gz
+> Loading <stdin>
+> FILES ARE SAME
 
-Are you sure that you do not regenerated loadkeys.analyze.{c,h} ?
+I get the following, run under a 'set -x' shell for clarity:
 
-> If you or anyone else has the time, then I can try to debug this using
-> gdb (or any other method) if given pretty much step-by-step
-> instructions.
-
-I using following test:
-
-./loadkeys -u /lib/kbd/keymaps/i386/qwerty/bg_bds-utf8.map.gz
-dumpkeys > keymap-old.map
-dumpkeys | ../loadkeys -u
-dumpkeys > keymap-new.map
-cmp keymap-old.map keymap-new.map &&
-   echo 'FILES ARE SAME' || echo "DIFF"
-
-I have the following result:
-
++ loadkeys -u /lib/kbd/keymaps/i386/qwerty/bg_bds-utf8.map.gz
+unknown keysym 'compose'
+/lib/kbd/keymaps/i386/qwerty/bg_bds-utf8.map.gz:704: syntax error
+syntax error in map file
+key bindings not changed
 Loading /lib/kbd/keymaps/i386/qwerty/bg_bds-utf8.map.gz
++ dumpkeys
++ loadkeys -u
++ dumpkeys
+unknown keysym 'compose'
+<stdin>:692: syntax error
+syntax error in map file
+key bindings not changed
 Loading <stdin>
++ dumpkeys
++ cmp keymap-old.map keymap-new.map
++ echo 'FILES ARE SAME'
 FILES ARE SAME
 
--- 
-Rgrds, legion
+Interestingly, I can't reproduce this on a Fedora 17 host, nor on a
+CentOS 6.3 or CentOS 5.8 VM.  In those environments, the original
+kbd-1.15.5 works just fine.
+
+I wonder whether there's something specific to the Linux From Scratch
+toolchain that's causing this issue?  I'll see if I can investigate
+further.
+
+Thanks,
+
+Matt.
 
 
