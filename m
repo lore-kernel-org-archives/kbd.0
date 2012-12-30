@@ -1,23 +1,23 @@
-Return-Path: <matthew@linuxfromscratch.org>
+Return-Path: <gladkov.alexey@gmail.com>
 X-Spam-Checker-Version: SpamAssassin 3.2.5 (2008-06-10) on sa.int.altlinux.org
 X-Spam-Level: 
-X-Spam-Status: No, score=-3.6 required=5.0 tests=BAYES_00,RCVD_IN_DNSWL_LOW
-	autolearn=ham version=3.2.5
-Message-ID: <1355519614.1650.6.camel@kyoto.localdomain>
-From: Matt Burgess <matthew@linuxfromscratch.org>
-To: Linux console tools development discussion <kbd@lists.altlinux.org>
-Date: Fri, 14 Dec 2012 21:13:34 +0000
-In-Reply-To: <50C9DAC0.6010608@gmail.com>
-References: <50C70BE2.7050508@gmail.com>
-	<56c902e731b99df3bbbe0990ed6de9b1@quantum.linuxfromscratch.org>
-	<50C7A51E.8050606@gmail.com>
-	<1355340664.1612.5.camel@kyoto.localdomain>
-	<50C9DAC0.6010608@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-X-Mailer: Evolution 3.4.4 (3.4.4-2.fc17) 
-Mime-Version: 1.0
+X-Spam-Status: No, score=-1.9 required=5.0 tests=BAYES_00,SPF_NEUTRAL
+	autolearn=no version=3.2.5
+Message-ID: <50E02BD5.7050000@gmail.com>
+Date: Sun, 30 Dec 2012 15:56:05 +0400
+From: Alexey Gladkov <gladkov.alexey@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:17.0) Gecko/17.0 Thunderbird/17.0
+MIME-Version: 1.0
+To: David Grayson <davidegrayson@gmail.com>, kbd <kbd@lists.altlinux.org>
+References: <CAJ127VxuSYgTr_zy7ei-a8SSw4O5NEopzZsXN76QxnQdMqiNWQ@mail.gmail.com>
+In-Reply-To: <CAJ127VxuSYgTr_zy7ei-a8SSw4O5NEopzZsXN76QxnQdMqiNWQ@mail.gmail.com>
+X-Enigmail-Version: 1.5a1pre
+OpenPGP: id=4CFFD434;
+	url=http://pgp.mit.edu:11371/pks/lookup?op=vindex&fingerprint=on&search=0xA45ABA544CFFD434
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-Subject: Re: [kbd] Kbd-1.15.5 fails to loadkeys
+Subject: Re: [kbd] kbd: additions to the Unicode map for 12x22 fonts
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
 Precedence: list
@@ -30,60 +30,51 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
 	<mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Fri, 14 Dec 2012 21:13:53 -0000
+X-List-Received-Date: Sun, 30 Dec 2012 11:56:09 -0000
 
-On Thu, 2012-12-13 at 17:40 +0400, Alexey Gladkov wrote:
-
-> Are you sure that you do not regenerated loadkeys.analyze.{c,h} ?
-
-There's no LEX line in the output, so I assume not.
-
-> I using following test:
+29.12.2012 10:36, David Grayson wrote:
+> Hello, Alexey.
 > 
-> ./loadkeys -u /lib/kbd/keymaps/i386/qwerty/bg_bds-utf8.map.gz
-> dumpkeys > keymap-old.map
-> dumpkeys | ../loadkeys -u
-> dumpkeys > keymap-new.map
-> cmp keymap-old.map keymap-new.map &&
->    echo 'FILES ARE SAME' || echo "DIFF"
+> My name is David.  I found your email address in the README of the kbd
+> package at ftp://ftp.altlinux.org/pub/people/legion/kbd/ .  I would
+> like to submit the following additions to the unimap for the sun12x22,
+> iso01-12x22, and iso02-12x22 fonts in the kbd package:
+
+Why only these specific fonts, but not other fonts?
+
+> # Different kinds of dashes and hyphens.
+> 0x2d  U+00ad U+2010 U+2012 U+2013
 > 
-> I have the following result:
+> # left/right single quotation mark
+> 0x60  U+2018
+> 0x27  U+2019
 > 
-> Loading /lib/kbd/keymaps/i386/qwerty/bg_bds-utf8.map.gz
-> Loading <stdin>
-> FILES ARE SAME
+> 
+> I noticed that when using any of these fonts in unicode mode, the
+> output from certain utilities was bad.  The dashes that "man" uses to
+> wrap long lines were showing up as question marks inside a box.  Also,
+> I was getting question marks inside boxes in place of the left/right
+> single quotation mark characters that "touch" outputs when you try to
+> touch a file in a directory that doesn't exist.  Both of these issues
+> were fixed by adding the lines above to the unicode maps for these
+> fonts.
+> 
+> The attached tar.gz file contains those additions in a file called
+> additions.uni, and it contains a little shell script you might want to
+> use to apply the patch to the existing fonts.
+> 
+> With 1080p laptop displays being common these days, I think more and
+> more people are going to be using these 12x22 fonts and hoping that
+> they work properly.  I am hoping that this fix can be pushed upstream
+> so that the next time I install Linux I don't have to regenerate the
+> console fonts myself, and so that others can benefit from the fix.
+> Are you the right person to email for that?
 
-I get the following, run under a 'set -x' shell for clarity:
+Yes. There is also a mailing list:
 
-+ loadkeys -u /lib/kbd/keymaps/i386/qwerty/bg_bds-utf8.map.gz
-unknown keysym 'compose'
-/lib/kbd/keymaps/i386/qwerty/bg_bds-utf8.map.gz:704: syntax error
-syntax error in map file
-key bindings not changed
-Loading /lib/kbd/keymaps/i386/qwerty/bg_bds-utf8.map.gz
-+ dumpkeys
-+ loadkeys -u
-+ dumpkeys
-unknown keysym 'compose'
-<stdin>:692: syntax error
-syntax error in map file
-key bindings not changed
-Loading <stdin>
-+ dumpkeys
-+ cmp keymap-old.map keymap-new.map
-+ echo 'FILES ARE SAME'
-FILES ARE SAME
+https://lists.altlinux.org/mailman/listinfo/kbd
 
-Interestingly, I can't reproduce this on a Fedora 17 host, nor on a
-CentOS 6.3 or CentOS 5.8 VM.  In those environments, the original
-kbd-1.15.5 works just fine.
-
-I wonder whether there's something specific to the Linux From Scratch
-toolchain that's causing this issue?  I'll see if I can investigate
-further.
-
-Thanks,
-
-Matt.
+-- 
+Rgrds, legion
 
 
