@@ -1,20 +1,31 @@
-Return-Path: <matthew@linuxfromscratch.org>
+Return-Path: <elavid@gmail.com>
 X-Spam-Checker-Version: SpamAssassin 3.2.5 (2008-06-10) on sa.int.altlinux.org
 X-Spam-Level: 
-X-Spam-Status: No, score=-3.6 required=5.0 tests=BAYES_00,RCVD_IN_DNSWL_LOW
-	autolearn=ham version=3.2.5
-Message-ID: <1356872735.30141.3.camel@kyoto.localdomain>
-From: Matt Burgess <matthew@linuxfromscratch.org>
-To: Linux console tools development discussion <kbd@lists.altlinux.org>
-Date: Sun, 30 Dec 2012 13:05:35 +0000
-In-Reply-To: <50C70BE2.7050508@gmail.com>
-References: <1355174446.1626.9.camel@kyoto.localdomain>
-	<50C70BE2.7050508@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-X-Mailer: Evolution 3.4.4 (3.4.4-2.fc17) 
-Mime-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Subject: Re: [kbd] Kbd-1.15.5 fails to loadkeys
+X-Spam-Status: No, score=-3.6 required=5.0 tests=BAYES_00,RCVD_IN_DNSWL_LOW,
+	SPF_PASS autolearn=ham version=3.2.5
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=mime-version:sender:in-reply-to:references:date
+	:x-google-sender-auth:message-id:subject:from:to:content-type;
+	bh=hgrl8XNDBMdgb6ETtbQX5+SOi8hdVi07QxveEivQKfg=;
+	b=hyO04JkeXjVBQN9Xk06nUQLdHmI1+kvHJUiQMgGlyks6o4LJLXp8N/D17Plxs0+i66
+	T96agEv/QOHBN47qHRe/yOgm/t7IFK3w3PP4RexmcwQ+q3/Ip78yeLv78FafnMh1+9NK
+	UfMEJPm1SLNJF0yFSIOGETLdd/52vl284RsmqBoRUiw0s7a6jzJ+s/taOZpGY0gCke2H
+	yBagmdDidogpwmgammdQ1CGTHi623fWkvU0pfrL7NtNJ62SdzqjPNRtp6d2FQVaucTb0
+	mrOXx4kqwJ+y82/Z6B27zs7zV6k6d8BBV5FHd35/64iB9m3HqA9szQ+t8Nc6Ry0BcooG
+	0dtQ==
+MIME-Version: 1.0
+Sender: elavid@gmail.com
+In-Reply-To: <50E02BD5.7050000@gmail.com>
+References: <CAJ127VxuSYgTr_zy7ei-a8SSw4O5NEopzZsXN76QxnQdMqiNWQ@mail.gmail.com>
+	<50E02BD5.7050000@gmail.com>
+Date: Sun, 30 Dec 2012 21:14:31 -0800
+X-Google-Sender-Auth: i3Y_vNLh5m9DBrTi0VdAIYnhgZU
+Message-ID: <CAJ127Vx5ZYA=FUPyzSuckYoub+81w9p7UptQAcnHqrm_Bm2G7Q@mail.gmail.com>
+From: David Grayson <davidegrayson@gmail.com>
+To: kbd <kbd@lists.altlinux.org>
+Content-Type: text/plain; charset=ISO-8859-1
+X-Mailman-Approved-At: Mon, 31 Dec 2012 17:29:58 +0400
+Subject: Re: [kbd] kbd: additions to the Unicode map for 12x22 fonts
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
 Precedence: list
@@ -27,47 +38,70 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
 	<mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Sun, 30 Dec 2012 13:05:52 -0000
+X-List-Received-Date: Mon, 31 Dec 2012 05:14:40 -0000
 
-On Tue, 2012-12-11 at 14:33 +0400, Alexey Gladkov wrote:
-> 11.12.2012 01:20, Matt Burgess wrote:
-> > Hi,
-> > 
-> > The Linux From Scratch bootscripts have a snippet that, on my box, does
-> > the following in order to convert a legacy (non-UTF-8) keymap to UTF-8:
-> > 
-> > dumpkeys -c "iso-8859-1" | loadkeys -u
-> > 
-> > This fails with the following output:
-> > 
-> > unknown keysym 'compose'
-> > <stdin>:693: syntax error
-> > syntax error in map file
-> > key bindings not changed
-> > Loading <stdin>
-> > 
-> > This appears to be a regression from 1.15.3.
-> 
-> Can you test the fix ?
-> 
-> http://git.altlinux.org/people/legion/packages/kbd.git?p=kbd.git;a=commit;h=7e06e56157e8431d02e1377cdc44230944203d88
+Hello, Alexey.
 
-Hi Alexey,
+Thanks for the response.  I was not aware of the mailing list or the
+git repositories for the kbd package.
 
-Just to put this one to bed, hopefully!  loadkeys works correctly when
-the 2nd hunk of the above fix is applied through the equivalent 'sed':
+I only chose the 12x22 fonts because they are the size that I am
+interested in using on my laptop.  I just saw a hole that affected me
+and I wanted to fix it; that's all.  The unicode map for lat1-16.psfu
+already has the entries for those unicode characters.
 
-sed -i -e '326 s/if/while/' src/loadkeys.analyze.l
+If you are open to it, I would be willing to examine the unicode maps
+in a more systematic way to find more entries that should be added to
+the 12x22 fonts.
 
-I can only assume that I somehow am screwing up the application of the
-patch, though I've no idea how.  I'll try to watch out for the next
-release candidate and test to make sure the next release works as
-expected.
+--David
 
-Thanks for your support on this issue.
 
-Regards,
-
-Matt.
-
+On Sun, Dec 30, 2012 at 3:56 AM, Alexey Gladkov
+<gladkov.alexey@gmail.com> wrote:
+> 29.12.2012 10:36, David Grayson wrote:
+>> Hello, Alexey.
+>>
+>> My name is David.  I found your email address in the README of the kbd
+>> package at ftp://ftp.altlinux.org/pub/people/legion/kbd/ .  I would
+>> like to submit the following additions to the unimap for the sun12x22,
+>> iso01-12x22, and iso02-12x22 fonts in the kbd package:
+>
+> Why only these specific fonts, but not other fonts?
+>
+>> # Different kinds of dashes and hyphens.
+>> 0x2d  U+00ad U+2010 U+2012 U+2013
+>>
+>> # left/right single quotation mark
+>> 0x60  U+2018
+>> 0x27  U+2019
+>>
+>>
+>> I noticed that when using any of these fonts in unicode mode, the
+>> output from certain utilities was bad.  The dashes that "man" uses to
+>> wrap long lines were showing up as question marks inside a box.  Also,
+>> I was getting question marks inside boxes in place of the left/right
+>> single quotation mark characters that "touch" outputs when you try to
+>> touch a file in a directory that doesn't exist.  Both of these issues
+>> were fixed by adding the lines above to the unicode maps for these
+>> fonts.
+>>
+>> The attached tar.gz file contains those additions in a file called
+>> additions.uni, and it contains a little shell script you might want to
+>> use to apply the patch to the existing fonts.
+>>
+>> With 1080p laptop displays being common these days, I think more and
+>> more people are going to be using these 12x22 fonts and hoping that
+>> they work properly.  I am hoping that this fix can be pushed upstream
+>> so that the next time I install Linux I don't have to regenerate the
+>> console fonts myself, and so that others can benefit from the fix.
+>> Are you the right person to email for that?
+>
+> Yes. There is also a mailing list:
+>
+> https://lists.altlinux.org/mailman/listinfo/kbd
+>
+> --
+> Rgrds, legion
+>
 
