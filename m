@@ -1,30 +1,25 @@
-Return-Path: <elavid@gmail.com>
+Return-Path: <zarniwhoop@ntlworld.com>
 X-Spam-Checker-Version: SpamAssassin 3.2.5 (2008-06-10) on sa.int.altlinux.org
 X-Spam-Level: 
-X-Spam-Status: No, score=-3.6 required=5.0 tests=BAYES_00,RCVD_IN_DNSWL_LOW,
-	SPF_PASS autolearn=ham version=3.2.5
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
-	h=mime-version:sender:in-reply-to:references:date
-	:x-google-sender-auth:message-id:subject:from:to:content-type;
-	bh=hgrl8XNDBMdgb6ETtbQX5+SOi8hdVi07QxveEivQKfg=;
-	b=hyO04JkeXjVBQN9Xk06nUQLdHmI1+kvHJUiQMgGlyks6o4LJLXp8N/D17Plxs0+i66
-	T96agEv/QOHBN47qHRe/yOgm/t7IFK3w3PP4RexmcwQ+q3/Ip78yeLv78FafnMh1+9NK
-	UfMEJPm1SLNJF0yFSIOGETLdd/52vl284RsmqBoRUiw0s7a6jzJ+s/taOZpGY0gCke2H
-	yBagmdDidogpwmgammdQ1CGTHi623fWkvU0pfrL7NtNJ62SdzqjPNRtp6d2FQVaucTb0
-	mrOXx4kqwJ+y82/Z6B27zs7zV6k6d8BBV5FHd35/64iB9m3HqA9szQ+t8Nc6Ry0BcooG
-	0dtQ==
-MIME-Version: 1.0
-Sender: elavid@gmail.com
-In-Reply-To: <50E02BD5.7050000@gmail.com>
+X-Spam-Status: No, score=-2.6 required=5.0 tests=BAYES_00,SPF_PASS
+	autolearn=ham version=3.2.5
+Date: Mon, 31 Dec 2012 16:16:02 +0000
+From: Ken Moffat <zarniwhoop@ntlworld.com>
+To: Linux console tools development discussion <kbd@lists.altlinux.org>
+Message-ID: <20121231161602.GA2690@milliways>
 References: <CAJ127VxuSYgTr_zy7ei-a8SSw4O5NEopzZsXN76QxnQdMqiNWQ@mail.gmail.com>
 	<50E02BD5.7050000@gmail.com>
-Date: Sun, 30 Dec 2012 21:14:31 -0800
-X-Google-Sender-Auth: i3Y_vNLh5m9DBrTi0VdAIYnhgZU
-Message-ID: <CAJ127Vx5ZYA=FUPyzSuckYoub+81w9p7UptQAcnHqrm_Bm2G7Q@mail.gmail.com>
-From: David Grayson <davidegrayson@gmail.com>
-To: kbd <kbd@lists.altlinux.org>
-Content-Type: text/plain; charset=ISO-8859-1
-X-Mailman-Approved-At: Mon, 31 Dec 2012 17:29:58 +0400
+	<CAJ127Vx5ZYA=FUPyzSuckYoub+81w9p7UptQAcnHqrm_Bm2G7Q@mail.gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAJ127Vx5ZYA=FUPyzSuckYoub+81w9p7UptQAcnHqrm_Bm2G7Q@mail.gmail.com>
+User-Agent: Mutt/1.5.21 (2010-09-15)
+X-Cloudmark-Analysis: v=1.1 cv=AUhbpHVS+xhHrj9wLCYAQoYnFLYUZdbP8UM0GmH2jwk=
+	c=1 sm=0 a=wom5GMh1gUkA:10 a=ss7jS6gF-IIA:10 a=uObrxnre4hsA:10
+	a=IkcTkHD0fZMA:10 a=yS_ILQAIIILDIXZvhywA:9 a=QEXdDO2ut3YA:10
+	a=HpAAvcLHHh0Zw7uRqdWCyQ==:117
 Subject: Re: [kbd] kbd: additions to the Unicode map for 12x22 fonts
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
@@ -38,70 +33,33 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
 	<mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Mon, 31 Dec 2012 05:14:40 -0000
+X-List-Received-Date: Mon, 31 Dec 2012 16:16:11 -0000
 
-Hello, Alexey.
+On Sun, Dec 30, 2012 at 09:14:31PM -0800, David Grayson wrote:
+> 
+> >>   I would
+> >> like to submit the following additions to the unimap for the sun12x22,
+> >> iso01-12x22, and iso02-12x22 fonts in the kbd package:
+> >
+> > Why only these specific fonts, but not other fonts?
+> >
+> >> # Different kinds of dashes and hyphens.
+> >> 0x2d  U+00ad U+2010 U+2012 U+2013
+> >>
+> >> # left/right single quotation mark
+> >> 0x60  U+2018
+> >> 0x27  U+2019
+> >>
 
-Thanks for the response.  I was not aware of the mailing list or the
-git repositories for the kbd package.
+ Just out of interest, what use-case did you find for the soft
+hyphen, U+00AD ?  I discovered a week or two ago that it was not in
+LatGrkCyr-12x22 : someone who posted to lkml had one in his name (it
+appeared to be spurious), but apart from that I've never needed it.
+It's now on my ToDo list, but so are a lot of other things.
 
-I only chose the 12x22 fonts because they are the size that I am
-interested in using on my laptop.  I just saw a hole that affected me
-and I wanted to fix it; that's all.  The unicode map for lat1-16.psfu
-already has the entries for those unicode characters.
+ The others are already in that font.
 
-If you are open to it, I would be willing to examine the unicode maps
-in a more systematic way to find more entries that should be added to
-the 12x22 fonts.
-
---David
-
-
-On Sun, Dec 30, 2012 at 3:56 AM, Alexey Gladkov
-<gladkov.alexey@gmail.com> wrote:
-> 29.12.2012 10:36, David Grayson wrote:
->> Hello, Alexey.
->>
->> My name is David.  I found your email address in the README of the kbd
->> package at ftp://ftp.altlinux.org/pub/people/legion/kbd/ .  I would
->> like to submit the following additions to the unimap for the sun12x22,
->> iso01-12x22, and iso02-12x22 fonts in the kbd package:
->
-> Why only these specific fonts, but not other fonts?
->
->> # Different kinds of dashes and hyphens.
->> 0x2d  U+00ad U+2010 U+2012 U+2013
->>
->> # left/right single quotation mark
->> 0x60  U+2018
->> 0x27  U+2019
->>
->>
->> I noticed that when using any of these fonts in unicode mode, the
->> output from certain utilities was bad.  The dashes that "man" uses to
->> wrap long lines were showing up as question marks inside a box.  Also,
->> I was getting question marks inside boxes in place of the left/right
->> single quotation mark characters that "touch" outputs when you try to
->> touch a file in a directory that doesn't exist.  Both of these issues
->> were fixed by adding the lines above to the unicode maps for these
->> fonts.
->>
->> The attached tar.gz file contains those additions in a file called
->> additions.uni, and it contains a little shell script you might want to
->> use to apply the patch to the existing fonts.
->>
->> With 1080p laptop displays being common these days, I think more and
->> more people are going to be using these 12x22 fonts and hoping that
->> they work properly.  I am hoping that this fix can be pushed upstream
->> so that the next time I install Linux I don't have to regenerate the
->> console fonts myself, and so that others can benefit from the fix.
->> Are you the right person to email for that?
->
-> Yes. There is also a mailing list:
->
-> https://lists.altlinux.org/mailman/listinfo/kbd
->
-> --
-> Rgrds, legion
->
+ĸen
+-- 
+das eine Mal als Tragödie, das andere Mal als Farce
 
