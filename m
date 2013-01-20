@@ -5,10 +5,10 @@ X-Spam-Status: No, score=-8.2 required=5.0 tests=AWL, BAYES_00,
 	RCVD_IN_DNSWL_HI, SPF_PASS autolearn=ham version=3.2.5
 From: Mike Frysinger <vapier@gentoo.org>
 To: kbd@lists.altlinux.org
-Date: Sun, 20 Jan 2013 13:39:56 -0500
-Message-Id: <1358707196-30885-1-git-send-email-vapier@gentoo.org>
+Date: Sun, 20 Jan 2013 13:32:12 -0500
+Message-Id: <1358706733-30611-1-git-send-email-vapier@gentoo.org>
 X-Mailer: git-send-email 1.8.0.2
-Subject: [kbd] [PATCH] [loadkeys branch] ignore new files
+Subject: [kbd] [PATCH 1/2] [loadkeys branch] fix up libtool warnings
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
 Precedence: list
@@ -21,51 +21,31 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
 	<mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Sun, 20 Jan 2013 18:45:21 -0000
+X-List-Received-Date: Sun, 20 Jan 2013 18:45:22 -0000
+
+Use AM_PROG_AR with newer automake, and drop old libtool prog.
 
 Signed-off-by: Mike Frysinger <vapier@gentoo.org>
 ---
- .gitignore | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+ configure.ac | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/.gitignore b/.gitignore
-index e9fc35f..3e01fcf 100644
---- a/.gitignore
-+++ b/.gitignore
-@@ -2,7 +2,10 @@
- *.a
- *.o
- *.1
-+*.l[ao]
- *.8
-+.deps
-+.libs
- autom4te.cache
- Makefile.in
- !po/Makefile.in
-@@ -16,9 +19,9 @@ configure
- stamp-h1
- depcomp
- install-sh
-+libtool
- missing
- Makefile
--src/.deps
- src/chvt
- src/clrunimap
- src/deallocvt
-@@ -49,7 +52,7 @@ src/showconsolefont
- src/showkey
- src/spawn_console
- src/spawn_login
--src/loadkeys.analyze.c
--src/loadkeys.analyze.h
--src/loadkeys.parse.c
--src/loadkeys.parse.h
-+src/libkeymap/analyze.c
-+src/libkeymap/analyze.h
-+src/libkeymap/parse.c
-+src/libkeymap/parse.h
+diff --git a/configure.ac b/configure.ac
+index c89b042..15fa07d 100644
+--- a/configure.ac
++++ b/configure.ac
+@@ -23,9 +23,10 @@ AC_PROG_SED
+ AC_PROG_INSTALL
+ AC_PROG_LN_S
+ AC_PROG_MAKE_SET
+-AC_PROG_LIBTOOL
+ AC_CANONICAL_HOST
+ 
++dnl older versions of automake didn't include this macro
++m4_ifdef([AM_PROG_AR], [AM_PROG_AR])
+ LT_INIT
+ 
+ AM_GNU_GETTEXT_VERSION([0.14.1])
 -- 
 1.8.0.2
 
