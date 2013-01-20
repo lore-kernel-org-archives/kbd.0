@@ -5,10 +5,12 @@ X-Spam-Status: No, score=-8.2 required=5.0 tests=AWL, BAYES_00,
 	RCVD_IN_DNSWL_HI, SPF_PASS autolearn=ham version=3.2.5
 From: Mike Frysinger <vapier@gentoo.org>
 To: kbd@lists.altlinux.org
-Date: Sun, 20 Jan 2013 13:32:12 -0500
-Message-Id: <1358706733-30611-1-git-send-email-vapier@gentoo.org>
+Date: Sun, 20 Jan 2013 13:32:13 -0500
+Message-Id: <1358706733-30611-2-git-send-email-vapier@gentoo.org>
 X-Mailer: git-send-email 1.8.0.2
-Subject: [kbd] [PATCH 1/2] [loadkeys branch] fix up libtool warnings
+In-Reply-To: <1358706733-30611-1-git-send-email-vapier@gentoo.org>
+References: <1358706733-30611-1-git-send-email-vapier@gentoo.org>
+Subject: [kbd] [PATCH 2/2] [loadkeys branch] delete unused var
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
 Precedence: list
@@ -23,29 +25,31 @@ List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
 	<mailto:kbd-request@lists.altlinux.org?subject=subscribe>
 X-List-Received-Date: Sun, 20 Jan 2013 18:45:22 -0000
 
-Use AM_PROG_AR with newer automake, and drop old libtool prog.
-
 Signed-off-by: Mike Frysinger <vapier@gentoo.org>
 ---
- configure.ac | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ src/getkeycodes.c | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/configure.ac b/configure.ac
-index c89b042..15fa07d 100644
---- a/configure.ac
-+++ b/configure.ac
-@@ -23,9 +23,10 @@ AC_PROG_SED
- AC_PROG_INSTALL
- AC_PROG_LN_S
- AC_PROG_MAKE_SET
--AC_PROG_LIBTOOL
- AC_CANONICAL_HOST
+diff --git a/src/getkeycodes.c b/src/getkeycodes.c
+index 9bee144..9d6fad6 100644
+--- a/src/getkeycodes.c
++++ b/src/getkeycodes.c
+@@ -24,7 +24,6 @@ main(int argc, char **argv) {
+ 	int fd;
+ 	unsigned int sc, sc0;
+ 	struct kbkeycode a;
+-	int old_kernel = 0;
  
-+dnl older versions of automake didn't include this macro
-+m4_ifdef([AM_PROG_AR], [AM_PROG_AR])
- LT_INIT
+ 	set_progname(argv[0]);
  
- AM_GNU_GETTEXT_VERSION([0.14.1])
+@@ -43,7 +42,6 @@ main(int argc, char **argv) {
+ 	a.scancode = 0;
+ 	a.keycode = 0;
+ 	if (ioctl(fd, KDGETKEYCODE, &a)) {
+-		old_kernel = 1;
+ 		sc0 = 89;
+ 	} else
+ 	for (sc0 = 1; sc0 <= 88; sc0++) {
 -- 
 1.8.0.2
 
