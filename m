@@ -1,23 +1,14 @@
-Return-Path: <gladkov.alexey@gmail.com>
+Return-Path: <vapier@gentoo.org>
 X-Spam-Checker-Version: SpamAssassin 3.2.5 (2008-06-10) on sa.int.altlinux.org
 X-Spam-Level: 
-X-Spam-Status: No, score=-1.9 required=5.0 tests=BAYES_00,SPF_NEUTRAL
-	autolearn=no version=3.2.5
-Message-ID: <50FB2560.9040007@gmail.com>
-Date: Sun, 20 Jan 2013 02:59:44 +0400
-From: Alexey Gladkov <gladkov.alexey@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:17.0) Gecko/20130117 Thunderbird/17.0.2
-MIME-Version: 1.0
+X-Spam-Status: No, score=-8.2 required=5.0 tests=AWL, BAYES_00,
+	RCVD_IN_DNSWL_HI, SPF_PASS autolearn=ham version=3.2.5
+From: Mike Frysinger <vapier@gentoo.org>
 To: kbd@lists.altlinux.org
-References: <50F556C3.7080400@gmail.com>
-In-Reply-To: <50F556C3.7080400@gmail.com>
-X-Enigmail-Version: 1.5a1pre
-OpenPGP: id=4CFFD434;
-	url=http://pgp.mit.edu:11371/pks/lookup?op=vindex&fingerprint=on&search=0xA45ABA544CFFD434
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-Subject: Re: [kbd] Binding Ctrl+Tab
+Date: Sun, 20 Jan 2013 13:37:33 -0500
+Message-Id: <1358707053-30812-1-git-send-email-vapier@gentoo.org>
+X-Mailer: git-send-email 1.8.0.2
+Subject: [kbd] [PATCH] [loadkeys branch] fix parallel builds
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
 Precedence: list
@@ -30,31 +21,26 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
 	<mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Sat, 19 Jan 2013 22:59:41 -0000
+X-List-Received-Date: Sun, 20 Jan 2013 18:41:12 -0000
 
-15.01.2013 17:16, Kristof Ralovich wrote:
-> Dear All,
-> 
-> I would like to assign the "Ctrl+Tab" key combination in Ubuntu 12.04 
-> linux text console (not under X11). My end goal is binding commands to 
-> it in emacs. "Ctrl", "Tab", and "Alt+Tab" works dy default, but not 
-> "Ctrl+Tab".
+The lex code will try to run two in parallel.
 
-What is the problem with the "Ctrl+Tab" ?
+Signed-off-by: Mike Frysinger <vapier@gentoo.org>
+---
+ src/libkeymap/Makefile.am | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-First find the key code for TAB.
-
- % showkey
- keycode  15 press
- keycode  15 release
-
-OK, so tab is key 15. Now I want to assign the symbol @ to Ctrl Tab.
-
-control keycode 15 = at
-
-It assigned the symbol @ to the control tab combination.
-
+diff --git a/src/libkeymap/Makefile.am b/src/libkeymap/Makefile.am
+index 5cf18c8..a200c9a 100644
+--- a/src/libkeymap/Makefile.am
++++ b/src/libkeymap/Makefile.am
+@@ -22,4 +22,4 @@ libkeymap_la_SOURCES = \
+ AM_LFLAGS = --header-file=$(CURDIR)/analyze.h
+ BUILT_SOURCES = parse.c analyze.c parse.h analyze.h
+ CLEANFILES = $(BUILT_SOURCES)
+-
++parse.h: parse.c ; @true
 -- 
-Rgrds, legion
+1.8.0.2
 
 
