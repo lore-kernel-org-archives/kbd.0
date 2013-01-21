@@ -1,16 +1,21 @@
-Return-Path: <vapier@gentoo.org>
+Return-Path: <gladkov.alexey@gmail.com>
 X-Spam-Checker-Version: SpamAssassin 3.2.5 (2008-06-10) on sa.int.altlinux.org
 X-Spam-Level: 
-X-Spam-Status: No, score=-8.2 required=5.0 tests=AWL, BAYES_00,
-	RCVD_IN_DNSWL_HI, SPF_PASS autolearn=ham version=3.2.5
-From: Mike Frysinger <vapier@gentoo.org>
+X-Spam-Status: No, score=-1.9 required=5.0 tests=BAYES_00,SPF_NEUTRAL
+	autolearn=no version=3.2.5
+Message-ID: <50FD0EC1.5070803@gmail.com>
+Date: Mon, 21 Jan 2013 13:47:45 +0400
+From: Alexey Gladkov <gladkov.alexey@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:17.0) Gecko/20130117 Thunderbird/17.0.2
+MIME-Version: 1.0
 To: kbd@lists.altlinux.org
-Date: Sun, 20 Jan 2013 13:32:13 -0500
-Message-Id: <1358706733-30611-2-git-send-email-vapier@gentoo.org>
-X-Mailer: git-send-email 1.8.0.2
-In-Reply-To: <1358706733-30611-1-git-send-email-vapier@gentoo.org>
-References: <1358706733-30611-1-git-send-email-vapier@gentoo.org>
-Subject: [kbd] [PATCH 2/2] [loadkeys branch] delete unused var
+X-Enigmail-Version: 1.5a1pre
+OpenPGP: id=4CFFD434;
+	url=http://pgp.mit.edu:11371/pks/lookup?op=vindex&fingerprint=on&search=0xA45ABA544CFFD434
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+Subject: [kbd] Patches  are applied
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
 Precedence: list
@@ -23,34 +28,16 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
 	<mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Sun, 20 Jan 2013 18:45:22 -0000
+X-List-Received-Date: Mon, 21 Jan 2013 09:47:53 -0000
 
-Signed-off-by: Mike Frysinger <vapier@gentoo.org>
----
- src/getkeycodes.c | 2 --
- 1 file changed, 2 deletions(-)
+Greetings!
 
-diff --git a/src/getkeycodes.c b/src/getkeycodes.c
-index 9bee144..9d6fad6 100644
---- a/src/getkeycodes.c
-+++ b/src/getkeycodes.c
-@@ -24,7 +24,6 @@ main(int argc, char **argv) {
- 	int fd;
- 	unsigned int sc, sc0;
- 	struct kbkeycode a;
--	int old_kernel = 0;
- 
- 	set_progname(argv[0]);
- 
-@@ -43,7 +42,6 @@ main(int argc, char **argv) {
- 	a.scancode = 0;
- 	a.keycode = 0;
- 	if (ioctl(fd, KDGETKEYCODE, &a)) {
--		old_kernel = 1;
- 		sc0 = 89;
- 	} else
- 	for (sc0 = 1; sc0 <= 88; sc0++) {
+Mike, all your patches are applied.
+
+Also I merged branch master into loadkeys and fixed 'make distcheck'
+for loadkeys.
+
 -- 
-1.8.0.2
+Rgrds, legion
 
 
