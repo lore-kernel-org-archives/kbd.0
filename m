@@ -1,23 +1,17 @@
-Return-Path: <gladkov.alexey@gmail.com>
+Return-Path: <eichi237@mailoo.org>
 X-Spam-Checker-Version: SpamAssassin 3.2.5 (2008-06-10) on sa.int.altlinux.org
 X-Spam-Level: 
-X-Spam-Status: No, score=-1.9 required=5.0 tests=BAYES_00,SPF_NEUTRAL
-	autolearn=no version=3.2.5
-Message-ID: <519243D4.9030002@gmail.com>
-Date: Tue, 14 May 2013 18:01:56 +0400
-From: Alexey Gladkov <gladkov.alexey@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:17.0) Gecko/20130411 Thunderbird/17.0.5
-MIME-Version: 1.0
+X-Spam-Status: No, score=-2.6 required=5.0 tests=BAYES_00,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham version=3.2.5
+From: =?ISO-8859-1?Q?S=E9bastien?= <eichi237@mailoo.org>
 To: kbd@lists.altlinux.org
-References: <51921A87.5020505@gmail.com> <op.ww2s9cfsodbuyo@darkness>
-In-Reply-To: <op.ww2s9cfsodbuyo@darkness>
-X-Enigmail-Version: 1.6a1pre
-OpenPGP: id=4CFFD434;
-	url=http://pgp.mit.edu:11371/pks/lookup?op=vindex&fingerprint=on&search=0xA45ABA544CFFD434
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-Subject: Re: [kbd] kbd-2.0.0wip (development)
+Date: Wed, 17 Jul 2013 10:14:17 +0200
+Message-ID: <1928664.qHUog6ZA0u@seb-pc>
+User-Agent: KMail/4.10.5 (Linux/3.9.9-1-ARCH; KDE/4.10.5; x86_64; ; )
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Subject: [kbd] =?utf-8?q?_Include_B=C3=A9po_in_the_set_of_default_layouts?=
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
 Precedence: list
@@ -30,29 +24,40 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
 	<mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Tue, 14 May 2013 14:02:02 -0000
+X-List-Received-Date: Wed, 17 Jul 2013 08:14:35 -0000
 
-14.05.2013 17:33, Dmitriy Perlow wrote:
-> It builds fine for several openSUSE versions:  
-> https://build.opensuse.org/package/show?package=kbd&project=home%3ADarkSS
-> I've already installed it at my own machine, so I am going to test it.
+>>>> So, what do you think about this idea?
+>>>
+>>> I have no objections about it.
+>>=20
+>> How do you make decisions here? Anybody is responsible of keyboard l=
+ayouts?
+>
+>At the moment, I support the code and keymaps, so I make the decisions=
 
-Wow! Thanks!
+>about it.
+>
+>> However, the archive which contains all the files are here:
+>> http://download.tuxfamily.org/dvorak/keymaps/fr-dvorak-bepo-keymaps-=
+1.0rc2.tgz
+>
+>I'll look at it in the near future.
+>
+>> P.-S.: In the fr-dvorak-bepo.map, a dev puts a comment:
+>> =E2=80=9CCapsLock with '+eacute' doesn't work, nor with egrave, cced=
+illa,
+>> ecircumflex, agrave and guillemotleft/right : bug ?=E2=80=9D
+>> Do you know how to resolve this problem? It=E2=80=99s better to chec=
+k if everything=20
+> > is ok before including it, isn=E2=80=99t it?
+>
+> Yes. I'll look in the parser for this.
 
-> The only issue I've got was broken openSUSE patch, that implements  
-> additional functionality.
+Do you have any news? It seems B=C3=A9po isn=E2=80=99t included at the =
+moment in the main=20
+tree.
 
-Yes. This is a major rewrite of code. All patches of loadkeys/dumpkeys
-will break.
+Thanks by advance,
 
-> It would be wonderful if you adopt and merge it.  
-> There was a discussion at our bugzilla about it:  
-> https://bugzilla.novell.com/show_bug.cgi?id=337238
-
-"dumpkeys -C" ?
-I think it's possible.
-
--- 
-Rgrds, legion
-
+S=C3=A9bastien.
 
