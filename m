@@ -1,24 +1,19 @@
-Return-Path: <gladkov.alexey@gmail.com>
+Return-Path: <dap@open.by>
 X-Spam-Checker-Version: SpamAssassin 3.2.5 (2008-06-10) on sa.int.altlinux.org
 X-Spam-Level: 
-X-Spam-Status: No, score=-1.9 required=5.0 tests=BAYES_00,SPF_NEUTRAL
-	autolearn=no version=3.2.5
-Message-ID: <51F7BC81.5000201@gmail.com>
-Date: Tue, 30 Jul 2013 17:15:45 +0400
-From: Alexey Gladkov <gladkov.alexey@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:17.0) Gecko/20130630 Thunderbird/17.0.7
-MIME-Version: 1.0
+X-Spam-Status: No, score=-2.0 required=5.0 tests=BAYES_00,RCVD_IN_SORBS_WEB,
+	SPF_PASS autolearn=no version=3.2.5
+Content-Type: text/plain; charset=utf-8; format=flowed; delsp=yes
 To: kbd@lists.altlinux.org
-References: <1928664.qHUog6ZA0u@seb-pc>
-In-Reply-To: <1928664.qHUog6ZA0u@seb-pc>
-X-Enigmail-Version: 1.6a1pre
-OpenPGP: id=4CFFD434;
-	url=http://pgp.mit.edu:11371/pks/lookup?op=vindex&fingerprint=on&search=0xA45ABA544CFFD434
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-Subject: Re: [kbd]
- =?utf-8?q?Include_B=C3=A9po_in_the_set_of_default_layouts?=
+References: <51F7A478.5070509@gmail.com>
+Date: Tue, 30 Jul 2013 21:21:16 +0300
+MIME-Version: 1.0
+Content-Transfer-Encoding: Quoted-Printable
+From: "Dmitriy Perlow" <dap@open.by>
+Message-ID: <op.w01rxqjzodbuyo@darkness>
+In-Reply-To: <51F7A478.5070509@gmail.com>
+User-Agent: Opera Mail/12.15 (Linux)
+Subject: Re: [kbd] kbd-2.0.0wip (development)
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
 Precedence: list
@@ -31,17 +26,39 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
 	<mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Tue, 30 Jul 2013 13:15:53 -0000
+X-List-Received-Date: Tue, 30 Jul 2013 18:21:06 -0000
 
-17.07.2013 12:14, Sébastien wrote:
-> Do you have any news? It seems Bépo isn’t included at the moment in the main 
-> tree.
+Alexey Gladkov <gladkov.alexey@gmail.com> =D0=BF=D0=B8=D1=81=D0=B0=D0=BB=
+(=D0=B0) =D0=B2 =D1=81=D0=B2=D0=BE=D1=91=D0=BC =D0=BF=D0=B8=D1=81=D1=8C=D0=
+=BC=D0=B5 Tue, 30  =
 
-Applied thanks!
+Jul 2013 14:33:12 +0300:
 
-http://git.altlinux.org/people/legion/packages/kbd.git?p=kbd.git;a=commit;h=9a6796bb9b658c9a7b1c779c24df11c21126de36
+> Greetings!
+>
+> This is another snapshot. Some changes:
+>
+> * Migration on dynamic arrays. Now the library can handle
+>   keycodes > NR_KEYS, but kernel can't;
+> * Same for keymaps, function keys and compose definitions;
+> * Simple API documentation added.
+>
+> As always, I'd be very grateful if you can help in testing this versio=
+n.
+>
+> ftp://devel.altlinux.org/legion/kbd/kbd-2.0.0wip-20130730.tar.gz
+>
 
--- 
-Rgrds, legion
+Hello.
 
+Builds fine for several openSUSE versions ( > 11.4 ):  =
+
+https://build.opensuse.org/package/show/home:DarkSS/kbd
+Also I test it in runtime at my machine.
+
+Thanks for your work!
+
+-- =
+
+Dmitriy DA(P).DarkneSS Perlow / Linux x64
 
