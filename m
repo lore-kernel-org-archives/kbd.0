@@ -1,21 +1,23 @@
-Return-Path: <eichi237@mailoo.org>
+Return-Path: <gladkov.alexey@gmail.com>
 X-Spam-Checker-Version: SpamAssassin 3.2.5 (2008-06-10) on sa.int.altlinux.org
 X-Spam-Level: 
-X-Spam-Status: No, score=-2.6 required=5.0 tests=BAYES_00,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham version=3.2.5
-User-Agent: K-9 Mail for Android
-In-Reply-To: <51F7BC81.5000201@gmail.com>
-References: <1928664.qHUog6ZA0u@seb-pc> <51F7BC81.5000201@gmail.com>
+X-Spam-Status: No, score=-1.9 required=5.0 tests=BAYES_00,SPF_NEUTRAL
+	autolearn=no version=3.2.5
+Message-ID: <5204ECA8.1020900@gmail.com>
+Date: Fri, 09 Aug 2013 17:20:40 +0400
+From: Alexey Gladkov <gladkov.alexey@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:17.0) Gecko/20130630 Thunderbird/17.0.7
 MIME-Version: 1.0
-Content-Type: text/plain;
- charset=UTF-8
-Content-Transfer-Encoding: 8bit
-From: =?ISO-8859-1?Q?S=E9bastien?= <eichi237@mailoo.org>
-Date: Fri, 09 Aug 2013 00:15:20 +0200
-To: Linux console tools development discussion <kbd@lists.altlinux.org>
-Message-ID: <e1d9a169-b134-42fd-9db9-3a1938dba0f7@email.android.com>
-Subject: Re: [kbd]
-	=?utf-8?q?Include_B=C3=A9po_in_the_set_of_default_layouts?=
+To: kbd@lists.altlinux.org
+References: <51F7A478.5070509@gmail.com>
+In-Reply-To: <51F7A478.5070509@gmail.com>
+X-Enigmail-Version: 1.6a1pre
+OpenPGP: id=4CFFD434;
+	url=http://pgp.mit.edu:11371/pks/lookup?op=vindex&fingerprint=on&search=0xA45ABA544CFFD434
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+Subject: Re: [kbd] kbd-2.0.0wip (development)
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
 Precedence: list
@@ -28,23 +30,17 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
 	<mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Thu, 08 Aug 2013 22:15:39 -0000
+X-List-Received-Date: Fri, 09 Aug 2013 13:20:52 -0000
 
-Alexey Gladkov <gladkov.alexey@gmail.com> a écrit :
->17.07.2013 12:14, Sébastien wrote:
->> Do you have any news? It seems Bépo isn’t included at the moment in
->the main 
->> tree.
->
->Applied thanks!
->
->http://git.altlinux.org/people/legion/packages/kbd.git?p=kbd.git;a=commit;h=9a6796bb9b658c9a7b1c779c24df11c21126de36
+30.07.2013 15:33, Alexey Gladkov wrote:
+> As always, I'd be very grateful if you can help in testing this version.
 
-You made a little mistake: you named the directory «bero» instead of «bepo».
+Dmitriy, Ken thanks a lot for testing!
 
-When can I expect a release of kbd with the Bépo layout?
+I merge it in the master next week, if no one else wants to test it
+out. At the end of next week I'll try to make the release.
 
-Thanks by advance.
-
+-- 
+Rgrds, legion
 
 
