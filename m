@@ -1,25 +1,28 @@
-Return-Path: <gladkov.alexey@gmail.com>
+Return-Path: <zarniwhoop@ntlworld.com>
 X-Spam-Checker-Version: SpamAssassin 3.2.5 (2008-06-10) on sa.int.altlinux.org
 X-Spam-Level: 
-X-Spam-Status: No, score=-2.0 required=5.0 tests=BAYES_00,SPF_SOFTFAIL
-	autolearn=no version=3.2.5
-Message-ID: <520A3F86.9040309@gmail.com>
-Date: Tue, 13 Aug 2013 18:15:34 +0400
-From: Alexey Gladkov <gladkov.alexey@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:17.0) Gecko/20130812 Thunderbird/17.0.8
+X-Spam-Status: No, score=-2.6 required=5.0 tests=BAYES_00,SPF_PASS
+	autolearn=ham version=3.2.5
+X-Originating-IP: [81.106.150.188]
+X-Spam: 0
+X-Authority: v=2.0 cv=UoM7rJMB c=1 sm=1 a=DGj713NdaxKrsjjgQne7PA==:17
+	a=wom5GMh1gUkA:10 a=gPVXgQThNZYA:10 a=uObrxnre4hsA:10 a=IkcTkHD0fZMA:10
+	a=NLZqzBF-AAAA:8 a=t3JdMln6FlIA:10 a=bH78PYQqAAAA:8
+	a=kWIoT9IBGqj-HYxlcKIA:9
+	a=QEXdDO2ut3YA:10 a=DGj713NdaxKrsjjgQne7PA==:117
+Date: Sun, 18 Aug 2013 07:02:40 +0100
+From: Ken Moffat <zarniwhoop@ntlworld.com>
+To: Linux console tools development discussion <kbd@lists.altlinux.org>
+Message-ID: <20130818060240.GA19436@milliways>
+References: <51F7A478.5070509@gmail.com>
+ <20130803014830.GA10394@milliways>
 MIME-Version: 1.0
-To: kbd@lists.altlinux.org
-References: <1928664.qHUog6ZA0u@seb-pc> <51F7BC81.5000201@gmail.com>
-	<e1d9a169-b134-42fd-9db9-3a1938dba0f7@email.android.com>
-In-Reply-To: <e1d9a169-b134-42fd-9db9-3a1938dba0f7@email.android.com>
-X-Enigmail-Version: 1.6a1pre
-OpenPGP: id=4CFFD434;
-	url=http://pgp.mit.edu:11371/pks/lookup?op=vindex&fingerprint=on&search=0xA45ABA544CFFD434
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-Subject: Re: [kbd]
- =?utf-8?q?Include_B=C3=A9po_in_the_set_of_default_layouts?=
+In-Reply-To: <20130803014830.GA10394@milliways>
+User-Agent: Mutt/1.5.21 (2010-09-15)
+Subject: Re: [kbd] kbd-2.0.0wip (development)
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
 Precedence: list
@@ -32,18 +35,22 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
 	<mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Tue, 13 Aug 2013 14:15:41 -0000
+X-List-Received-Date: Sun, 18 Aug 2013 06:02:48 -0000
 
-09.08.2013 02:15, Sébastien wrote:
-> You made a little mistake: you named the directory «bero» instead of «bepo».
+On Sat, Aug 03, 2013 at 02:48:31AM +0100, Ken Moffat wrote:
+> On Tue, Jul 30, 2013 at 03:33:12PM +0400, Alexey Gladkov wrote:
+> > 
+> > ftp://devel.altlinux.org/legion/kbd/kbd-2.0.0wip-20130730.tar.gz
+> > 
+>  Tested on linuxfromscratch from late April, I don't have a newer
+> system.
+> 
+> This is with gcc-4.8.0 and bison-2.7, I don't have bison-3.0
+> installed (there are notes of breakage in a few packages).
+> 
+ Builds ok with bison-3.0 in LFS from a few days ago.
 
-Fixed.
-
-> When can I expect a release of kbd with the Bépo layout?
-
-I'm preparing for the new release.
-
+ĸen
 -- 
-Rgrds, legion
-
+das eine Mal als Tragödie, das andere Mal als Farce
 
