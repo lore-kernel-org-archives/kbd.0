@@ -1,28 +1,21 @@
-Return-Path: <zarniwhoop@ntlworld.com>
+Return-Path: <gladkov.alexey@gmail.com>
 X-Spam-Checker-Version: SpamAssassin 3.2.5 (2008-06-10) on sa.int.altlinux.org
 X-Spam-Level: 
-X-Spam-Status: No, score=-2.6 required=5.0 tests=BAYES_00,SPF_PASS
-	autolearn=ham version=3.2.5
-X-Originating-IP: [81.106.150.188]
-X-Spam: 0
-X-Authority: v=2.0 cv=UoM7rJMB c=1 sm=1 a=DGj713NdaxKrsjjgQne7PA==:17
-	a=wom5GMh1gUkA:10 a=gPVXgQThNZYA:10 a=uObrxnre4hsA:10 a=IkcTkHD0fZMA:10
-	a=NLZqzBF-AAAA:8 a=t3JdMln6FlIA:10 a=bH78PYQqAAAA:8
-	a=kWIoT9IBGqj-HYxlcKIA:9
-	a=QEXdDO2ut3YA:10 a=DGj713NdaxKrsjjgQne7PA==:117
-Date: Sun, 18 Aug 2013 07:02:40 +0100
-From: Ken Moffat <zarniwhoop@ntlworld.com>
-To: Linux console tools development discussion <kbd@lists.altlinux.org>
-Message-ID: <20130818060240.GA19436@milliways>
-References: <51F7A478.5070509@gmail.com>
- <20130803014830.GA10394@milliways>
+X-Spam-Status: No, score=-2.0 required=5.0 tests=BAYES_00,SPF_SOFTFAIL
+	autolearn=no version=3.2.5
+Message-ID: <5211BCFB.60301@gmail.com>
+Date: Mon, 19 Aug 2013 10:36:43 +0400
+From: Alexey Gladkov <gladkov.alexey@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:17.0) Gecko/20130812 Thunderbird/17.0.8
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20130803014830.GA10394@milliways>
-User-Agent: Mutt/1.5.21 (2010-09-15)
-Subject: Re: [kbd] kbd-2.0.0wip (development)
+To: Linux console tools development discussion <kbd@lists.altlinux.org>
+X-Enigmail-Version: 1.6a1pre
+OpenPGP: id=4CFFD434;
+	url=http://pgp.mit.edu:11371/pks/lookup?op=vindex&fingerprint=on&search=0xA45ABA544CFFD434
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+Subject: [kbd]  [ANNOUNCE] kbd-2.0.0 (stable)
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
 Precedence: list
@@ -35,22 +28,32 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
 	<mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Sun, 18 Aug 2013 06:02:48 -0000
+X-List-Received-Date: Mon, 19 Aug 2013 06:36:31 -0000
 
-On Sat, Aug 03, 2013 at 02:48:31AM +0100, Ken Moffat wrote:
-> On Tue, Jul 30, 2013 at 03:33:12PM +0400, Alexey Gladkov wrote:
-> > 
-> > ftp://devel.altlinux.org/legion/kbd/kbd-2.0.0wip-20130730.tar.gz
-> > 
->  Tested on linuxfromscratch from late April, I don't have a newer
-> system.
-> 
-> This is with gcc-4.8.0 and bison-2.7, I don't have bison-3.0
-> installed (there are notes of breakage in a few packages).
-> 
- Builds ok with bison-3.0 in LFS from a few days ago.
+kbd 2.0.0 Release Notes
+==========================
 
-ĸen
+The kbd-2.0.0 is available at
+
+ftp://ftp.altlinux.org/pub/people/legion/kbd/
+ftp://ftp.kernel.org/pub/linux/utils/kbd/
+
+Git repository:
+
+git://git.altlinux.org/people/legion/packages/kbd.git
+git://git.kernel.org/pub/scm/linux/kernel/git/legion/kbd.git
+
+Feedback and bug reports, as always, are welcomed.
+
+Full changelog is too long.
+
+Changelog
+----------
+- Add bepo keyboard layout;
+- Add libkeymap;
+- The loadkeys and dumpkeys always use the libkeymap;
+
 -- 
-das eine Mal als Tragödie, das andere Mal als Farce
+Rgrds, legion
+
 
