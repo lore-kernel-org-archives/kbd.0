@@ -1,17 +1,29 @@
-Return-Path: <eichi237@mailoo.org>
+Return-Path: <zarniwhoop@ntlworld.com>
 X-Spam-Checker-Version: SpamAssassin 3.2.5 (2008-06-10) on sa.int.altlinux.org
 X-Spam-Level: 
-X-Spam-Status: No, score=-2.6 required=5.0 tests=BAYES_00,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham version=3.2.5
-From: sinma <eichi237@mailoo.org>
-To: kbd@lists.altlinux.org
-Date: Sun, 22 Sep 2013 22:13:30 +0200
-Message-ID: <1504327.zFs1SuK7YL@seb-pc>
-User-Agent: KMail/4.11.1 (Linux/3.11.1-1-ARCH; KDE/4.11.1; x86_64; ; )
+X-Spam-Status: No, score=-2.6 required=5.0 tests=BAYES_00,SPF_PASS
+	autolearn=ham version=3.2.5
+X-Originating-IP: [81.106.150.188]
+X-Spam: 0
+X-Authority: v=2.0 cv=UoM7rJMB c=1 sm=1 a=DGj713NdaxKrsjjgQne7PA==:17
+	a=wom5GMh1gUkA:10 a=nAOOgVqSecoA:10 a=uObrxnre4hsA:10 a=IkcTkHD0fZMA:10
+	a=NLZqzBF-AAAA:8 a=o2Iduc12flQA:10 a=pGLkceISAAAA:8
+	a=RW8N6JkKrpaLUWZr8fkA:9
+	a=QEXdDO2ut3YA:10 a=MSl-tDqOz04A:10 a=B-3fI2oQD7mnC1MZ:21
+	a=X3hgb1jUeW-eDej-:21 a=DGj713NdaxKrsjjgQne7PA==:117
+Date: Mon, 23 Sep 2013 01:31:57 +0100
+From: Ken Moffat <zarniwhoop@ntlworld.com>
+To: Alexey Gladkov <gladkov.alexey@gmail.com>
+Message-ID: <20130923003157.GA27169@milliways>
+References: <20130920002712.GA18001@milliways>
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
-Subject: [kbd] =?utf-8?q?Changing_b=C3=A9po_layout_name?=
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20130920002712.GA18001@milliways>
+User-Agent: Mutt/1.5.21 (2010-09-15)
+Cc: kbd@lists.altlinux.org
+Subject: Re: [kbd] Test failures in kbd-2.0.0 on ppc
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
 Precedence: list
@@ -24,39 +36,37 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
 	<mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Sun, 22 Sep 2013 20:12:26 -0000
+X-List-Received-Date: Mon, 23 Sep 2013 00:32:07 -0000
 
-Hello,
+On Fri, Sep 20, 2013 at 01:27:12AM +0100, Ken Moffat wrote:
+> =========================================
+> 2 of 8 tests failed
+> Please report to gladkov.alexey@gmail.com
+> =========================================
 
-You (Alexey) have changed the bepo layout file from fr-dvorak-bepo to d=
-vorak-
-fr-bepo=E2=80=A6 That=E2=80=99s a bit annoying for users.
+ The situation is a bit more serious than I thought.  Mac keyboards
+were generally dire and weird, plus I use a KVM switch to share one
+keyboard and monitor between my desktop machines, so I've got a
+regular x86 British keyboard.  This has always worked ok (apart from
+the 101st key being not recognized - that's a kernel problem), and I
+normally use my own keymap [ uk-utf ] to add a lot of things and to
+make the compose settings for accents closer to the Xorg dead keys.
 
-We think that=E2=80=99s a good thing to change the name, something simp=
-le and that=20
-doesn=E2=80=99t refer to dvorak-fr anymore to prevent confusion with dv=
-orak-fr (which=20
-is a very different layout), and be consistent with the X.org naming.
+ With kbd-2.0 (whether compiled with or without the separate lib),
+loadkeys returns a status of 0 but doesn't change the keymap.  Same
+with the shipped uk map.  I've now dropped back to 1.15.5 here and
+my own keymap is working fine.
 
-Since almost nobody aren=E2=80=99t in UTF-8 (and if it=E2=80=99s the ca=
-se, they just can don=E2=80=99t=20
-use the utf-8 symbols), can you rename `dvorak-fr-bepo-utf8` to `bepo` =
-and=20
-delete the other keymap?
+ For anyone else who wants to test this, and who has a ppc with a
+regular US keyboard, "loadkeys uk" ought to load the British map
+(double quotes on shifted 2, at-sign on shifted comma, pound
+(sterling) on shifted 3 instead of has-sign.  And if working,
+"loadkeys us" ought to restore it.
 
-The users configuration will break if you make this changes=E2=80=A6
+ I repeat that this is with everything else up-to-date, maybe it
+still works with old toolchains, I don't know.
 
-If you=E2=80=99re planning to release a minor update soon, I will conta=
-ct the Gentoo=20
-and Arch Linux to include an update note (and to inform B=C3=A9po users=
- that they=20
-can get rid of the manual installed files).
-
-Else (if kbd make his way in big distros like Ubuntu, Fedora and OpenSu=
-se), it=20
-might be best to put symlinks.
-
-Thanks by advance,
-
-sinma
+ĸen
+-- 
+das eine Mal als Tragödie, dieses Mal als Farce
 
