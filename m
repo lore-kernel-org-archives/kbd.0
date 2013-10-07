@@ -3,23 +3,21 @@ X-Spam-Checker-Version: SpamAssassin 3.2.5 (2008-06-10) on sa.int.altlinux.org
 X-Spam-Level: 
 X-Spam-Status: No, score=-2.0 required=5.0 tests=BAYES_00,SPF_SOFTFAIL
 	autolearn=no version=3.2.5
-Message-ID: <523FF815.6040605@gmail.com>
-Date: Mon, 23 Sep 2013 12:13:09 +0400
+Message-ID: <52531774.2090208@gmail.com>
+Date: Tue, 08 Oct 2013 00:20:04 +0400
 From: Alexey Gladkov <gladkov.alexey@gmail.com>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:17.0) Gecko/20130812 Thunderbird/17.0.8
+	rv:17.0) Gecko/20130813 Thunderbird/17.0.8
 MIME-Version: 1.0
-To: Ken Moffat <zarniwhoop@ntlworld.com>
-References: <20130920002712.GA18001@milliways>
-	<20130923003157.GA27169@milliways>
-In-Reply-To: <20130923003157.GA27169@milliways>
+To: kbd@lists.altlinux.org
+References: <1504327.zFs1SuK7YL@seb-pc>
+In-Reply-To: <1504327.zFs1SuK7YL@seb-pc>
 X-Enigmail-Version: 1.6a1pre
 OpenPGP: id=4CFFD434;
 	url=http://pgp.mit.edu:11371/pks/lookup?op=vindex&fingerprint=on&search=0xA45ABA544CFFD434
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-Cc: kbd@lists.altlinux.org
-Subject: Re: [kbd] Test failures in kbd-2.0.0 on ppc
+Content-Transfer-Encoding: 8bit
+Subject: Re: [kbd] =?utf-8?q?Changing_b=C3=A9po_layout_name?=
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
 Precedence: list
@@ -32,24 +30,28 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
 	<mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Mon, 23 Sep 2013 08:13:19 -0000
+X-List-Received-Date: Mon, 07 Oct 2013 20:20:12 -0000
 
-23.09.2013 04:31, Ken Moffat wrote:
-> On Fri, Sep 20, 2013 at 01:27:12AM +0100, Ken Moffat wrote:
->> =========================================
->> 2 of 8 tests failed
->> Please report to gladkov.alexey@gmail.com
->> =========================================
+23.09.2013 00:13, sinma wrote:
+> Hello,
 > 
->  The situation is a bit more serious than I thought.  Mac keyboards
-> were generally dire and weird, plus I use a KVM switch to share one
-> keyboard and monitor between my desktop machines, so I've got a
-> regular x86 British keyboard.  This has always worked ok (apart from
-> the 101st key being not recognized - that's a kernel problem), and I
-> normally use my own keymap [ uk-utf ] to add a lot of things and to
-> make the compose settings for accents closer to the Xorg dead keys.
+> You (Alexey) have changed the bepo layout file from fr-dvorak-bepo to dvorak-
+> fr-bepo… That’s a bit annoying for users.
+> 
+> We think that’s a good thing to change the name, something simple and that 
+> doesn’t refer to dvorak-fr anymore to prevent confusion with dvorak-fr (which 
+> is a very different layout), and be consistent with the X.org naming.
+> 
+> Since almost nobody aren’t in UTF-8 (and if it’s the case, they just can don’t 
+> use the utf-8 symbols), can you rename `dvorak-fr-bepo-utf8` to `bepo` and 
+> delete the other keymap?
 
-Can you send me your keymaps ?
+Keymaps naming is a painful question. Always there are people who
+don't like names of keymaps.
+
+I have a big issue with kaymap names. The problem of conflict of names
+during the search. For now I'm trying to give long file names, to
+avoid this problem.
 
 -- 
 Rgrds, legion
