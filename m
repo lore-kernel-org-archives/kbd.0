@@ -1,18 +1,22 @@
-Return-Path: <eichi237@mailoo.org>
+Return-Path: <gladkov.alexey@gmail.com>
 X-Spam-Checker-Version: SpamAssassin 3.2.5 (2008-06-10) on sa.int.altlinux.org
 X-Spam-Level: 
-X-Spam-Status: No, score=-2.6 required=5.0 tests=BAYES_00,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham version=3.2.5
-Message-ID: <525345CB.1050307@mailoo.org>
-Date: Tue, 08 Oct 2013 01:37:47 +0200
-From: =?UTF-8?B?U8OpYmFzdGllbg==?= <eichi237@mailoo.org>
+X-Spam-Status: No, score=-2.0 required=5.0 tests=BAYES_00,SPF_SOFTFAIL
+	autolearn=no version=3.2.5
+Message-ID: <5253D545.4050400@gmail.com>
+Date: Tue, 08 Oct 2013 13:49:57 +0400
+From: Alexey Gladkov <gladkov.alexey@gmail.com>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:24.0) Gecko/20100101 Thunderbird/24.0
+	rv:17.0) Gecko/20130813 Thunderbird/17.0.8
 MIME-Version: 1.0
-To: Linux console tools development discussion <kbd@lists.altlinux.org>
+To: kbd@lists.altlinux.org
 References: <1504327.zFs1SuK7YL@seb-pc> <52531774.2090208@gmail.com>
-In-Reply-To: <52531774.2090208@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+	<525345CB.1050307@mailoo.org>
+In-Reply-To: <525345CB.1050307@mailoo.org>
+X-Enigmail-Version: 1.6a1pre
+OpenPGP: id=4CFFD434;
+	url=http://pgp.mit.edu:11371/pks/lookup?op=vindex&fingerprint=on&search=0xA45ABA544CFFD434
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 Subject: Re: [kbd] =?utf-8?q?Changing_b=C3=A9po_layout_name?=
 X-BeenThere: kbd@lists.altlinux.org
@@ -27,48 +31,27 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
 	<mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Mon, 07 Oct 2013 21:38:07 -0000
+X-List-Received-Date: Tue, 08 Oct 2013 09:50:05 -0000
 
-Le mardi 8 octobre 2013 00:20:04 Alexey Gladkov a écrit :
-> 23.09.2013 00:13, sinma wrote:
-> > Hello,
-> >
-> > You (Alexey) have changed the bepo layout file from fr-dvorak-bepo to
-> > dvorak- fr-bepo… That’s a bit annoying for users.
-> >
-> > We think that’s a good thing to change the name, something simple and that
-> > doesn’t refer to dvorak-fr anymore to prevent confusion with dvorak-fr
-> > (which is a very different layout), and be consistent with the X.org
-> > naming.
-> >
-> > Since almost nobody aren’t in UTF-8 (and if it’s the case, they just can
-> > don’t use the utf-8 symbols), can you rename `dvorak-fr-bepo-utf8` to
-> > `bepo` and delete the other keymap?
->
-> Keymaps naming is a painful question. Always there are people who
-> don't like names of keymaps.
->
-> I have a big issue with kaymap names. The problem of conflict of names
-> during the search. For now I'm trying to give long file names, to
-> avoid this problem.
+08.10.2013 03:37, Sébastien wrote:
+> Before, we were the «clavier-dvorak» project. But the project has 
+> evolved and it’s way different of others «dvorak-*» layouts. The name 
+> reflects our project, and calling it «dvorak-fr-*» is confusing, people 
+> might think it’s a fork of dvorak-fr, which is wrong.
 
-Hi,
+Ok.
 
-Before, we were the «clavier-dvorak» project. But the project has 
-evolved and it’s way different of others «dvorak-*» layouts. The name 
-reflects our project, and calling it «dvorak-fr-*» is confusing, people 
-might think it’s a fork of dvorak-fr, which is wrong.
+> In X.org, the naming scheme is «fr dvorak» for dvorak-fr, and «fr bepo» 
+> for Bépo. if you don’t like «bepo», at least call it «fr-bepo» (like 
+> X.org, and indicate clearly that it’s a french layout) or 
+> «fr-dvorak-bepo» (like before).
 
-In X.org, the naming scheme is «fr dvorak» for dvorak-fr, and «fr bepo» 
-for Bépo. if you don’t like «bepo», at least call it «fr-bepo» (like 
-X.org, and indicate clearly that it’s a french layout) or 
-«fr-dvorak-bepo» (like before).
+dvorak-fr-bepo.map -> fr-bepo.map
+dvorak-fr-bepo-utf8.map -> fr-bepo-utf8.map
 
-A bad name for the layout you can confuse some of our users (or 
-non-users), so we think it’s important (and when it’s done, we can 
-forgot it).
+Do you agree with such rename?
 
-Thanks by advance
+-- 
+Rgrds, legion
 
-sinma
 
