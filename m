@@ -1,23 +1,24 @@
-Return-Path: <eichi237@mailoo.org>
+Return-Path: <gladkov.alexey@gmail.com>
 X-Spam-Checker-Version: SpamAssassin 3.2.5 (2008-06-10) on sa.int.altlinux.org
 X-Spam-Level: 
-X-Spam-Status: No, score=-2.6 required=5.0 tests=BAYES_00,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham version=3.2.5
-User-Agent: K-9 Mail for Android
-In-Reply-To: <525507A2.5010200@gmail.com>
-References: <1504327.zFs1SuK7YL@seb-pc> <52531774.2090208@gmail.com>
-	<525345CB.1050307@mailoo.org> <5253D545.4050400@gmail.com>
-	<24789809-077c-4c17-a0cc-b64b99e7b8e6@email.android.com>
-	<525507A2.5010200@gmail.com>
+X-Spam-Status: No, score=-2.0 required=5.0 tests=BAYES_00,SPF_SOFTFAIL
+	autolearn=no version=3.2.5
+Message-ID: <5256548F.7020201@gmail.com>
+Date: Thu, 10 Oct 2013 11:17:35 +0400
+From: Alexey Gladkov <gladkov.alexey@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:17.0) Gecko/20130813 Thunderbird/17.0.8
 MIME-Version: 1.0
-Content-Type: text/plain;
- charset=UTF-8
-Content-Transfer-Encoding: 8bit
-From: sinma <eichi237@mailoo.org>
-Date: Wed, 09 Oct 2013 14:01:40 +0200
-To: Linux console tools development discussion <kbd@lists.altlinux.org>
-Message-ID: <835c0c56-cdc4-41b5-9380-c9698be42342@email.android.com>
-Subject: Re: [kbd] =?utf-8?q?Changing_b=C3=A9po_layout_name?=
+To: Ken Moffat <zarniwhoop@ntlworld.com>
+References: <20130920002712.GA18001@milliways>
+In-Reply-To: <20130920002712.GA18001@milliways>
+X-Enigmail-Version: 1.6a1pre
+OpenPGP: id=4CFFD434;
+	url=http://pgp.mit.edu:11371/pks/lookup?op=vindex&fingerprint=on&search=0xA45ABA544CFFD434
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+Cc: kbd@lists.altlinux.org
+Subject: Re: [kbd] Test failures in kbd-2.0.0 on ppc
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
 Precedence: list
@@ -30,35 +31,15 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
 	<mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Wed, 09 Oct 2013 12:02:05 -0000
+X-List-Received-Date: Thu, 10 Oct 2013 07:17:44 -0000
 
+20.09.2013 04:27, Ken Moffat wrote:
+> FAIL: dumpkeys-mktable
+> FAIL: dumpkeys-bkeymap
 
+Can you check this again on top of master branch ?
 
-Alexey Gladkov <gladkov.alexey@gmail.com> a écrit :
->09.10.2013 11:01, sinma wrote:
->> Almost everybody in UTF-8, so fr-dvorak-bepo-utf8 might become
->> fr-bepo and the non-utf8 map fr-bepo-latin9 (or something that make
->> sense).
->
->Ok.
->
->dvorak-fr-bepo-utf8.map -> fr-bepo.map
->dvorak-fr-bepo.map -> fr-bepo-latin9.map
-
-Great!
-
->> It might also appear in the changelog that the renaming breaks user
->> config. I can contact Gentoo and Arch Linux packagers, but other
->> distributions may package kbd 2.0 before next release of kbd and I
->> can't check all the little distributions.
->
->I'll add this rename into the changelog of course, but I don't think
->that many people started using bepo from kbd-2.0.
-
-It isn't, even dev versions of openSUSE and Fedora aren't on kbd 2.0. I just worry too much.
-
-Thank you for your time,
-
-sinma
+-- 
+Rgrds, legion
 
 
