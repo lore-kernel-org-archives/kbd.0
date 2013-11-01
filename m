@@ -3,22 +3,19 @@ X-Spam-Checker-Version: SpamAssassin 3.2.5 (2008-06-10) on sa.int.altlinux.org
 X-Spam-Level: 
 X-Spam-Status: No, score=-2.0 required=5.0 tests=BAYES_00,SPF_SOFTFAIL
 	autolearn=no version=3.2.5
-Message-ID: <5256548F.7020201@gmail.com>
-Date: Thu, 10 Oct 2013 11:17:35 +0400
+Message-ID: <5273AAC9.1020001@gmail.com>
+Date: Fri, 01 Nov 2013 17:21:13 +0400
 From: Alexey Gladkov <gladkov.alexey@gmail.com>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:17.0) Gecko/20130813 Thunderbird/17.0.8
+	rv:24.0) Gecko/20100101 Thunderbird/24.0.1
 MIME-Version: 1.0
-To: Ken Moffat <zarniwhoop@ntlworld.com>
-References: <20130920002712.GA18001@milliways>
-In-Reply-To: <20130920002712.GA18001@milliways>
-X-Enigmail-Version: 1.6a1pre
+To: Linux console tools development discussion <kbd@lists.altlinux.org>
+X-Enigmail-Version: 1.6
 OpenPGP: id=4CFFD434;
 	url=http://pgp.mit.edu:11371/pks/lookup?op=vindex&fingerprint=on&search=0xA45ABA544CFFD434
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-Cc: kbd@lists.altlinux.org
-Subject: Re: [kbd] Test failures in kbd-2.0.0 on ppc
+Subject: [kbd] [ANNOUNCE] kbd-2.0.1 (stable)
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
 Precedence: list
@@ -31,15 +28,36 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
 	<mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Thu, 10 Oct 2013 07:17:44 -0000
+X-List-Received-Date: Fri, 01 Nov 2013 13:21:38 -0000
 
-20.09.2013 04:27, Ken Moffat wrote:
-> FAIL: dumpkeys-mktable
-> FAIL: dumpkeys-bkeymap
+kbd 2.0.1 Release Notes
+==========================
 
-Can you check this again on top of master branch ?
+The kbd-2.0.1 is available at
+
+ftp://ftp.altlinux.org/pub/people/legion/kbd/
+ftp://ftp.kernel.org/pub/linux/utils/kbd/
+
+Git repository:
+
+git://git.altlinux.org/people/legion/packages/kbd.git
+git://git.kernel.org/pub/scm/linux/kernel/git/legion/kbd.git
+
+Feedback and bug reports, as always, are welcomed.
+
+Changelog
+----------
+o Build system:
+  - Disable arch-specific tests.
+o Libkeymap:
+  - Fix regression in processing alt_is_meta keyword.
+o Keymaps:
+  - Rename Bepo keymaps:
+    dvorak-fr-bepo.map -> fr-bepo-latin9.map
+    dvorak-fr-bepo-utf8.map -> fr-bepo.map.
 
 -- 
 Rgrds, legion
+
 
 
