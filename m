@@ -1,13 +1,12 @@
 Return-Path: <ldv@altlinux.org>
-Date: Mon, 25 Nov 2013 01:48:12 +0400
+Date: Mon, 25 Nov 2013 01:48:24 +0400
 From: "Dmitry V. Levin" <ldv@altlinux.org>
 To: kbd@lists.altlinux.org
-Message-ID: <20131124214808.GA20405@altlinux.org>
+Message-ID: <20131124214823.GB20405@altlinux.org>
 Mime-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Subject: [kbd] [PATCH 1/3] vlock: implement PAM account and password
-	management
+Subject: [kbd] [PATCH 2/3] vlock: rename ERROR_TIMEOUT macro to LONG_DELAY
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
 Precedence: list
@@ -20,108 +19,48 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
 	<mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Sun, 24 Nov 2013 21:48:15 -0000
+X-List-Received-Date: Sun, 24 Nov 2013 21:48:27 -0000
 
-There seems to be a tradition for lockers to implement PAM account and
-password management (account validation, changing expired passwords,
-refreshing credentials) like login programs do.
-
-Note that vlock may or may not need extra credentials to do account
-and password management depending on the authentication scheme in use.
-
-For example, in case of the tcb password shadowing scheme implemented
-by pam_tcb, to authenticate the user, vlock should be installed as a
-SGID-chkpwd executable to access tcb_chkpwd helper (which in turn is
-usually installed as a more privileged SGID-shadow executable).  To
-perform account and password management, vlock should be installed as
-a SGID-shadow executable itself (like passwd utility with the tcb
-password shadowing scheme).
-
-In case of the traditional password shadowing scheme implemented by
-pam_unix, vlock needs no extra privileges to authenticate the user
-(because of no restrictions to access unix_chkpwd helper), but should
-be installed as a SUID-root executable to perform account and password
-management (like passwd utility with the traditional password
-shadowing scheme).
-
-Fixes RH#913311.
+The name ERROR_TIMEOUT is somewhat misleading: PAM errors may vary,
+and some may require longer delays than others.  Since ERROR_TIMEOUT
+means longer delay, rename it to LONG_DELAY.
 ---
- src/vlock/auth.c     | 38 +++++++++++++++++++++++++++++++++++++-
- src/vlock/vlock.pamd |  2 ++
- 2 files changed, 39 insertions(+), 1 deletion(-)
+ src/vlock/auth.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/src/vlock/auth.c b/src/vlock/auth.c
-index 71c8f15..cac877c 100644
+index cac877c..76945c0 100644
 --- a/src/vlock/auth.c
 +++ b/src/vlock/auth.c
-@@ -4,7 +4,7 @@
-   PAM authentication routine for vlock, the VT locking program for linux.
+@@ -33,8 +33,8 @@
+ #include "vlock.h"
+ #include "nls.h"
  
-   Copyright (C) 1994-1998 Michael K. Johnson <johnsonm@redhat.com>
--  Copyright (C) 2002, 2005 Dmitry V. Levin <ldv@altlinux.org>
-+  Copyright (C) 2002, 2005, 2013 Dmitry V. Levin <ldv@altlinux.org>
+-/* Unrecognized PAM error timeout. */
+-#define	ERROR_TIMEOUT	10
++/* Delay after fatal PAM errors, in seconds. */
++#define	LONG_DELAY	10
  
-   This program is free software; you can redistribute it and/or modify
-   it under the terms of the GNU General Public License as published by
-@@ -36,6 +36,25 @@
- /* Unrecognized PAM error timeout. */
- #define	ERROR_TIMEOUT	10
- 
-+static int
-+do_account_password_management (pam_handle_t *pamh)
-+{
-+	int rc;
-+
-+	/* Whether the authenticated user is allowed to log in? */
-+	rc = pam_acct_mgmt (pamh, 0);
-+
-+	/* Do we need to prompt the user for a new password? */
-+	if (rc == PAM_NEW_AUTHTOK_REQD)
-+		rc = pam_chauthtok (pamh, PAM_CHANGE_EXPIRED_AUTHTOK);
-+
-+	/* Extend the lifetime of the existing credentials. */
-+	if (rc == PAM_SUCCESS)
-+		rc = pam_setcred (pamh, PAM_REFRESH_CRED);
-+
-+	return rc;
-+}
-+
- int
- get_password (pam_handle_t * pamh, const char *username, const char *tty)
- {
-@@ -84,6 +103,23 @@ get_password (pam_handle_t * pamh, const char *username, const char *tty)
- 		switch (rc)
- 		{
- 			case PAM_SUCCESS:
-+				rc = do_account_password_management (pamh);
-+
-+				if (rc != PAM_SUCCESS)
-+				{
-+					/*
-+					 * The user was authenticated but
-+					 * either account or password management
-+					 * returned an error.
-+					 */
-+					printf ("%s.\n\n\n",
-+						pam_strerror (pamh, rc));
-+					fflush (stdout);
-+					pam_end (pamh, rc);
-+					pamh = 0;
-+					break;
-+				}
-+
+ static int
+ do_account_password_management (pam_handle_t *pamh)
+@@ -76,7 +76,7 @@ get_password (pam_handle_t * pamh, const char *username, const char *tty)
+ 					tty, username, uid);
+ 				puts (_("Please try again later.\n\n\n"));
+ 				fflush (stdout);
+-				sleep (ERROR_TIMEOUT);
++				sleep (LONG_DELAY);
+ 				continue;
+ 			}
+ 		}
+@@ -156,7 +156,7 @@ get_password (pam_handle_t * pamh, const char *username, const char *tty)
+ 				msg = 0;
  				pam_end (pamh, rc);
- 				/* Log the fact of console unlocking. */
- 				syslog (LOG_NOTICE,
-diff --git a/src/vlock/vlock.pamd b/src/vlock/vlock.pamd
-index b9d1c18..2e33786 100644
---- a/src/vlock/vlock.pamd
-+++ b/src/vlock/vlock.pamd
-@@ -1,2 +1,4 @@
- #%PAM-1.0
- auth     include	system-auth
-+account  include	system-auth
-+password include	system-auth
+ 				pamh = 0;
+-				sleep (ERROR_TIMEOUT);
++				sleep (LONG_DELAY);
+ 				break;
+ 
+ 			default:
 
 
 -- 
