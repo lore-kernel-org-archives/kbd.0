@@ -1,25 +1,14 @@
-Return-Path: <gladkov.alexey@gmail.com>
+Return-Path: <vapier@gentoo.org>
 X-Spam-Checker-Version: SpamAssassin 3.2.5 (2008-06-10) on sa.int.altlinux.org
 X-Spam-Level: 
-X-Spam-Status: No, score=-2.0 required=5.0 tests=BAYES_00,SPF_SOFTFAIL
-	autolearn=no version=3.2.5
-Message-ID: <5293B59C.3060907@gmail.com>
-Date: Tue, 26 Nov 2013 00:39:56 +0400
-From: Alexey Gladkov <gladkov.alexey@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:24.0) Gecko/20100101 Thunderbird/24.1.0
-MIME-Version: 1.0
+X-Spam-Status: No, score=-8.3 required=5.0 tests=AWL, BAYES_00,
+	RCVD_IN_DNSWL_HI, SPF_PASS autolearn=ham version=3.2.5
+From: Mike Frysinger <vapier@gentoo.org>
 To: kbd@lists.altlinux.org
-References: <516DD6E5.8090404@narod.ru> <516E9BC8.7040601@gmail.com>
-	<5293A649.6090005@narod.ru>
-In-Reply-To: <5293A649.6090005@narod.ru>
-X-Enigmail-Version: 1.6
-OpenPGP: id=4CFFD434;
-	url=http://pgp.mit.edu:11371/pks/lookup?op=vindex&fingerprint=on&search=0xA45ABA544CFFD434
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-Subject: Re: [kbd] Caps Lock doesn't affect e.g. Cyrillic letters in UTF-8
- keymaps
+Date: Mon,  6 Jan 2014 10:27:56 -0500
+Message-Id: <1389022076-23320-1-git-send-email-vapier@gentoo.org>
+X-Mailer: git-send-email 1.8.4.3
+Subject: [kbd] [PATCH] libkeymap: include stdarg.h where used
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
 Precedence: list
@@ -32,21 +21,44 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
 	<mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Mon, 25 Nov 2013 20:40:04 -0000
+X-List-Received-Date: Mon, 06 Jan 2014 15:28:12 -0000
 
-25.11.2013 23:34, Maxim Ganetsky wrote:
->>> Would be nice to have this sorted out.
->>
->> I think you're right.
-> 
-> Any news about this issue?
-> 
-> :)
+Some of these headers use va_list but don't include stdarg.h for it.
 
-Damn it! Thanks for a reminder!
-I will fix it soon.
+Reported-by: Anthony Basile <blueness@gentoo.org>
+Signed-off-by: Mike Frysinger <vapier@gentoo.org>
+---
+ src/libkeymap/contextP.h      | 2 ++
+ src/libkeymap/keymap/common.h | 2 ++
+ 2 files changed, 4 insertions(+)
 
+diff --git a/src/libkeymap/contextP.h b/src/libkeymap/contextP.h
+index e3798e3..8ee3fab 100644
+--- a/src/libkeymap/contextP.h
++++ b/src/libkeymap/contextP.h
+@@ -1,6 +1,8 @@
+ #ifndef LK_CONTEXTP_H
+ #define LK_CONTEXTP_H
+ 
++#include <stdarg.h>
++
+ #include "keymap.h"
+ 
+ /**
+diff --git a/src/libkeymap/keymap/common.h b/src/libkeymap/keymap/common.h
+index 6b9cead..987b564 100644
+--- a/src/libkeymap/keymap/common.h
++++ b/src/libkeymap/keymap/common.h
+@@ -6,6 +6,8 @@
+ #ifndef LK_COMMON_H
+ #define LK_COMMON_H
+ 
++#include <stdarg.h>
++
+ #include <keymap/context.h>
+ 
+ /** Initializes the structures necessary to read and/or parse keymap.
 -- 
-Rgrds, legion
+1.8.4.3
 
 
