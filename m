@@ -3,23 +3,21 @@ X-Spam-Checker-Version: SpamAssassin 3.2.5 (2008-06-10) on sa.int.altlinux.org
 X-Spam-Level: 
 X-Spam-Status: No, score=-2.0 required=5.0 tests=BAYES_00,SPF_SOFTFAIL
 	autolearn=no version=3.2.5
-Message-ID: <53243406.5040003@gmail.com>
-Date: Sat, 15 Mar 2014 15:05:42 +0400
+Message-ID: <532434BC.6080903@gmail.com>
+Date: Sat, 15 Mar 2014 15:08:44 +0400
 From: Alexey Gladkov <gladkov.alexey@gmail.com>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
 	rv:24.0) Gecko/20100101 Thunderbird/24.3.0
 MIME-Version: 1.0
-To: kbd@lists.altlinux.org
-References: <52F0FF2E.4080409@redhat.com>
-	<530314AB.4060700@gmail.com>	<5319A2FF.4070907@redhat.com>
-	<5319A879.4070301@gmail.com> <53200B3D.80702@redhat.com>
-In-Reply-To: <53200B3D.80702@redhat.com>
+To: Aaro Koskinen <aaro.koskinen@iki.fi>, kbd@lists.altlinux.org
+References: <1394839976-18297-1-git-send-email-aaro.koskinen@iki.fi>
+In-Reply-To: <1394839976-18297-1-git-send-email-aaro.koskinen@iki.fi>
 X-Enigmail-Version: 1.6
 OpenPGP: id=4CFFD434;
 	url=http://pgp.mit.edu:11371/pks/lookup?op=vindex&fingerprint=on&search=0xA45ABA544CFFD434
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-Subject: Re: [kbd] eurlatgr - new Linux console font
+Subject: Re: [kbd] [PATCH] libkeymap: fix kmap on big-endian machines
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
 Precedence: list
@@ -32,18 +30,36 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
 	<mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Sat, 15 Mar 2014 11:05:49 -0000
+X-List-Received-Date: Sat, 15 Mar 2014 11:08:50 -0000
 
-12.03.2014 11:22, Marko Myllynen wrote:
-> sigh, I accidentally used an old unicode map file which lacked a couple
-> of remappings so the attached patch adds them back. While at it, we can
-> use the opportunity to add two more currency remappings which might be
-> relevant in the European context, also included in the patch.
+15.03.2014 03:32, Aaro Koskinen wrote:
+> Currently "loadkeys" does not work properly (no keys are ever changed)
+> on big-endian machines (e.g. SPARC and other classic hardware)
+> due to incorrect typing. The patch fixes this.
 > 
-> I've double checked the patch and it should finally complete this saga.
+> Signed-off-by: Aaro Koskinen <aaro.koskinen@iki.fi>
+
+Thanks!
+
+> ---
+>  src/libkeymap/kmap.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/src/libkeymap/kmap.c b/src/libkeymap/kmap.c
+> index e529136..85a3bb3 100644
+> --- a/src/libkeymap/kmap.c
+> +++ b/src/libkeymap/kmap.c
+> @@ -37,7 +37,7 @@ int
+>  lk_key_exists(struct lk_ctx *ctx, unsigned int k_table, unsigned int k_index)
+>  {
+>  	struct lk_array *map;
+> -	u_short *key;
+> +	unsigned int *key;
+>  
+>  	map = lk_array_get_ptr(ctx->keymap, k_table);
+>  	if (!map) {
 > 
 
-Applied :)
 
 -- 
 Rgrds, legion
