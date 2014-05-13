@@ -1,20 +1,24 @@
-Return-Path: <polynomial-c@gentoo.org>
+Return-Path: <gladkov.alexey@gmail.com>
 X-Spam-Checker-Version: SpamAssassin 3.2.5 (2008-06-10) on sa.int.altlinux.org
 X-Spam-Level: 
-X-Spam-Status: No, score=-10.6 required=5.0 tests=BAYES_00,RCVD_IN_DNSWL_HI,
-	SPF_PASS autolearn=ham version=3.2.5
-Date: Tue, 22 Apr 2014 19:26:36 +0200
-From: Lars Wendler <polynomial-c@gentoo.org>
-To: kbd@lists.altlinux.org
-Message-ID: <20140422192636.4988c86e@shanghai.paradoxon.rec>
-Organization: Gentoo
-X-Mailer: Claws Mail 3.9.3 (GTK+ 2.24.23; x86_64-pc-linux-gnu)
+X-Spam-Status: No, score=-2.0 required=5.0 tests=BAYES_00,SPF_SOFTFAIL
+	autolearn=no version=3.2.5
+Message-ID: <5372027B.7030501@gmail.com>
+Date: Tue, 13 May 2014 15:31:07 +0400
+From: Alexey Gladkov <gladkov.alexey@gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:24.0) Gecko/20100101 Thunderbird/24.5.0
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	boundary="Sig_/8uIlaPgg=dNA/hts4sK.W+v";
-	protocol="application/pgp-signature"
-X-Mailman-Approved-At: Tue, 22 Apr 2014 22:02:32 +0400
-Subject: [kbd] >=kbd-2.0.0 doesn't load keymaps on sparc
+To: kbd@lists.altlinux.org
+References: <6d7ec197.14e.145ec609367.Coremail.merlin_dou@yeah.net>
+In-Reply-To: <6d7ec197.14e.145ec609367.Coremail.merlin_dou@yeah.net>
+X-Enigmail-Version: 1.6
+OpenPGP: id=4CFFD434;
+	url=http://pgp.mit.edu:11371/pks/lookup?op=vindex&fingerprint=on&search=0xA45ABA544CFFD434
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+Subject: Re: [kbd] My keymap is finished. But I have a problem to consult
+ you.
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
 Precedence: list
@@ -27,88 +31,43 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
 	<mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Tue, 22 Apr 2014 17:27:05 -0000
+X-List-Received-Date: Tue, 13 May 2014 11:31:20 -0000
 
---Sig_/8uIlaPgg=dNA/hts4sK.W+v
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: quoted-printable
+11.05.2014 21:42, Merlin Dou wrote:
+> It is me, again. LOL :)
+> This time, I write a clear keymap. 
+> 
+> The following is my keymap. Feel free to add it.
+> I have 2  problem to consult you:
+>  Q1:
+>          When I read the keymap files in kbd folder (/usr/share/kbd/keymaps/i386/dvorak), I found a lot of things like:
+>             Meta_one
+>             Meta_exclam
+>             Meta_bar
+>             ... ...
+>            I am wondering what is Meta_ ?
 
-Hello dear list readers,
+It means meta state (KT_META in linux/keyboard.h). You can get a
+Meta_KEY if you use the Alt, Alt_Gr or Escape for example.
 
-it seems like >=3Dkbd-2.0.0 fails to load keymaps on my sparc machine
-which is a SunFire V240 running Gentoo Linux. Same kbd versions on x86
-Gentoo machines are working fine so does kbd-1.15.5 on sparc.
+>  Q2:
+>          I don't know the naming rule about keymap.
+>          But It seems that the name is too long. I have to call the kemap:
+>                 dvorak-codetodeath.map.gz
+>                 codetodeath-dvorak.map.gz
+>          or shorter:
+>                 dvorak-ctd.map.gz
+>                 ctd-dvorak.map.gz
+>          Which name should I choose ?
 
-This is what I get with kbd-1.15.5:
+I like the second option more.
 
-# loadkeys -V ; loadkeys -v de-latin1-nodeadkeys | egrep
-"^Load|^Changed" loadkeys from kbd 1.15.5
-Loading /usr/share/keymaps/i386/qwertz/de-latin1-nodeadkeys.map.gz
-Changed 975 keys and 26 strings.
-Loaded 0 compose definitions.
+> include "linux-with-two-alt-keys"
+> include "windowkeys.map.gz"
 
-As you can see, keys were changed and my keyboard (Sun Type 6 USB) with
-german layout has the correct keys assigned.
+You probably wanted to write: include "windowkeys" ? :)
 
+-- 
+Rgrds, legion
 
-This is what I get with >=3Dsys-apps/kbd-2.0.0 instead:
-
-# loadkeys -V ; loadkeys -v de-latin1-nodeadkeys | egrep
-"^Load|^Changed" loadkeys from kbd 2.0.1
-Loading /usr/share/keymaps/i386/qwertz/de-latin1-nodeadkeys.map.gz
-switching to de-latin1.map
-switching to qwertz-layout
-switching to compose
-switching to linux-with-alt-and-altgr
-switching to linux-keys-bare
-switching to euro2.map
-switching to compose.latin1
-
-Changed 0 keys and 26 strings
-Loaded 158 compose definitions
-
-
-And still wrong keyboard layout as indicated by the output "Changed 0
-keys". (On a sidenote, it seems like loadkeys from >=3Dkbd-2.0.0 prints
-verbose messages to stderr and not stdout like kbd-1.15* did.)
-
-I have no idea how to debug this especially since loadkeys doesn't
-print any kind of warning or error.
-
-More detailed information about the sparc machine's toolchain etc. can
-be obtained from the Gentoo bug I opened at [1] in case that matters.
-
-Please CC me on replies as I am not subscribes to this list.
-
-[1] https://bugs.gentoo.org/508436
-
-Kind regards
---=20
-Lars Wendler
-Gentoo package maintainer
-GPG: 4DD8 C47C CDFA 5295 E1A6 3FC8 F696 74AB 981C A6FC
-
---Sig_/8uIlaPgg=dNA/hts4sK.W+v
-Content-Type: application/pgp-signature; name=signature.asc
-Content-Disposition: attachment; filename=signature.asc
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v2.0.22 (GNU/Linux)
-
-iQIcBAEBCgAGBQJTVqZRAAoJEPiazRVxLXTFCCoP/33wHMsuU1HI1WWQkvHUosCn
-GqSxj7fbvMn0JLoNIftdAgkfOmziWgK3UxCV7BVeEaJ/QGtQVYhxUoygMID8lfJo
-BVv/hfLjULH7THtpwlV2VAwwmSEdWpB4oMJa9Nm7KXS+6XKiNOVVlb6iDU73vpBL
-17meBZRYVOiKKDRnJvpzBHSbw5ioe+CdGCM/b5zga2u2KKjBJk/9WrAIOef+P3nB
-on9vjxP6u6J1UOX4/lCfmfW3T42fBBp/manzi6tbG5IC36okXLb6qBqjXUJzSHYx
-DSAf4IdNI57GmAnZdJiaNCepqWx8d2DwuP6azTt1ofOXbBAzjYN8YCN7Tp925NjV
-N/aWA5z5LexgXDN20CnU1kIIp7k4cFjvceF3WBSVHXNEZ/lvKH0nUqbNz0hvM7Bk
-WPDm9sn/co9jqxJRlYP3uTOldHDwUOIcgYQiodZeToaAOWK00viurxu7B7VelHq3
-yal1ovk2K3FChDoJXVu41BhPa9DzwzLFmCZj8inj8l2XX9ipjT4+ywsrN5dDG9/j
-WQ0S2R9oKwuCCflSG/FCHxtk5J2oB9gbNiOqT48KaQPtbPzgrYSsJRiFe7RQLZKt
-ZwgTuSyAsI9HBHUeqEQzxc8LR4zgFpDA7nvYgq58aPrhRzmEfkE52jTUmjZupuZ6
-PKHpXVB5ASyK2yB34kbv
-=LFBC
------END PGP SIGNATURE-----
-
---Sig_/8uIlaPgg=dNA/hts4sK.W+v--
 
