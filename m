@@ -1,15 +1,19 @@
-Return-Path: <ldv@altlinux.org>
-Date: Tue, 8 Jul 2014 03:32:17 +0400
-From: "Dmitry V. Levin" <ldv@altlinux.org>
-To: Linux console tools development discussion <kbd@lists.altlinux.org>
-Message-ID: <20140707233211.GB28529@altlinux.org>
-References: <53BB2946.7050002@gmail.com>
-Mime-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha1;
-	protocol="application/pgp-signature"; boundary="RASg3xLB4tUQ4RcS"
-Content-Disposition: inline
-In-Reply-To: <53BB2946.7050002@gmail.com>
-X-fingerprint: FE4C 93AB E19A 2E4C CB5D  3E4E 7CAB E6AC 9E35 361E
+Return-Path: <dap@open.by>
+X-Spam-Checker-Version: SpamAssassin 3.2.5 (2008-06-10) on
+	sa.local.altlinux.org
+X-Spam-Level: 
+X-Spam-Status: No, score=-2.6 required=5.0 tests=BAYES_00,SPF_PASS
+	autolearn=ham version=3.2.5
+Content-Type: text/plain; charset=utf-8; format=flowed; delsp=yes
+To: kbd@lists.altlinux.org
+References: <53BB2946.7050002@gmail.com> <20140707233211.GB28529@altlinux.org>
+Date: Tue, 08 Jul 2014 07:03:54 +0300
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+From: "Dmitriy Perlow" <dap@open.by>
+Message-ID: <op.xinuwss0odbuyo@dhcppc1>
+In-Reply-To: <20140707233211.GB28529@altlinux.org>
+User-Agent: Opera Mail/12.16 (Linux)
 Subject: Re: [kbd] [ANNOUNCE] kbd-2.0.2 (stable)
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
@@ -23,43 +27,26 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
 	<mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Mon, 07 Jul 2014 23:32:19 -0000
+X-List-Received-Date: Tue, 08 Jul 2014 04:00:16 -0000
 
+Dmitry V. Levin <ldv@altlinux.org>  Tue, 08 Jul 2014 02:32:17 +0300:
 
---RASg3xLB4tUQ4RcS
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+> On Tue, Jul 08, 2014 at 03:12:06AM +0400, Alexey Gladkov wrote:
+> [...]
+>> Changelog
+> [...]
+>> Dmitry V. Levin (3):
+>>       vlock: implement PAM account and password management
+>>       vlock: rename ERROR_TIMEOUT macro to LONG_DELAY
+>>       vlock: introduce short delays after non-fatal PAM errors
+>
+> Please note this feature in vlock may require a change in the way how
+> vlock is packaged.  For more details, see the commit message:
+> http://git.altlinux.org/people/legion/packages/?p=kbd.git;a=commit;h=174f713a6d4fd1365c5a771a25e8da388268f0fe
 
-On Tue, Jul 08, 2014 at 03:12:06AM +0400, Alexey Gladkov wrote:
-[...]
-> Changelog
-[...]
-> Dmitry V. Levin (3):
->       vlock: implement PAM account and password management
->       vlock: rename ERROR_TIMEOUT macro to LONG_DELAY
->       vlock: introduce short delays after non-fatal PAM errors
+Alt spec diff is welcomed :)
 
-Please note this feature in vlock may require a change in the way how
-vlock is packaged.  For more details, see the commit message:
-http://git.altlinux.org/people/legion/packages/?p=3Dkbd.git;a=3Dcommit;h=3D=
-174f713a6d4fd1365c5a771a25e8da388268f0fe
-
-
---=20
-ldv
-
---RASg3xLB4tUQ4RcS
-Content-Type: application/pgp-signature
-Content-Disposition: inline
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1
-
-iEYEARECAAYFAlO7LfsACgkQfKvmrJ41Nh7AoACgyPaimKIgCNeh++AdhWRl0+Nb
-XU0AnREy7h4klL5HhdiiQixLtGccdHA5
-=42HL
------END PGP SIGNATURE-----
-
---RASg3xLB4tUQ4RcS--
+-- 
+Best regards,
+Dmitriy DA(P).DarkneSS Perlow @ Linux x64
 
