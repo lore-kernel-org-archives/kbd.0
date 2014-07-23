@@ -1,21 +1,22 @@
-Return-Path: <dap@open.by>
+Return-Path: <vcrhonek@redhat.com>
 X-Spam-Checker-Version: SpamAssassin 3.2.5 (2008-06-10) on
 	sa.local.altlinux.org
 X-Spam-Level: 
-X-Spam-Status: No, score=-2.6 required=5.0 tests=BAYES_00,SPF_PASS
-	autolearn=ham version=3.2.5
-Content-Type: text/plain; charset=utf-8; format=flowed; delsp=yes
-To: kbd@lists.altlinux.org
-References: <53BB2946.7050002@gmail.com> <20140707233211.GB28529@altlinux.org>
-	<op.xinuwss0odbuyo@dhcppc1> <53BB9D27.20303@gmail.com>
-Date: Tue, 08 Jul 2014 18:12:00 +0300
+X-Spam-Status: No, score=-8.6 required=5.0 tests=AWL, BAYES_00,
+	RCVD_IN_DNSWL_HI, 
+	SPF_HELO_PASS,SPF_PASS autolearn=ham version=3.2.5
+Message-ID: <53CFAD2D.8000900@redhat.com>
+Date: Wed, 23 Jul 2014 14:40:13 +0200
+From: Vitezslav Crhonek <vcrhonek@redhat.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64;
+	rv:24.0) Gecko/20100101 Thunderbird/24.6.0
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-From: "Dmitriy Perlow" <dap@open.by>
-Message-ID: <op.xiopuapvodbuyo@dhcppc2>
-In-Reply-To: <53BB9D27.20303@gmail.com>
-User-Agent: Opera Mail/12.16 (Linux)
-Subject: Re: [kbd] [ANNOUNCE] kbd-2.0.2 (stable)
+To: kbd@lists.altlinux.org
+X-Enigmail-Version: 1.6
+Content-Type: multipart/mixed; boundary="------------070001060409020802000801"
+X-Scanned-By: MIMEDefang 2.68 on 10.5.11.22
+Cc: jakub@redhat.com, horsley1953@gmail.com, mitr@redhat.com
+Subject: [kbd] Few Linux console fonts
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
 Precedence: list
@@ -28,35 +29,291 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
 	<mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Tue, 08 Jul 2014 15:08:24 -0000
+X-List-Received-Date: Wed, 23 Jul 2014 12:40:26 -0000
 
-Alexey Gladkov <gladkov.alexey@gmail.com>  Tue, 08 Jul 2014 10:26:31 +0300:
+This is a multi-part message in MIME format.
+--------------070001060409020802000801
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
 
-> 08.07.2014 08:03, Dmitriy Perlow wrote:
->> Dmitry V. Levin <ldv@altlinux.org>  Tue, 08 Jul 2014 02:32:17 +0300:
->>
->>> On Tue, Jul 08, 2014 at 03:12:06AM +0400, Alexey Gladkov wrote:
->>> [...]
->>>> Changelog
->>> [...]
->>>> Dmitry V. Levin (3):
->>>>       vlock: implement PAM account and password management
->>>>       vlock: rename ERROR_TIMEOUT macro to LONG_DELAY
->>>>       vlock: introduce short delays after non-fatal PAM errors
->>>
->>> Please note this feature in vlock may require a change in the way how
->>> vlock is packaged.  For more details, see the commit message:
->>> http://git.altlinux.org/people/legion/packages/?p=kbd.git;a=commit;h=174f713a6d4fd1365c5a771a25e8da388268f0fe
->>
->> Alt spec diff is welcomed :)
->
-> http://git.altlinux.org/people/legion/packages/?p=kbd-rpm.git;a=commitdiff;h=628c63703e39e359f81d90d938bf94e1133455d2
->
-> But it's altlinux-specific changes :)
+Hello Alexey,
 
-It is 2.0.0..2.0.1 diff :)
+There are few Linux console fonts shipped in Fedora, which
+are not part of kbd upstream tarball and I think they could be
+useful not only for Fedora users:
 
--- 
-Best regards,
-Dmitriy DA(P).DarkneSS Perlow @ Linux x64
+- lat0-sun16.psfu, lat2-sun16.psfu, latarcyrheb-sun16.psfu:
+AFAIK these fonts were part of console-tools package, which has
+been replaced by kbd, nowadays I was able to find it only in
+console-data sources ([1], README.Sun attached). I'm not sure
+who is the author (Jakub Jelinek?), but they originate from the
+sparclinux kernel sources. Also some changes to latarcyrheb-sun16
+were made by Miloslav Trmac ([2]).
+
+- latarcyrheb-sun32.psfu:
+Created by Tom Horsley (horsley1953@gmail.com), scaled up
+version of latarcyrheb-sun16, the font is useful for big and
+high resolution screens ([3]).
+
+All fonts should be GPL licensed.
+Please consider merging them into next kbd release.
+
+Thanks and regards,
+Vitezslav Crhonek
+
+[1]
+http://ftp.de.debian.org/debian/pool/main/c/console-data/console-data_1.12.orig.tar.bz2
+
+[2] https://bugzilla.redhat.com/show_bug.cgi?id=204470
+
+[3] https://bugzilla.redhat.com/show_bug.cgi?id=617768
+
+--------------070001060409020802000801
+Content-Type: application/x-bzip;
+ name="kbd-latsun-fonts.tar.bz2"
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment;
+ filename="kbd-latsun-fonts.tar.bz2"
+
+QlpoOTFBWSZTWRYhhBkAFep////////////////////////9RH8of///////////////4BlX
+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
+--------------070001060409020802000801
+Content-Type: application/x-bzip;
+ name="kbd-latarcyrheb-32.tar.bz2"
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment;
+ filename="kbd-latarcyrheb-32.tar.bz2"
+
+QlpoOTFBWSZTWZLtXS8AGlT////29nZ///////////////9//////////98M4OAQAMgM4Bd7
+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
++8fs/ncP/xdyRThQkJLtXS8=
+--------------070001060409020802000801
+Content-Type: text/plain; charset=UTF-8;
+ name="README.Sun"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment;
+ filename="README.Sun"
+
+Sun fonts:
+==============
+lat0-sun16.psf
+lat2-sun16.psf
+
+these are fonts which have uniform look and feel compatible with the builtin
+sun font all sparclinux boxes used to have from beginning (currently it is
+font_sun8x16 in fbcon), but add characters for latin0, latin1 and latin2.
+lat0-sun16.psf contains all latin1, latin0 (like latin1, but contains Euro,
+z<, Z<, s<, S<, Y: instead of some useless characters), VT100 linedrawing
+characters and as many as possible CP850 characters, lat2-sun16.psf contains
+full latin2 character set, VT100 linedrawing and most of CP850 characters
+that fit in.
+To use these fonts, you should load the ACM mapping of your desired coding,
+e.g. iso01.acm for latin1, iso15.acm for latin0 with lat0-sun16.psf and
+iso02.acm or iso02+euro.acm (the latter is a hack which just replaces the
+useless currency symbol with Euro, I don't know if anybody is going to
+standardize some ISO character set with CE characters and Euro at the same
+time).
+The linedrawing characters are put into the range VGA displays should paint
+it correctly, so the font should be useful outside of sun boxes as well.
+
+			Jakub Jelinek <jj@ultra.linux.cz>
+
+--------------070001060409020802000801--
 
