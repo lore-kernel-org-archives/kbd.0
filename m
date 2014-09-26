@@ -1,32 +1,48 @@
-Return-Path: <andrey.aleksandrovich@googlemail.com>
+Return-Path: <bounce-md_30293850.5424fcb6.v1-dec7a92d1f1f4e2fa343438fd22996fe@mandrillapp.com>
 X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 	sa.local.altlinux.org
 X-Spam-Level: 
-X-Spam-Status: No, score=-1.7 required=5.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID, DKIM_VALID_AU, FREEMAIL_FROM, FREEMAIL_REPLY,
-	RCVD_IN_DNSWL_LOW, RCVD_IN_MSPIKE_H3, RCVD_IN_MSPIKE_WL,
-	SPF_PASS autolearn=no autolearn_force=no version=3.4.0
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=googlemail.com; s=20120113;
-	h=mime-version:date:message-id:subject:from:to:content-type;
-	bh=CQVOtsgOkXyGosS00yR3D4+G/nXLRsE0hwu/WuY9/bE=;
-	b=fOgBx5ors0E0QTibmqnCYpKWszkdN+K+NxLDNVkiBqt7ToENXxKuQjlN/DETb4DP6u
-	/CE5OeD3pZDJqUT5ytW4uV7i1uinRVg+t3m4jsrXR460AP127Qh2FIyh9tXs1cLY4bjk
-	GDv/X0xOiH9QvDemKQbH1+vY9/qYiKBjOx112V8K5XhvfBCsJAtfuM8F7iAKixnfrZ9u
-	X8lsOp1ygYxBA9zFwrlyXySjHFe/Ojv4K3IxzfTUBqm+jvchXtrmxiYO8IJaHWLRlJXb
-	pNCSs751Vb9HnEltZdHR4pnm1SK1LsZ/YwmmGOak7B2vRAuSCjYJG4Z9lv4/OjG9ghXL
-	5mXQ==
+X-Spam-Status: No, score=-2.3 required=5.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID, MSGID_FROM_MTA_HEADER, RCVD_IN_DNSWL_NONE, RCVD_IN_MSPIKE_H4,
+	RCVD_IN_MSPIKE_WL,RCVD_IN_SBL,RP_MATCHES_RCVD,SPF_HELO_PASS,SPF_PASS,
+	T_HEADER_FROM_DIFFERENT_DOMAINS autolearn=no autolearn_force=no
+	version=3.4.0
+DKIM-Signature: v=1; a=rsa-sha1; c=relaxed/relaxed; s=mandrill;
+	d=mail128-135.atl41.mandrillapp.com; 
+	h=From:Sender:Subject:To:Message-Id:Date:MIME-Version:Content-Type;
+	i=kyle@mail128-135.atl41.mandrillapp.com; 
+	bh=5uCJ8FcXm91jgvoY+0BTVB4J+bg=;
+	b=fUOePObPlsde3OKWBP9iKKUYnNhUxnzoUkX5gxuQS99a3g4xZBA46V/mL7HZ/kgEt2ccTrcFpdrk
+	yg2T4SsBNpXOukR5GKuwKoMCGqO+JmRwaYoDY2RS8ow4R9bU5cpx91gwcppdzibyJ8IpT9KGBvt+
+	7KEkDKP5Y48o3fUlMlQ=
+DomainKey-Signature: a=rsa-sha1; c=nofws; q=dns; s=mandrill;
+	d=mail128-135.atl41.mandrillapp.com; 
+	b=pGG8YUOUHJZ8Y98rPA3dUtnrTHlnIQh2PEViiCSPGadnD1VF/hHaACvqndGejU5CIMd3gJlaONUp
+	AiLLhRfKfNzKGKknqAscrA8f+1SnAaT4lNjj8ja9azclR5xsxivpimIlQxsOcPZQfw6R7mnpVSw1
+	HL+/YdOCErmddiE7gV8=;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandrillapp.com; 
+	i=@mandrillapp.com; q=dns/txt; s=mandrill; t=1411710134; h=From : 
+	Sender : Subject : To : Message-Id : Date : MIME-Version : Content-Type
+	: From : Subject : Date : X-Mandrill-User : List-Unsubscribe; 
+	bh=+yDsaTZBsfhN3yi8iwYMaYrBoLppvcGJg5Iq9viGXHw=; 
+	b=p8r6wKFNuAMgjhNbrEhzFCsDbAekXPUhQf0uQWvVxejvpwUDaBIecib4dKQjFlaEPi0/He
+	g8DQa2MDSgZuYmsv6zrDQDHY/VFSmbdUcIQx2BMr7GPGBGa4qMsWqNde1VpNmPyhYs8AY0sT
+	rJoqYAtb8CNXDAFgXdbqPeozZg/nE=
+From: Kyle Manna <kyle@kylemanna.com>
+Sender: Kyle Manna <kyle@mail128-135.atl41.mandrillapp.com>
+X-Virus-Scanned: Debian amavisd-new at nexus.frozenliquid.net
+To: <kbd@lists.altlinux.org>
+Message-Id: <20140926054204.GH3701@kylemanna.com>
+X-Report-Abuse: Please forward a copy of this message, including all headers,
+	to abuse@mandrill.com
+X-Report-Abuse: You can also report abuse here:
+	http://mandrillapp.com/contact/abuse?id=30293850.dec7a92d1f1f4e2fa343438fd22996fe
+X-Mandrill-User: md_30293850
+Date: Fri, 26 Sep 2014 05:42:14 +0000
 MIME-Version: 1.0
-X-Received: by 10.220.144.10 with SMTP id x10mr3831491vcu.42.1407247765589;
-	Tue, 05 Aug 2014 07:09:25 -0700 (PDT)
-Date: Tue, 5 Aug 2014 17:09:25 +0300
-Message-ID: <CAPGkfYEYES_VmCOYsre=7BwUcMwRGccZXcQfFFOy+4RWT-1Yxw@mail.gmail.com>
-From: Andrey Aleksandrovich <andrey.aleksandrovich@googlemail.com>
-To: kbd@lists.altlinux.org
-Content-Type: multipart/mixed; boundary=047d7b3436822dd49a04ffe26782
-X-Mailman-Approved-At: Tue, 05 Aug 2014 18:30:35 +0400
-Subject: [kbd] Pancyrillic - new console font,
-	which contains ALL cyrillic symbols
+Content-Type: multipart/mixed; boundary="_av-o9HQQq2PNIBJfo-CZqd9Fg"
+X-Mailman-Approved-At: Sat, 27 Sep 2014 18:12:29 +0400
+Subject: [kbd] [PATCH] vlock: Handle tty dying
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
 Precedence: list
@@ -39,114 +55,61 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
 	<mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Tue, 05 Aug 2014 14:09:34 -0000
+X-List-Received-Date: Fri, 26 Sep 2014 05:42:23 -0000
 
---047d7b3436822dd49a04ffe26782
-Content-Type: text/plain; charset=UTF-8
+--_av-o9HQQq2PNIBJfo-CZqd9Fg
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
 
-Hello All,
-I present you new console font, which contains all cyrillic characters
-(including old-world symbols, such as yat, fita, izhitsa, us, ...and
-so on).
+Hi guys,
 
-PANCYRILLIC
-;; This is a 512 characters screen font
-;; complete with the Unicode translation map
-;;
-;; contains all Cyrillic characters
-;; as defined by the Unicode standard 2.3.0
-;;
-;; mapping:
-;; U+0400 - U+04FF => 100 - 1FF
-;; U+0500 - U+052F => 080 - 0AF
-;;
-;; The following codepages are fully supported:
-;; iso8859-5, koi8-r, koi8-u, cp866, ruscii,
-;; cp1251, MacCyrillic
-;;
-;; (C) 2002 by Andrey V. Lukyanov
-;; e-mail: land@long.yar.ru
-;; started 2002-10-03
-;; ===================================================
-;; The author grants permission for unlimited, free of charge, use and
-;; distribution of these fonts, as well as for their inclusion in any other
-;; software packages.
-;;
-;; It is also permitted to modify these fonts and to derive new fonts from
-;; them.
-;;
-;; The author gives no warranties whatsoever regarding the use of this
-;; font, not even the implied warranty of its suitability for a particular
-;; purpose.
-;; ===================================================
-;; Some changes in the shapes of letters made by sspphheerraa
-;; (sspphheerraa@yahoo.com), last modified 2014-08-01
-;; ===================================================
+I ran into a problem where if vlock was running over ssh and the ssh
+session died my system logs would get spammed by the now orphaned vlock
+process on Arch Linux:
 
-Source code: http://bpaste.net/show/561516/
+    Sep 25 20:51:12 hostname vlock[31336]: pam_unix(vlock:auth): auth could not identify password for [user]
+    Sep 25 20:51:13 hostname vlock[31336]: pam_unix(vlock:auth): auth could not identify password for [user]
+    Sep 25 20:51:14 hostname vlock[31336]: pam_unix(vlock:auth): auth could not identify password for [user]
 
-I hope you enjoy, and it will be added to new version of kbd release.
+I was able to re-create this in many other situations (ssh, xterm
+window/tab, tmux window/pane, etc).
 
---047d7b3436822dd49a04ffe26782
-Content-Type: application/x-gzip; name="pancyrillic-f16.psfu.gz"
-Content-Disposition: attachment; filename="pancyrillic-f16.psfu.gz"
+The patch know checks for a tty on stdin where PAM will likely ask for
+the password and exits if it's not found.
+
+
+--_av-o9HQQq2PNIBJfo-CZqd9Fg
+Content-Type: text/x-diff
 Content-Transfer-Encoding: base64
-X-Attachment-Id: file0
+Content-Disposition: attachment; filename="0001-vlock-Handle-tty-dying.patch"
 
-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
---047d7b3436822dd49a04ffe26782--
+RnJvbSBlYzk3YmZiODM4ZmY0NWExZjdjM2E2NDBjYjI5ZjdlZWIyNzE4ZGIz
+IE1vbiBTZXAgMTcgMDA6MDA6MDAgMjAwMQpGcm9tOiBLeWxlIE1hbm5hIDxr
+eWxlQGt5bGVtYW5uYS5jb20+CkRhdGU6IFRodSwgMjUgU2VwIDIwMTQgMjI6
+MjI6MTcgLTA3MDAKU3ViamVjdDogW1BBVENIXSB2bG9jazogSGFuZGxlIHR0
+eSBkeWluZwoKKiBHcmFjZWZ1bGx5IGV4aXQgd2hlbiB0aGUgcGFyZW50IHR0
+eSBkaWVzLgoqIFR5cGljYWwgY2F1c2VzIG9mIGRlYXRoIGluY2x1ZGUgY2xv
+c2luZzoKICAgICogdGVybWluYWwgdGFiIG9yIHdpbmRvdwogICAgKiBzaGVs
+bAogICAgKiBzc2ggc2Vzc2lvbgoqIElmIG5vIHR0eSBleGlzdHMsIEknbSBu
+b3Qgc3VyZSB3aGF0IHZsb2NrIHdvdWxkIGJlIGxvY2tpbmcuCgpTaWduZWQt
+b2ZmLWJ5OiBLeWxlIE1hbm5hIDxreWxlQGt5bGVtYW5uYS5jb20+Ci0tLQog
+c3JjL3Zsb2NrL2F1dGguYyB8IDExICsrKysrKysrKysrCiAxIGZpbGUgY2hh
+bmdlZCwgMTEgaW5zZXJ0aW9ucygrKQoKZGlmZiAtLWdpdCBhL3NyYy92bG9j
+ay9hdXRoLmMgYi9zcmMvdmxvY2svYXV0aC5jCmluZGV4IGRhMTM1Y2UuLjc5
+YjEzMTkgMTAwNjQ0Ci0tLSBhL3NyYy92bG9jay9hdXRoLmMKKysrIGIvc3Jj
+L3Zsb2NrL2F1dGguYwpAQCAtNjcsNiArNjcsMTcgQEAgZ2V0X3Bhc3N3b3Jk
+IChwYW1faGFuZGxlX3QgKiBwYW1oLCBjb25zdCBjaGFyICp1c2VybmFtZSwg
+Y29uc3QgY2hhciAqdHR5KQogCQlpbnQgICAgIHJjOwogCQljb25zdCBjaGFy
+ICptc2c7CiAKKwkJLyogRW5zdXJlIHRoYXQgdGhlIHByb2Nlc3MgaGFzIGEg
+dHR5LiAgSWYgdGhlIHBhcmVudCBoYWQgZGllZCwKKwkJICogc3RkaW4vb3V0
+IGFyZSBsaWtlbHkgbm8gbG9uZ2VyIHZhbGlkIGFuZCBQQU0gd2lsbCBmYWls
+IGNvbnRpbnVvdXNseS4KKwkJICovCisJCWlmIChpc2F0dHkoU1RESU5fRklM
+RU5PKSAhPSAxKQorCQl7CisJCQlzeXNsb2cgKExPR19JTkZPLAorCQkJCSJU
+VFkgJXMgZGlzYXBwZWFyZWQgZm9yICVzIGJ5ICh1aWQ9JXUpIiwKKwkJCQl0
+dHksIHVzZXJuYW1lLCB1aWQpOworCQkJcmV0dXJuIEVYSVRfRkFJTFVSRTsK
+KwkJfQorCiAJCWlmICghcGFtaCkKIAkJewogCQkJcGFtaCA9IGluaXRfcGFt
+ICh1c2VybmFtZSwgdHR5LCAxKTsKLS0gCjIuMS4xCgoK
+
+--_av-o9HQQq2PNIBJfo-CZqd9Fg--
+
 
