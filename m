@@ -1,18 +1,19 @@
-Return-Path: <alexandre@deverteuil.net>
+Return-Path: <felix.janda@posteo.de>
 X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 	sa.local.altlinux.org
 X-Spam-Level: 
-X-Spam-Status: No, score=-2.6 required=5.0 tests=BAYES_00,RCVD_IN_DNSWL_LOW
-	autolearn=ham autolearn_force=no version=3.4.0
-Date: Sun, 9 Nov 2014 15:25:06 -0500
-From: Alexandre de Verteuil <alexandre@deverteuil.net>
+X-Spam-Status: No, score=-3.2 required=5.0 tests=BAYES_00,RCVD_IN_DNSWL_LOW,
+	RP_MATCHES_RCVD, SPF_PASS autolearn=ham autolearn_force=no version=3.4.0
+Date: Thu, 4 Dec 2014 20:56:17 +0100
+From: Felix Janda <felix.janda@posteo.de>
 To: kbd@lists.altlinux.org
-Message-ID: <20141109202506.GC13694@deverteuil.net>
+Message-ID: <20141204195617.GA5691@euler>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-User-Agent: Mutt/1.5.23 (2014-03-12)
-Subject: [kbd] fr-bepo.map missing keycode definitions
+User-Agent: Mutt/1.5.22 (2013-10-16)
+X-Mailman-Approved-At: Thu, 04 Dec 2014 23:34:37 +0400
+Subject: [kbd] [PATCH 0/4] Some fixes for compilation with musl
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
 Precedence: list
@@ -25,42 +26,49 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
 	<mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Sun, 09 Nov 2014 20:25:13 -0000
+X-List-Received-Date: Thu, 04 Dec 2014 19:57:01 -0000
 
-Hello,
+Patch 2-4 add missing headers and fix the compilation with
+musl libc of the respective files.
 
-It seems that there are keycodes missing in the fr-bepo.map file. When
-the keymap is loaded after boot with "loadkeys fr-bepo", it works fine.
-I suppose that is because the mapping of those keys were defined by the
-previously loaded keymap.
-
-When the keymap is loaded in early userspace (for example, to key in a
-passphrase for an encrypted drive), the Return key, among others, does
-not work.
-
-Adding the following lines resolves the problem:
-<snippet>
-keycode  1 = Escape Escape
-keycode 14 = Delete  Delete
-keycode 15 = Tab Tab
-keycode 28 = Return
-keycode 29 = Control
-keycode 42 = Shift
-keycode 54 = Shift
-keycode 56 = Alt
-keycode 58 = Caps_Lock
-keycode 97 = Control
-</snippet>
-
-See also the discussion on the Arch Linux forum:
-https://bbs.archlinux.org/viewtopic.php?pid=1474042
-
-Thank you,
+Patch 1 is an unrelated encoding fix.
 
 
-Alexandre
+With these patches, kbd still does not compile with musl
+because musl does not provide the non-standard error.h and
+error(). Would it be ok to replace all invocations with
+similar invocations of perror() and fprintf()?
+
+For example in main() of kbdinfo.c, change
+
+		if (ioctl(fd, KDGETMODE, &mode) == -1)
+			error(EXIT_FAILURE, errno, "ioctl");
+
+to
+
+		if (ioctl(fd, KDGETMODE, &mode) == -1) {
+			perror("ioctl");
+			return EXIT_FAILURE;
+		}
+
+This changes the output slightly since error() also prints
+the program name. Since however a mixture of error(), perror()
+and fprintf() is used in the source anyway, the change
+would increase the consistency of the output.
+
+Felix Janda (4):
+  src/kbdrate: iconv from iso-8859-2 to utf8
+  libkeymap: include <sys/types.h> for u_short
+  kbdrate.c, openvt.c: include <fcntl.h> for open()
+  openvt.c: include <limits.h> for NAME_MAX
+
+ src/kbdrate.c           | 3 ++-
+ src/libkeymap/dump.c    | 1 +
+ src/libkeymap/kmap.c    | 1 +
+ src/libkeymap/summary.c | 1 +
+ src/openvt.c            | 2 ++
+ 5 files changed, 7 insertions(+), 1 deletion(-)
+
 -- 
-Alexandre de Verteuil <alexandre@deverteuil.net>
-public key ID : 0xDD237C00
-http://alexandre.deverteuil.net/
+2.0.4
 
