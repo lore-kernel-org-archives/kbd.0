@@ -1,23 +1,29 @@
-Return-Path: <ibeas@gmx.com>
+Return-Path: <doumerlin@gmail.com>
 X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 	sa.local.altlinux.org
 X-Spam-Level: 
-X-Spam-Status: No, score=-1.9 required=5.0 tests=BAYES_00,FREEMAIL_FROM,
-	RCVD_IN_DNSWL_NONE,RCVD_IN_MSPIKE_H2,SPF_PASS autolearn=ham
-	autolearn_force=no version=3.4.0
-From: ibeas@gmx.com (=?utf-8?Q?=C3=81lvar?= Ibeas)
-To: kbd@lists.altlinux.org
-Date: Wed, 10 Dec 2014 00:42:44 +0100
-Message-ID: <87388ojsp7.fsf@gmx.com>
-User-Agent: Gnus/5.13 (Gnus v5.13) Emacs/24.4 (gnu/linux)
+X-Spam-Status: No, score=-0.0 required=5.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID, DKIM_VALID_AU, DNS_FROM_AHBL_RHSBL, FREEMAIL_FROM,
+	RCVD_IN_DNSWL_LOW, RCVD_IN_MSPIKE_H3, RCVD_IN_MSPIKE_WL,
+	SPF_PASS autolearn=no autolearn_force=no version=3.4.0
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=mime-version:date:message-id:subject:from:to:content-type;
+	bh=2mk3MfGp7dXVojhTm10dYZ6fwwUEWIH7sGYVyt9k87U=;
+	b=MTruo5gprs2b+a3L0XeEkqB2juj66JOvGgwRHVufvr4KVf92nfRCxLiiF5XElV44Zc
+	O0twfMe7GsHaB8PxeJW7AAOiMz+p9DTcjppbUOBMxP2kUFJpQPpmZBL1rqGRZdpb7K+/
+	uBF7Q7pZQt2/dqRS8UJSYtcyXJ29sgA7yMToGaI09rePa6sriWlsCKjnkPexaeEjnLlF
+	2k9dJTcP27P42Nffp0px6yVx3dda+R8zT5rwoSkCPaS7gcE5ScLR9eqAyShBl+d1330z
+	1vZLem8uKBRNFHRstW8h0aJBY7vxyBwTqwaYqZzwsTY0kWwV8NhDbxuZJZWXHs9Zl1H7
+	aOcQ==
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="=-=-="
-X-Provags-ID: V03:K0:IETkIB4NWtnKYrsroyjJT5BrLKKqkXyOgnvbe45WdzYd27wVqNG
-	TOFp6/AXvPzEGNVLOExv87rVP0ubXUuGP8Aa1GHun10wHXmliN53Ars3FOzbCvM74SM8Wn1
-	VNMysSHIgcznOQkTCqvwcrbWVULjlVbOoLjkLhp3K6bvPPV0y36dM8aO1e9mn+Zgkf0YYot
-	llCZzNKd0UnKN+WqTjNEg==
-X-UI-Out-Filterresults: notjunk:1;
-Subject: [kbd] man page keymaps(5)
+X-Received: by 10.112.84.225 with SMTP id c1mr25446295lbz.22.1420873212594;
+	Fri, 09 Jan 2015 23:00:12 -0800 (PST)
+Date: Sat, 10 Jan 2015 15:00:12 +0800
+Message-ID: <CADK4Wf59ypmMLWjwK9V8_qipi7o4LCyyC+4wE9HFv3yLhCG5zw@mail.gmail.com>
+From: Merlin Dou <doumerlin@gmail.com>
+To: kbd@lists.altlinux.org
+Content-Type: multipart/mixed; boundary=001a113494581b8f7b050c46d34b
+Subject: [kbd]  dvorak-programmer keymap.
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
 Precedence: list
@@ -30,105 +36,50 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
 	<mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Tue, 09 Dec 2014 23:42:53 -0000
+X-List-Received-Date: Sat, 10 Jan 2015 07:00:17 -0000
 
---=-=-=
-Content-Type: text/plain
+--001a113494581b8f7b050c46d34b
+Content-Type: text/plain; charset=UTF-8
 
-Hello,
+I made a keymap of "Programmer Dvorak".
 
-In the man page keymaps(5), there is a table with numbers in the second
-column with an appearance somehow odd. It is due to the macro '.TP'
-(which I think is commonly used to create indented paragraphs) and the
-presence of trailing spaces in the first rows (but not in the last two),
-needed to get the column aligned.
+I use this layout for a long time, when I start to operate on a new
+machine, It's a nightmare with using qwerty or standard dvorak.
 
-The attached patch renders the table with tabs instead.
+So I wrote this,  would you mind to add it to kbd-project ? (i386/dvorak)
 
 
---=-=-=
-Content-Type: text/x-diff
-Content-Disposition: inline; filename=kbd.patch
-Content-Description: patch
 
-diff --git a/docs/man/man5/keymaps.5 b/docs/man/man5/keymaps.5
-index 1b28a29..02cf89d 100644
---- a/docs/man/man5/keymaps.5
-+++ b/docs/man/man5/keymaps.5
-@@ -104,42 +104,34 @@ The keyboard driver supports 9 modifiers. These modifiers are labeled
- CtrlL, CtrlR and CapsShift.
- Each of these modifiers has an associated weight of power of two
- according to the following table:
-+.ev table
- .LP
- .RS
--.TP 24
-+.TP 20
- .I modifier
- .I weight
--.TP 24
--Shift
--  1
--.PD 0
--.TP 24
--AltGr
--  2
--.TP 24
--Control
--  4
--.TP 24
--Alt
--  8
--.TP 24
--ShiftL
-- 16
--.TP 24
--ShiftR
-- 32
--.TP 24
--CtrlL
-- 64
--.TP 24
--CtrlR
--128
--.TP 24
--CapsShift
--256
--.PD
-+.P
-+.ta T 24R
-+Shift	1
-+.br
-+AltGr	2
-+.br
-+Control	4
-+.br
-+Alt	8
-+.br
-+ShiftL	16
-+.br
-+ShiftR	32
-+.br
-+CtrlL	64
-+.br
-+CtrlR	128
-+.br
-+CapsShift	256
- .RE
- .LP
-+.ev
- The effective action of a key is found out by adding up the weights of
- all the modifiers in effect. By default, no modifiers are in effect, so
- action number zero, i.e. the one in the first column in a key definition
+-- 
+Regards,
 
---=-=-=
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Merlin
 
+--001a113494581b8f7b050c46d34b
+Content-Type: application/x-gzip; name="dvorak-programmer.map.gz"
+Content-Disposition: attachment; filename="dvorak-programmer.map.gz"
+Content-Transfer-Encoding: base64
+X-Attachment-Id: file0
 
---
-
-=C3=81lvar Ibeas
-
---=-=-=--
+H4sICMnBsFQAA2R2b3Jhay1wcm9ncmFtbWVyLm1hcAC1Vk1v2zgQvedXTHpqAX9Etpw0CfagdZLW
+QL5gOyhyCmiJsrimSIWk7Li/vjNyHE2xwO6l1sUe+XH45r3h0Mfw6OzSibKUDq7W1okVrOS2FNXR
+8dExADw4tVRGaMidLS+gCKG66Pc3m01vJeq8FMb0jO07q4XJ+lmToN8snBfKQ660BJmpIDNYbC/g
+TjqtDFzZGj5HEdwJlxYwOIniL8127Rr6dFKCt3nYCCcvYYtrUmHAYTofnFrUAWEBaF/roLSZyreY
+A1/VJsNqQiEhSFd6sHkTfLt/gm/SSIfVPNYLrVK4Vak0XoLwUNEbXzREMQ0tuCEGs3cGcGMxrwjK
+mkuQCn93sJbOYwyD/Rbv+TpgHeb4LALRdmArWvYFuW5Bi9Cu7LVlVzsfqPK2wAxQLUpc2AqrKTAh
+1rdRWsNCQu1lXusOZkAs/JjMvz88zSG5f4YfyXSa3M+fLxEbCou/yrXcZVJlpRUmxpqcMGGL1DHB
+3fV0/B1XJH9PbifzZ+QPN5P5/fVsBjcPU0jgMZnOJ+On22QKj0/Tx4fZdQ9gJomUxPX/oW3euIMC
+ZjIIpf2u5me00yMznUEh1hJtTaVaIy8Bqa22/+8Z5hDammVTIWJbCS9B5WBs6MDGYedBsP92E1e3
+fnZgYtJeB07PRtiS3kOyRgvHolw4lS3x610CJ4NoeN6Bp1lC/HdHxMNJd9CJu6edr93zTjQ4Ejq8
+KP9SYqFHyqS6ziR8woav37rEshs2touYLi73PQR8OiKjzdJTA9a+Fhp5df/Yg8mmdgPRn02K5FOL
+hQFE8Bdc+1RU8hC0BweiHRPtzGotHOwf4VOlgtKZZOUNECfKCk8qzpgdDgNsvsBAQwQtnEhXMmiZ
+BwJ5OmsMEr9D5B4AOOPWfKfRHoHDtthBQoHtyiCnCKmwcU2bxBoOOEOAfMUW+igKjPoN8ZXq8Th9
+lF+9I35KZxnifL8J47FhgOiEALr27R54vGvHEFGrxz6JV28MQKrKt1TjqNs/koAMQpqaulzQjFya
+HY3fvYlI0ysUNByk9YYHar2IjJ6LBXtDvnpZqtTiMNvJ0XxlEHI2tWUpWtG19J4hyFlsTWWzD8TS
+SbpoGKgxt40H5OWWxeRczmIyasliciVlMVnA8g+oNs3ipjItfNHSfq2lp4HLUFScCMCf5jCmyqV1
+yYBU41SG2plDOB4fyPER0R7jVfFya9NV+35I6gsWk/rspA2bY8JiUr9mMamvWEzqZywm9QsWk87s
+jA2JF/NhSN3BWiomfiXeXOyoN3+rfIpXOcM18w+PO3N6IdwhLBod6j4gqWeFypk8MckrKovXs60K
++d68Fv+QLViLxyT6K4tJ9H9YTKIz02MSnc3CmERnw2DUiM5iaooNi4npmsUk/k8Wxx+VHED/0wPp
+PyAVxtag1EzbEWmZaObJiNT0Fd6S7bvzM7b2F+c85lfMDAAA
+--001a113494581b8f7b050c46d34b--
 
