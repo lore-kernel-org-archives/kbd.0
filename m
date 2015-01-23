@@ -1,24 +1,16 @@
-Return-Path: <gladkov.alexey@gmail.com>
-X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
-	sa.local.altlinux.org
-X-Spam-Level: **
-X-Spam-Status: No, score=2.4 required=5.0 tests=BAYES_00, DKIM_ADSP_CUSTOM_MED,
-	DNS_FROM_AHBL_RHSBL,FREEMAIL_FROM,NML_ADSP_CUSTOM_MED,SPF_SOFTFAIL
-	autolearn=no autolearn_force=no version=3.4.0
-Message-ID: <54C27AB1.5070405@gmail.com>
-Date: Fri, 23 Jan 2015 19:45:37 +0300
-From: Alexey Gladkov <gladkov.alexey@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:31.0) Gecko/20100101 Thunderbird/31.3.0
-MIME-Version: 1.0
-To: kbd@lists.altlinux.org
-References: <20141020015227.GA25990@gmail.com>
-In-Reply-To: <20141020015227.GA25990@gmail.com>
-OpenPGP: id=4CFFD434;
-	url=http://pgp.mit.edu:11371/pks/lookup?op=vindex&fingerprint=on&search=0xA45ABA544CFFD434
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
-Subject: Re: [kbd] Canadian multilangual keymap
+Return-Path: <ldv@altlinux.org>
+Date: Fri, 23 Jan 2015 20:46:27 +0300
+From: "Dmitry V. Levin" <ldv@altlinux.org>
+To: Linux console tools development discussion <kbd@lists.altlinux.org>
+Message-ID: <20150123174626.GA9914@altlinux.org>
+References: <20140926054204.GH3701@kylemanna.com>
+Mime-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha1;
+	protocol="application/pgp-signature"; boundary="OgqxwSJOaUobr8KG"
+Content-Disposition: inline
+In-Reply-To: <20140926054204.GH3701@kylemanna.com>
+X-fingerprint: FE4C 93AB E19A 2E4C CB5D  3E4E 7CAB E6AC 9E35 361E
+Subject: Re: [kbd] [PATCH] vlock: Handle tty dying
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
 Precedence: list
@@ -31,25 +23,56 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
 	<mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Fri, 23 Jan 2015 16:45:40 -0000
+X-List-Received-Date: Fri, 23 Jan 2015 17:46:27 -0000
 
-20.10.2014 05:52, Simon Désaulniers пишет:
-> Hi,
-> 
-> I am from Québec and I use the canadian multilangual keymap in the tty linux
-> terminal. There has been a AUR package
-> (https://aur.archlinux.org/packages/ca_multi/) for some time now for people like
-> me that use the same keymap. There are a lot of people that use this keymap here
-> in Québec. I think that it should be a good idea to provide it in the official
-> package as it would be nice to arch beginners from Québec that want to jump in.
-> 
-> You will be able to find the keymap inside the tarball downloadable at the URL I
-> previously pasted.
 
-I can't say that the ca_multi.map contains keymap. What is inside this
-dump. Such files are very difficult to maintain and make changes.
+--OgqxwSJOaUobr8KG
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
--- 
-Rgrds, legion
+Hi,
 
+On Fri, Sep 26, 2014 at 05:42:14AM +0000, Kyle Manna wrote:
+> Hi guys,
+>=20
+> I ran into a problem where if vlock was running over ssh and the ssh
+> session died my system logs would get spammed by the now orphaned vlock
+> process on Arch Linux:
+>=20
+>     Sep 25 20:51:12 hostname vlock[31336]: pam_unix(vlock:auth): auth cou=
+ld not identify password for [user]
+>     Sep 25 20:51:13 hostname vlock[31336]: pam_unix(vlock:auth): auth cou=
+ld not identify password for [user]
+>     Sep 25 20:51:14 hostname vlock[31336]: pam_unix(vlock:auth): auth cou=
+ld not identify password for [user]
+>=20
+> I was able to re-create this in many other situations (ssh, xterm
+> window/tab, tmux window/pane, etc).
+>=20
+> The patch know checks for a tty on stdin where PAM will likely ask for
+> the password and exits if it's not found.
+
+I've never seen this myself because in systems where I use vlock
+pam_authenticate consistently returns PAM_INCOMPLETE in such cases.
+
+I'll shortly post patches to handle these cases gracefully.
+
+
+--=20
+ldv
+
+--OgqxwSJOaUobr8KG
+Content-Type: application/pgp-signature
+Content-Disposition: inline
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1
+
+iEYEARECAAYFAlTCiPIACgkQfKvmrJ41Nh4+pACfULlcxHPyF6yj59i2ubTg7QCR
+wNUAmwXH8U2lLuxcOwxjKdTcDmM6P/hp
+=otLw
+-----END PGP SIGNATURE-----
+
+--OgqxwSJOaUobr8KG--
 
