@@ -6,20 +6,20 @@ X-Spam-Status: No, score=4.0 required=5.0 tests=BAYES_00,DATE_IN_PAST_03_06,
 	DKIM_ADSP_CUSTOM_MED, DNS_FROM_AHBL_RHSBL, FREEMAIL_FROM,
 	NML_ADSP_CUSTOM_MED, 
 	SPF_SOFTFAIL autolearn=no autolearn_force=no version=3.4.0
-Message-ID: <54C4D7FA.8050400@gmail.com>
-Date: Sun, 25 Jan 2015 14:48:10 +0300
+Message-ID: <54C4D97F.7070401@gmail.com>
+Date: Sun, 25 Jan 2015 14:54:39 +0300
 From: Alexey Gladkov <gladkov.alexey@gmail.com>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
 	rv:31.0) Gecko/20100101 Thunderbird/31.3.0
 MIME-Version: 1.0
 To: kbd@lists.altlinux.org
-References: <87388ojsp7.fsf@gmx.com>
-In-Reply-To: <87388ojsp7.fsf@gmx.com>
+References: <CADK4Wf59ypmMLWjwK9V8_qipi7o4LCyyC+4wE9HFv3yLhCG5zw@mail.gmail.com>
+In-Reply-To: <CADK4Wf59ypmMLWjwK9V8_qipi7o4LCyyC+4wE9HFv3yLhCG5zw@mail.gmail.com>
 OpenPGP: id=4CFFD434;
 	url=http://pgp.mit.edu:11371/pks/lookup?op=vindex&fingerprint=on&search=0xA45ABA544CFFD434
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
-Subject: Re: [kbd] man page keymaps(5)
+Subject: Re: [kbd] dvorak-programmer keymap.
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
 Precedence: list
@@ -32,24 +32,18 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
 	<mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Sun, 25 Jan 2015 14:48:14 -0000
+X-List-Received-Date: Sun, 25 Jan 2015 14:54:42 -0000
 
-10.12.2014 02:42, Álvar Ibeas пишет:
-> Hello,
+10.01.2015 10:00, Merlin Dou пишет:
+> I made a keymap of "Programmer Dvorak".
 > 
-> In the man page keymaps(5), there is a table with numbers in the second
-> column with an appearance somehow odd. It is due to the macro '.TP'
-> (which I think is commonly used to create indented paragraphs) and the
-> presence of trailing spaces in the first rows (but not in the last two),
-> needed to get the column aligned.
+> I use this layout for a long time, when I start to operate on a new
+> machine, It's a nightmare with using qwerty or standard dvorak.
 > 
-> The attached patch renders the table with tabs instead.
+> So I wrote this,  would you mind to add it to kbd-project ? (i386/dvorak)
 
-Your patch makes invisible string before this table ("Each of these
-modifiers has an associated weight of power of two according to the
-following table").
-
-Applied with little changes.
+No problem :)
+Added.
 
 -- 
 Rgrds, legion
