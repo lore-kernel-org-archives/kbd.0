@@ -1,25 +1,27 @@
 Return-Path: <gladkov.alexey@gmail.com>
 X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 	sa.local.altlinux.org
-X-Spam-Level: ***
-X-Spam-Status: No, score=4.0 required=5.0 tests=BAYES_00,DATE_IN_PAST_03_06,
-	DKIM_ADSP_CUSTOM_MED, DNS_FROM_AHBL_RHSBL, FREEMAIL_FROM,
-	NML_ADSP_CUSTOM_MED, 
-	SPF_SOFTFAIL autolearn=no autolearn_force=no version=3.4.0
-Message-ID: <54C5284E.8080101@gmail.com>
-Date: Sun, 25 Jan 2015 20:30:54 +0300
+X-Spam-Level: **
+X-Spam-Status: No, score=2.4 required=5.0 tests=BAYES_00, DKIM_ADSP_CUSTOM_MED,
+	DNS_FROM_AHBL_RHSBL,FREEMAIL_FROM,NML_ADSP_CUSTOM_MED,SPF_SOFTFAIL
+	autolearn=no autolearn_force=no version=3.4.0
+Message-ID: <54C6197E.2030003@gmail.com>
+Date: Mon, 26 Jan 2015 13:39:58 +0300
 From: Alexey Gladkov <gladkov.alexey@gmail.com>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
 	rv:31.0) Gecko/20100101 Thunderbird/31.3.0
 MIME-Version: 1.0
-To: kbd@lists.altlinux.org
-References: <CABOEbNtVDs5xmzU=KRQM5u9+n9v-6VF0eMDt2ofuyAk=T4y=1w@mail.gmail.com>
-In-Reply-To: <CABOEbNtVDs5xmzU=KRQM5u9+n9v-6VF0eMDt2ofuyAk=T4y=1w@mail.gmail.com>
+To: Linux console tools development discussion <kbd@lists.altlinux.org>, 
+	Lennart Poettering <lennart@poettering.net>
+References: <CALCETrUGg9=3wxCY+5PM3r2PJ0ozNAC_9nKyDuDF9tdp6DWbuQ@mail.gmail.com>	<20150123021329.GF2702@gardel-login>
+	<CALCETrXw3THgwcGUJxp8UFAAFshSDxvD22jWoBQs9gmRkJkp_Q@mail.gmail.com>
+In-Reply-To: <CALCETrXw3THgwcGUJxp8UFAAFshSDxvD22jWoBQs9gmRkJkp_Q@mail.gmail.com>
 OpenPGP: id=4CFFD434;
 	url=http://pgp.mit.edu:11371/pks/lookup?op=vindex&fingerprint=on&search=0xA45ABA544CFFD434
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
-Subject: Re: [kbd] dvorak-es.map.gz is unloadable
+Cc: systemd Mailing List <systemd-devel@lists.freedesktop.org>
+Subject: Re: [kbd] [systemd-devel] systemd-vconsole-setup fails very slowly
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
 Precedence: list
@@ -32,15 +34,82 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
 	<mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Sun, 25 Jan 2015 20:30:58 -0000
+X-List-Received-Date: Mon, 26 Jan 2015 10:40:02 -0000
 
-19.01.2015 14:40, Juan Luis Pérez Pérez пишет:
-> I'm a gentoo user and dvorak-es layout user, there is a problem with
-> dvorak-es.map which makes this layout unloadable. It tries to load
-> euro.map but it fails. It's needed to change the load euro line by
-> load euro.map.
+23.01.2015 05:29, Andy Lutomirski пишет:
+> On Thu, Jan 22, 2015 at 6:13 PM, Lennart Poettering
+> <lennart@poettering.net> wrote:
+>> On Wed, 21.01.15 19:15, Andy Lutomirski (luto@amacapital.net) wrote:
+>>
+>>> Hi all-
+>>>
+>>> When running virtme (a simple vm gadget) on Fedora 21, the slowest
+>>> part of bootup by far appears to be systemd-vconsole-setup:
+>>>
+>>> # time /usr/lib/systemd/systemd-vconsole-setup
+>>> putfont: PIO_FONT trying ...
+>>> ...................
+>>> setfont: putfont: 512,8x16:  failed: -1
+>>> putfont: PIO_FONT: Invalid argument
+>>> /usr/bin/setfont failed with error code 71.
+>>
+>> setfont is not part of systemd, we just invoke it. If that fails, this
+>> is a problem somewhere between the VM, the kernel and console-tools.
+>>
+> 
+> Aha -- I missed that systemd-vconsole-setup calls setfont.  I can
+> trigger the same problem by just typing setfont.  For whatever reason,
+> my other Fedora 21 computer only has this problem if I type setfont
+> and not if I run systemd-vconcole-setup.
+> 
+>> My uneducated guess is that your virtual machine boots up with a
+>> non-graphical console, and the tool thus tries to upload the fonts
+>> into the good old VGA hw text mode glyph tables, and qemu is very slow
+>> at that... Or something like that.
+> 
+> setfont is doing this:
+> 
+> nanosleep({0, 250000000}, NULL)         = 0
+> ioctl(3, PIO_FONT, 0xfbc010)            = -1 EINVAL (Invalid argument)
+> write(2, ".", 1.)                        = 1
+> nanosleep({0, 250000000}, NULL)         = 0
+> ioctl(3, PIO_FONT, 0xfbc010)            = -1 EINVAL (Invalid argument)
+> write(2, ".", 1.)                        = 1
+> nanosleep({0, 250000000}, NULL)         = 0
+> ioctl(3, PIO_FONT, 0xfbc010)            = -1 EINVAL (Invalid argument)
+> write(2, ".", 1.)                        = 1
+> nanosleep({0, 250000000}, NULL)         = 0
+> ioctl(3, PIO_FONT, 0xfbc010)            = -1 EINVAL (Invalid argument)
+> write(2, ".", 1.)                        = 1
+> nanosleep({0, 250000000}, NULL)         = 0
+> ioctl(3, PIO_FONT, 0xfbc010)            = -1 EINVAL (Invalid argument)
+> write(2, ".", 1.)                        = 1
+> 
+> This thing has only a serial console:
+> 
+> # cat /proc/consoles
+> ttyS0                -W- (EC   a)    4:64
+> 
+> setfont does this:
+> 
+>         /* we allow ourselves to hang here for ca 5 seconds, xdm may
+> be playing tricks on us. */
+>         while ((loop++ < 20) && (i = ioctl(fd, PIO_FONT, buf)))
+>           {
+>             if (loop <= 1)
+>               fprintf(stderr, "putfont: PIO_FONT trying ...\n");
+>             else
+>               fprintf(stderr, ".");
+>             usleep(250000);
+>           }
+>         fprintf(stderr, "\n");
+> 
+> Alexey, would it make sense to remove this loop or to add a way to turn it off?
 
-Fixed.
+Sure. I'll add way to turn it off.
+
+By the way, I planning to rewrite the setfont in library. Just like a
+loadkeys has been rewritten in to library.
 
 -- 
 Rgrds, legion
