@@ -1,27 +1,31 @@
-Return-Path: <gladkov.alexey@gmail.com>
+Return-Path: <juanluperez@gmail.com>
 X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
 	sa.local.altlinux.org
-X-Spam-Level: **
-X-Spam-Status: No, score=2.4 required=5.0 tests=BAYES_00, DKIM_ADSP_CUSTOM_MED,
-	DNS_FROM_AHBL_RHSBL,FREEMAIL_FROM,NML_ADSP_CUSTOM_MED,SPF_SOFTFAIL
-	autolearn=no autolearn_force=no version=3.4.0
-Message-ID: <54C6197E.2030003@gmail.com>
-Date: Mon, 26 Jan 2015 13:39:58 +0300
-From: Alexey Gladkov <gladkov.alexey@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
-	rv:31.0) Gecko/20100101 Thunderbird/31.3.0
+X-Spam-Level: 
+X-Spam-Status: No, score=-0.0 required=5.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID, DKIM_VALID_AU, DNS_FROM_AHBL_RHSBL, FREEMAIL_FROM,
+	RCVD_IN_DNSWL_LOW, RCVD_IN_MSPIKE_H3, RCVD_IN_MSPIKE_WL,
+	SPF_PASS autolearn=no autolearn_force=no version=3.4.0
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+	h=mime-version:from:date:message-id:subject:to:content-type
+	:content-transfer-encoding;
+	bh=GPqHOTqM8intIn8ZbnnfSVnfCv9ZV5LYLZPdGnsLcEg=;
+	b=ylVWg9md9hztgRa+jTHrxRh1tD4CWz5f6aJWccPm10zKati7pS6ijhsaiOr5H/HAzf
+	TA37dYPyWRLA3rQCk6Nvl0+BAD1POOdjsXbtydC9nyvZ/3JVFv69tQgXd+yEV17bdRJt
+	myn9atMrGuIn2hxBjcdmDubZu0AMumgb4CUVNIJiMgLm5JQ4N+OZVL/bs9njf8MEI/co
+	IEF7lyGitqq0vuxPYE3KQIY23pDan+fmdVKHCtZOBiyphK91CV7sHQon9o4L2x8mUwFW
+	4TzPuVIp58NHX+Mp2xqxqVq++29yEF8dwGqZnRzOM5KxIGVrSp/MbAXkZbHzDB+/N4QZ
+	A/hQ==
+X-Received: by 10.194.77.133 with SMTP id s5mr3653906wjw.71.1422872640991;
+	Mon, 02 Feb 2015 02:24:00 -0800 (PST)
 MIME-Version: 1.0
-To: Linux console tools development discussion <kbd@lists.altlinux.org>, 
-	Lennart Poettering <lennart@poettering.net>
-References: <CALCETrUGg9=3wxCY+5PM3r2PJ0ozNAC_9nKyDuDF9tdp6DWbuQ@mail.gmail.com>	<20150123021329.GF2702@gardel-login>
-	<CALCETrXw3THgwcGUJxp8UFAAFshSDxvD22jWoBQs9gmRkJkp_Q@mail.gmail.com>
-In-Reply-To: <CALCETrXw3THgwcGUJxp8UFAAFshSDxvD22jWoBQs9gmRkJkp_Q@mail.gmail.com>
-OpenPGP: id=4CFFD434;
-	url=http://pgp.mit.edu:11371/pks/lookup?op=vindex&fingerprint=on&search=0xA45ABA544CFFD434
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
-Cc: systemd Mailing List <systemd-devel@lists.freedesktop.org>
-Subject: Re: [kbd] [systemd-devel] systemd-vconsole-setup fails very slowly
+From: =?ISO-8859-1?Q?Juan_Luis_P=E9rez_P=E9rez?= <juanluperez@gmail.com>
+Date: Mon, 2 Feb 2015 11:23:20 +0100
+Message-ID: <CABOEbNsZhGH3K+Jm=UHb-OCfGKxxf6ECs8h3aRmKBi8=P1DaMA@mail.gmail.com>
+To: kbd@lists.altlinux.org
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+Subject: [kbd] dvorak-es.map.gz is unloadable
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
 Precedence: list
@@ -34,84 +38,20 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
 	<mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Mon, 26 Jan 2015 10:40:02 -0000
+X-List-Received-Date: Mon, 02 Feb 2015 10:24:04 -0000
 
-23.01.2015 05:29, Andy Lutomirski пишет:
-> On Thu, Jan 22, 2015 at 6:13 PM, Lennart Poettering
-> <lennart@poettering.net> wrote:
->> On Wed, 21.01.15 19:15, Andy Lutomirski (luto@amacapital.net) wrote:
->>
->>> Hi all-
->>>
->>> When running virtme (a simple vm gadget) on Fedora 21, the slowest
->>> part of bootup by far appears to be systemd-vconsole-setup:
->>>
->>> # time /usr/lib/systemd/systemd-vconsole-setup
->>> putfont: PIO_FONT trying ...
->>> ...................
->>> setfont: putfont: 512,8x16:  failed: -1
->>> putfont: PIO_FONT: Invalid argument
->>> /usr/bin/setfont failed with error code 71.
->>
->> setfont is not part of systemd, we just invoke it. If that fails, this
->> is a problem somewhere between the VM, the kernel and console-tools.
->>
-> 
-> Aha -- I missed that systemd-vconsole-setup calls setfont.  I can
-> trigger the same problem by just typing setfont.  For whatever reason,
-> my other Fedora 21 computer only has this problem if I type setfont
-> and not if I run systemd-vconcole-setup.
-> 
->> My uneducated guess is that your virtual machine boots up with a
->> non-graphical console, and the tool thus tries to upload the fonts
->> into the good old VGA hw text mode glyph tables, and qemu is very slow
->> at that... Or something like that.
-> 
-> setfont is doing this:
-> 
-> nanosleep({0, 250000000}, NULL)         = 0
-> ioctl(3, PIO_FONT, 0xfbc010)            = -1 EINVAL (Invalid argument)
-> write(2, ".", 1.)                        = 1
-> nanosleep({0, 250000000}, NULL)         = 0
-> ioctl(3, PIO_FONT, 0xfbc010)            = -1 EINVAL (Invalid argument)
-> write(2, ".", 1.)                        = 1
-> nanosleep({0, 250000000}, NULL)         = 0
-> ioctl(3, PIO_FONT, 0xfbc010)            = -1 EINVAL (Invalid argument)
-> write(2, ".", 1.)                        = 1
-> nanosleep({0, 250000000}, NULL)         = 0
-> ioctl(3, PIO_FONT, 0xfbc010)            = -1 EINVAL (Invalid argument)
-> write(2, ".", 1.)                        = 1
-> nanosleep({0, 250000000}, NULL)         = 0
-> ioctl(3, PIO_FONT, 0xfbc010)            = -1 EINVAL (Invalid argument)
-> write(2, ".", 1.)                        = 1
-> 
-> This thing has only a serial console:
-> 
-> # cat /proc/consoles
-> ttyS0                -W- (EC   a)    4:64
-> 
-> setfont does this:
-> 
->         /* we allow ourselves to hang here for ca 5 seconds, xdm may
-> be playing tricks on us. */
->         while ((loop++ < 20) && (i = ioctl(fd, PIO_FONT, buf)))
->           {
->             if (loop <= 1)
->               fprintf(stderr, "putfont: PIO_FONT trying ...\n");
->             else
->               fprintf(stderr, ".");
->             usleep(250000);
->           }
->         fprintf(stderr, "\n");
-> 
-> Alexey, would it make sense to remove this loop or to add a way to turn it off?
+I'm a gentoo user and dvorak-es layout user, there is a problem with
+dvorak-es.map which makes this layout unloadable. It tries to load
+euro.map but it fails. It's needed to change the load euro line by
+load euro.map.
 
-Sure. I'll add way to turn it off.
-
-By the way, I planning to rewrite the setfont in library. Just like a
-loadkeys has been rewritten in to library.
-
--- 
-Rgrds, legion
-
+--=20
+Juan Luis P=E9rez P=E9rez
+Website: http://www.juanluperez.com
+Registered GNU/Linux user #408294 according to counter.li.org
+--
+Por favor, no adjunte documentos en formatos "doc", "ppt", sino en
+alg=FAn formato est=E1ndar como "html", "pdf", "rtf", "odt" o "txt".
+Gracias.
+Cf: http://www.gnu.org/philosophy/no-word-attachments.es.html
 
