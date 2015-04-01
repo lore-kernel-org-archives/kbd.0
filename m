@@ -1,28 +1,43 @@
-Return-Path: <gladkov.alexey@gmail.com>
+Return-Path: <luto@amacapital.net>
 X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
  sa.local.altlinux.org
-X-Spam-Level: **
-X-Spam-Status: No, score=2.4 required=5.0 tests=BAYES_00, DKIM_ADSP_CUSTOM_MED,
- DNS_FROM_AHBL_RHSBL,FREEMAIL_FROM,NML_ADSP_CUSTOM_MED,SPF_SOFTFAIL
- autolearn=no autolearn_force=no version=3.4.0
-Message-ID: <551C6113.2070108@gmail.com>
-Date: Thu, 02 Apr 2015 00:20:19 +0300
-From: Alexey Gladkov <gladkov.alexey@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
- rv:31.0) Gecko/20100101 Thunderbird/31.3.0
+X-Spam-Level: 
+X-Spam-Status: No, score=0.1 required=5.0 tests=BAYES_00, DNS_FROM_AHBL_RHSBL, 
+ RCVD_IN_DNSWL_LOW, RCVD_IN_MSPIKE_H3, RCVD_IN_MSPIKE_WL,
+ SPF_PASS autolearn=no autolearn_force=no version=3.4.0
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20130820;
+ h=x-gm-message-state:mime-version:in-reply-to:references:from:date
+ :message-id:subject:to:cc:content-type;
+ bh=stY7E7UI13EfOzdCxSZGNoxdLRTY7oYcVjg/eMx2iDY=;
+ b=hSp+pnjWCnDdtI0ZnW8GJdnm0yYME3p9cu/1ETGqcsF//6t6z0+6REoybPEk04bb1b
+ C6wH1vzK9TkBdap8oo/bp9WTQMXP/KfHSQ8krAJKmgj7FsG4o7c9//4CWwo0DAEkVWK+
+ z/Rht6Wj3KKzFMgxo83pJuaB2sk+3CuhtCCIFb5bpaKtoPxc31OEzUaCjTJDreR02uLX
+ b93YH1Klat2kvOi50I0wNQxR8drqFLBiEUmlX4/7AnP2dlhr2bI6GVDy1hjbvXIW7gI7
+ dHYRpqxyJ0iUzGoHsp4rRRalxlF5uo0L8Xdn2IaP8lw5fZKJIgqC43cQYp3Ga8hm1nkT
+ g0rQ==
+X-Gm-Message-State: ALoCoQkcMXZ9xhyw+Z5CR8YeQG9fkJ0XYZQ1rsw9TxgPcjuSrcM5w5jRMWpZIoJ0re/fIPUmyBKT
+X-Received: by 10.112.170.132 with SMTP id am4mr37360511lbc.89.1427923200659; 
+ Wed, 01 Apr 2015 14:20:00 -0700 (PDT)
 MIME-Version: 1.0
-To: Linux console tools development discussion <kbd@lists.altlinux.org>, 
- Lennart Poettering <lennart@poettering.net>
+In-Reply-To: <CAPXgP12L7U2yVtXXyy-2vVniQBsdAGczKCs6xD3MB__su8_tkg@mail.gmail.com>
 References: <CALCETrUGg9=3wxCY+5PM3r2PJ0ozNAC_9nKyDuDF9tdp6DWbuQ@mail.gmail.com>
  <20150123021329.GF2702@gardel-login>
  <CALCETrXw3THgwcGUJxp8UFAAFshSDxvD22jWoBQs9gmRkJkp_Q@mail.gmail.com>
  <CALCETrU_rpAK2N13qobcpkB_9X406-i6ccgfSYAOv6gWLVXmWg@mail.gmail.com>
-In-Reply-To: <CALCETrU_rpAK2N13qobcpkB_9X406-i6ccgfSYAOv6gWLVXmWg@mail.gmail.com>
-OpenPGP: id=4CFFD434;
- url=http://pgp.mit.edu:11371/pks/lookup?op=vindex&fingerprint=on&search=0xA45ABA544CFFD434
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
-Cc: systemd Mailing List <systemd-devel@lists.freedesktop.org>
+ <CAPXgP12M5bhwoxDRz__257xPnRkNWSnAfb1oHb8wh2A56BovGQ@mail.gmail.com>
+ <CALCETrV9+mH7NqBrqjR2R2brj4WX-N+xhYoTsb4OHiJODrxpnQ@mail.gmail.com>
+ <CAPXgP10KxNufT8zodh_rMxnnFe7uD40PhXjC1COGw6n=4=314w@mail.gmail.com>
+ <CALCETrUOFKkYydqeT-wcHPFRrWpmaP6pfHMiaGVNPP6z6YPRLA@mail.gmail.com>
+ <CAPXgP12L7U2yVtXXyy-2vVniQBsdAGczKCs6xD3MB__su8_tkg@mail.gmail.com>
+From: Andy Lutomirski <luto@amacapital.net>
+Date: Wed, 1 Apr 2015 14:19:40 -0700
+Message-ID: <CALCETrU5Cz_1ucQuERwWSQyF-nFnM65Sk80G+LTRbWzO04tSZg@mail.gmail.com>
+To: Kay Sievers <kay@vrfy.org>
+Content-Type: text/plain; charset=UTF-8
+X-Mailman-Approved-At: Thu, 02 Apr 2015 00:23:04 +0300
+Cc: systemd Mailing List <systemd-devel@lists.freedesktop.org>,
+ Lennart Poettering <lennart@poettering.net>, kbd@lists.altlinux.org
 Subject: Re: [kbd] [systemd-devel] systemd-vconsole-setup fails very slowly
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
@@ -36,93 +51,70 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
  <mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Wed, 01 Apr 2015 21:20:25 -0000
+X-List-Received-Date: Wed, 01 Apr 2015 21:20:02 -0000
 
-01.04.2015 21:56, Andy Lutomirski пишет:
-> On Thu, Jan 22, 2015 at 6:29 PM, Andy Lutomirski <luto@amacapital.net> wrote:
->> On Thu, Jan 22, 2015 at 6:13 PM, Lennart Poettering
->> <lennart@poettering.net> wrote:
->>> On Wed, 21.01.15 19:15, Andy Lutomirski (luto@amacapital.net) wrote:
->>>
->>>> Hi all-
->>>>
->>>> When running virtme (a simple vm gadget) on Fedora 21, the slowest
->>>> part of bootup by far appears to be systemd-vconsole-setup:
->>>>
->>>> # time /usr/lib/systemd/systemd-vconsole-setup
->>>> putfont: PIO_FONT trying ...
->>>> ...................
->>>> setfont: putfont: 512,8x16:  failed: -1
->>>> putfont: PIO_FONT: Invalid argument
->>>> /usr/bin/setfont failed with error code 71.
->>>
->>> setfont is not part of systemd, we just invoke it. If that fails, this
->>> is a problem somewhere between the VM, the kernel and console-tools.
->>>
+On Wed, Apr 1, 2015 at 1:53 PM, Kay Sievers <kay@vrfy.org> wrote:
+> On Wed, Apr 1, 2015 at 10:45 PM, Andy Lutomirski <luto@amacapital.net> wrote:
+>> On Apr 1, 2015 12:56 PM, "Kay Sievers" <kay@vrfy.org> wrote:
+>
+>>> Do you have an idea why the VM does not accept the custom font? If
+>>> that is something obvious, and we can detect it, we could make
+>>> vconsole-setup check for it. But then again, fixing setfont seems like
+>>> the obvious fix here.
 >>
->> Aha -- I missed that systemd-vconsole-setup calls setfont.  I can
->> trigger the same problem by just typing setfont.  For whatever reason,
->> my other Fedora 21 computer only has this problem if I type setfont
->> and not if I run systemd-vconcole-setup.
->>
->>> My uneducated guess is that your virtual machine boots up with a
->>> non-graphical console, and the tool thus tries to upload the fonts
->>> into the good old VGA hw text mode glyph tables, and qemu is very slow
->>> at that... Or something like that.
->>
->> setfont is doing this:
->>
->> nanosleep({0, 250000000}, NULL)         = 0
->> ioctl(3, PIO_FONT, 0xfbc010)            = -1 EINVAL (Invalid argument)
->> write(2, ".", 1.)                        = 1
->> nanosleep({0, 250000000}, NULL)         = 0
->> ioctl(3, PIO_FONT, 0xfbc010)            = -1 EINVAL (Invalid argument)
->> write(2, ".", 1.)                        = 1
->> nanosleep({0, 250000000}, NULL)         = 0
->> ioctl(3, PIO_FONT, 0xfbc010)            = -1 EINVAL (Invalid argument)
->> write(2, ".", 1.)                        = 1
->> nanosleep({0, 250000000}, NULL)         = 0
->> ioctl(3, PIO_FONT, 0xfbc010)            = -1 EINVAL (Invalid argument)
->> write(2, ".", 1.)                        = 1
->> nanosleep({0, 250000000}, NULL)         = 0
->> ioctl(3, PIO_FONT, 0xfbc010)            = -1 EINVAL (Invalid argument)
->> write(2, ".", 1.)                        = 1
->>
->> This thing has only a serial console:
->>
->> # cat /proc/consoles
->> ttyS0                -W- (EC   a)    4:64
->>
->> setfont does this:
->>
->>         /* we allow ourselves to hang here for ca 5 seconds, xdm may
->> be playing tricks on us. */
->>         while ((loop++ < 20) && (i = ioctl(fd, PIO_FONT, buf)))
->>           {
->>             if (loop <= 1)
->>               fprintf(stderr, "putfont: PIO_FONT trying ...\n");
->>             else
->>               fprintf(stderr, ".");
->>             usleep(250000);
->>           }
->>         fprintf(stderr, "\n");
->>
->> Alexey, would it make sense to remove this loop or to add a way to turn it off?
-> 
-> Ping, everyone?
+>> I assume it's because the VM has no graphical console at all.
+>
+> We check the existence of the corresponding /dev/vcs%i, to check if
+> the tty is allocated where we want to apply the font to. Do these
+> devices exist on the running machine?
 
-I answered:
+Yes:
 
-http://lists.altlinux.org/pipermail/kbd/2015-January/000512.html
+# ls /dev/vcs*
+/dev/vcs   /dev/vcs2  /dev/vcs4  /dev/vcsa1  /dev/vcsa3
+/dev/vcs1  /dev/vcs3  /dev/vcsa  /dev/vcsa2  /dev/vcsa4
 
-once again:
+Looking at the code, the vc_screen.c code seems to create those
+devices unconditionally.
 
-Sure. I'll add way to turn it off.
+>
+> And what does this say?
+>   grep . /sys/class/tty/tty0/active /sys/class/tty/console/active
 
-By the way, I planning to rewrite the setfont in library. Just like a
-loadkeys has been rewritten in to library.
+# grep . /sys/class/tty/tty0/active /sys/class/tty/console/active
+/sys/class/tty/tty0/active:tty1
+/sys/class/tty/console/active:ttyS0
 
--- 
-Rgrds, legion
+vcs1 has, roughly:
 
+early console in decompress_kernel
+Decompressing Linux... Parsing ELF... done.
+Booting the kernel.
+
+Now I'm wondering how that buffer came to be.
+
+In any event, some tracing of the code suggests that I have
+vga_video_type == VIDEO_TYPE_CGA, and that fails "if (vga_video_type <
+VIDEO_TYPE_EGAM)" in vgacon_font_set.
+
+Indeed, /proc/ioports has:
+
+  03d4-03d5 : cga
+
+and dmesg says:
+
+[    0.000000] Console: colour *CGA 80x25
+
+I don't see this information in sysfs anywhere.  Perhaps checking for
+an active console and detecting -EINVAL from vgacon_font_get would
+work.
+
+/proc/fb is empty on this VM, so maybe that would help.  Grr, this
+stuff is really old and crufty.
+
+The offending qemu command line args appear to be -vga none -display
+none.  I assume I have "CGA" because it's the fallback case in
+vgacon.c if nothing matches.
+
+--Andy
 
