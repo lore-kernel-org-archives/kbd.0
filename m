@@ -8,36 +8,38 @@ X-Spam-Status: No, score=-0.0 required=5.0 tests=BAYES_00,DKIM_SIGNED,
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vrfy.org; s=google;
  h=mime-version:in-reply-to:references:from:date:message-id:subject:to
  :cc:content-type;
- bh=HEM7n/ENfWPi2CYoGXAS6ndSEMlmXlNClxO6pAUIVn8=;
- b=W9EsSO65C54y4ieCfrRvkjgql0csZOtDcZcG//HvktgMNCl34kJ1yElzC+qtbiTeWh
- SNEtA4FJwSF+eXkSaca5cbjYxZ8DtxLB4GibRqWqICuL1Qcvwuu9sa2hzTzd+2Shduxg
- j+LeN6Ah6tliJVBL7tFa9nALJFMMBHkO4FIJQ=
+ bh=2AYdvxfPhzF1UD1XRaPrZvdqyXnLSpVpmuuJW6OOV7A=;
+ b=dzTIxgYtYvR8bliki4MoAMPQKpgzi9OWbmlCjznENREeRtrrSgBGCGeRqshmi9XU0V
+ Ib83FVqRDEs3MmqdfYqqzVDN7BkURTiUYe1jszDczilAYVj+I2IoTO6ecbocb5gn5sQq
+ Ra4+fakQ5jtuzFXSHol2W8T8oI0DyYq7r1Kx4=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20130820;
  h=x-gm-message-state:mime-version:in-reply-to:references:from:date
  :message-id:subject:to:cc:content-type;
- bh=HEM7n/ENfWPi2CYoGXAS6ndSEMlmXlNClxO6pAUIVn8=;
- b=DJ8PkZPpArtmKPmKGjDZm6ISyEoA7ZjuT8zdPNy5UwiqpOtT1D3eanwaH+r8pKEWl6
- CRUQwTRfVc8+e9FeW+4AgSsLIiEHEUFUoM9u/rpYvxzXUE7Uqp2Z8l8Zv0/OMyKvuQbg
- bjaEuRsWfKrbfoAOzr2wi+gj1nvj74u59lwHYAwAATbraKCfi43kF2J4lYb1cNXadGOo
- jbju5n3kpTPSrKZ29nOejYoNk7CY6RNn93Nee6SjQKUHmPsZ9a9YsrGPZ1eAIj213o3p
- +aWe+jefQu7p+jtZzebCYalHg5sEMUzQfgepfNXIf1mq8PQl206Ew7ZUQHgd24RWHhvl
- EmNg==
-X-Gm-Message-State: ALoCoQl+4r7WjUyIv7k1K2BeLUBREIAphNNHFuPb/VDcKoAnn03s4A7a0eE4lPBwu5YI7Aho1zIQ
-X-Received: by 10.43.29.208 with SMTP id rz16mr77989849icb.89.1427916746845;
- Wed, 01 Apr 2015 12:32:26 -0700 (PDT)
+ bh=2AYdvxfPhzF1UD1XRaPrZvdqyXnLSpVpmuuJW6OOV7A=;
+ b=UX2r71zQA1vj7tnxqy+fBZeYv4d0wWrToN5NtxnNzlq44F37rqZKhglKkeH3mOv1hc
+ kPL0g4UIuUZ7EsELNLdb34WB8g7nzkoRPrkW5xdgI7+tNIWjKIKlALcXcSKr0Nec2AH+
+ KyjBaf9dq2yhScOeks6qhCu4f1SGaw18Hz3G+yH+zzf8ktASnMRn3WPV2S4OGjYG+cWt
+ yrJC7FHT8Lad0b/MvZhyqonBaeK4upOQrS41NyCOpTXxgVfYRE34G0ELn4rTrN2BKRTj
+ es1Xtv7J9gaIf2rb5joNArabpGBTk01mhmsyAVkill4zjC9KQqhl/PIwjj22UrE4fRHv
+ rhRQ==
+X-Gm-Message-State: ALoCoQkAA15jObL94kb+L9hH/X5R7qjyanZkjA39LDIORswarhCnooYw6Pa4iYLtbhOL8KaMlQXW
+X-Received: by 10.43.13.71 with SMTP id pl7mr78204812icb.31.1427918170740;
+ Wed, 01 Apr 2015 12:56:10 -0700 (PDT)
 MIME-Version: 1.0
-In-Reply-To: <CALCETrU_rpAK2N13qobcpkB_9X406-i6ccgfSYAOv6gWLVXmWg@mail.gmail.com>
+In-Reply-To: <CALCETrV9+mH7NqBrqjR2R2brj4WX-N+xhYoTsb4OHiJODrxpnQ@mail.gmail.com>
 References: <CALCETrUGg9=3wxCY+5PM3r2PJ0ozNAC_9nKyDuDF9tdp6DWbuQ@mail.gmail.com>
  <20150123021329.GF2702@gardel-login>
  <CALCETrXw3THgwcGUJxp8UFAAFshSDxvD22jWoBQs9gmRkJkp_Q@mail.gmail.com>
  <CALCETrU_rpAK2N13qobcpkB_9X406-i6ccgfSYAOv6gWLVXmWg@mail.gmail.com>
+ <CAPXgP12M5bhwoxDRz__257xPnRkNWSnAfb1oHb8wh2A56BovGQ@mail.gmail.com>
+ <CALCETrV9+mH7NqBrqjR2R2brj4WX-N+xhYoTsb4OHiJODrxpnQ@mail.gmail.com>
 From: Kay Sievers <kay@vrfy.org>
-Date: Wed, 1 Apr 2015 21:32:06 +0200
-Message-ID: <CAPXgP12M5bhwoxDRz__257xPnRkNWSnAfb1oHb8wh2A56BovGQ@mail.gmail.com>
+Date: Wed, 1 Apr 2015 21:55:50 +0200
+Message-ID: <CAPXgP10KxNufT8zodh_rMxnnFe7uD40PhXjC1COGw6n=4=314w@mail.gmail.com>
 To: Andy Lutomirski <luto@amacapital.net>
 Content-Type: text/plain; charset=UTF-8
-X-Mailman-Approved-At: Wed, 01 Apr 2015 23:56:25 +0300
+X-Mailman-Approved-At: Wed, 01 Apr 2015 23:56:24 +0300
 Cc: systemd Mailing List <systemd-devel@lists.freedesktop.org>,
  Lennart Poettering <lennart@poettering.net>, kbd@lists.altlinux.org
 Subject: Re: [kbd] [systemd-devel] systemd-vconsole-setup fails very slowly
@@ -53,95 +55,136 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
  <mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Wed, 01 Apr 2015 19:32:34 -0000
+X-List-Received-Date: Wed, 01 Apr 2015 19:56:13 -0000
 
-On Wed, Apr 1, 2015 at 8:56 PM, Andy Lutomirski <luto@amacapital.net> wrote:
-> On Thu, Jan 22, 2015 at 6:29 PM, Andy Lutomirski <luto@amacapital.net> wrote:
->> On Thu, Jan 22, 2015 at 6:13 PM, Lennart Poettering
->> <lennart@poettering.net> wrote:
->>> On Wed, 21.01.15 19:15, Andy Lutomirski (luto@amacapital.net) wrote:
->>>
->>>> Hi all-
+On Wed, Apr 1, 2015 at 9:36 PM, Andy Lutomirski <luto@amacapital.net> wrote:
+> On Wed, Apr 1, 2015 at 12:32 PM, Kay Sievers <kay@vrfy.org> wrote:
+>> On Wed, Apr 1, 2015 at 8:56 PM, Andy Lutomirski <luto@amacapital.net> wrote:
+>>> On Thu, Jan 22, 2015 at 6:29 PM, Andy Lutomirski <luto@amacapital.net> wrote:
+>>>> On Thu, Jan 22, 2015 at 6:13 PM, Lennart Poettering
+>>>> <lennart@poettering.net> wrote:
+>>>>> On Wed, 21.01.15 19:15, Andy Lutomirski (luto@amacapital.net) wrote:
+>>>>>
+>>>>>> Hi all-
+>>>>>>
+>>>>>> When running virtme (a simple vm gadget) on Fedora 21, the slowest
+>>>>>> part of bootup by far appears to be systemd-vconsole-setup:
+>>>>>>
+>>>>>> # time /usr/lib/systemd/systemd-vconsole-setup
+>>>>>> putfont: PIO_FONT trying ...
+>>>>>> ...................
+>>>>>> setfont: putfont: 512,8x16:  failed: -1
+>>>>>> putfont: PIO_FONT: Invalid argument
+>>>>>> /usr/bin/setfont failed with error code 71.
+>>>>>
+>>>>> setfont is not part of systemd, we just invoke it. If that fails, this
+>>>>> is a problem somewhere between the VM, the kernel and console-tools.
+>>>>>
 >>>>
->>>> When running virtme (a simple vm gadget) on Fedora 21, the slowest
->>>> part of bootup by far appears to be systemd-vconsole-setup:
+>>>> Aha -- I missed that systemd-vconsole-setup calls setfont.  I can
+>>>> trigger the same problem by just typing setfont.  For whatever reason,
+>>>> my other Fedora 21 computer only has this problem if I type setfont
+>>>> and not if I run systemd-vconcole-setup.
 >>>>
->>>> # time /usr/lib/systemd/systemd-vconsole-setup
->>>> putfont: PIO_FONT trying ...
->>>> ...................
->>>> setfont: putfont: 512,8x16:  failed: -1
->>>> putfont: PIO_FONT: Invalid argument
->>>> /usr/bin/setfont failed with error code 71.
+>>>>> My uneducated guess is that your virtual machine boots up with a
+>>>>> non-graphical console, and the tool thus tries to upload the fonts
+>>>>> into the good old VGA hw text mode glyph tables, and qemu is very slow
+>>>>> at that... Or something like that.
+>>>>
+>>>> setfont is doing this:
+>>>>
+>>>> nanosleep({0, 250000000}, NULL)         = 0
+>>>> ioctl(3, PIO_FONT, 0xfbc010)            = -1 EINVAL (Invalid argument)
+>>>> write(2, ".", 1.)                        = 1
+>>>> nanosleep({0, 250000000}, NULL)         = 0
+>>>> ioctl(3, PIO_FONT, 0xfbc010)            = -1 EINVAL (Invalid argument)
+>>>> write(2, ".", 1.)                        = 1
+>>>> nanosleep({0, 250000000}, NULL)         = 0
+>>>> ioctl(3, PIO_FONT, 0xfbc010)            = -1 EINVAL (Invalid argument)
+>>>> write(2, ".", 1.)                        = 1
+>>>> nanosleep({0, 250000000}, NULL)         = 0
+>>>> ioctl(3, PIO_FONT, 0xfbc010)            = -1 EINVAL (Invalid argument)
+>>>> write(2, ".", 1.)                        = 1
+>>>> nanosleep({0, 250000000}, NULL)         = 0
+>>>> ioctl(3, PIO_FONT, 0xfbc010)            = -1 EINVAL (Invalid argument)
+>>>> write(2, ".", 1.)                        = 1
+>>>>
+>>>> This thing has only a serial console:
+>>>>
+>>>> # cat /proc/consoles
+>>>> ttyS0                -W- (EC   a)    4:64
+>>>>
+>>>> setfont does this:
+>>>>
+>>>>         /* we allow ourselves to hang here for ca 5 seconds, xdm may
+>>>> be playing tricks on us. */
+>>>>         while ((loop++ < 20) && (i = ioctl(fd, PIO_FONT, buf)))
+>>>>           {
+>>>>             if (loop <= 1)
+>>>>               fprintf(stderr, "putfont: PIO_FONT trying ...\n");
+>>>>             else
+>>>>               fprintf(stderr, ".");
+>>>>             usleep(250000);
+>>>>           }
+>>>>         fprintf(stderr, "\n");
+>>>>
+>>>> Alexey, would it make sense to remove this loop or to add a way to turn it off?
 >>>
->>> setfont is not part of systemd, we just invoke it. If that fails, this
->>> is a problem somewhere between the VM, the kernel and console-tools.
+>>> Ping, everyone?
 >>>
+>>> This issue still exists.  AFAICT systemd is relying on a really old
+>>> tool, that that really old tool (setfont) is sometimes delaying boot
+>>> by a very large amount.  Can we either fix the tool (Alexey) or stop
+>>> using it (systemd people)?
 >>
->> Aha -- I missed that systemd-vconsole-setup calls setfont.  I can
->> trigger the same problem by just typing setfont.  For whatever reason,
->> my other Fedora 21 computer only has this problem if I type setfont
->> and not if I run systemd-vconcole-setup.
->>
->>> My uneducated guess is that your virtual machine boots up with a
->>> non-graphical console, and the tool thus tries to upload the fonts
->>> into the good old VGA hw text mode glyph tables, and qemu is very slow
->>> at that... Or something like that.
->>
->> setfont is doing this:
->>
->> nanosleep({0, 250000000}, NULL)         = 0
->> ioctl(3, PIO_FONT, 0xfbc010)            = -1 EINVAL (Invalid argument)
->> write(2, ".", 1.)                        = 1
->> nanosleep({0, 250000000}, NULL)         = 0
->> ioctl(3, PIO_FONT, 0xfbc010)            = -1 EINVAL (Invalid argument)
->> write(2, ".", 1.)                        = 1
->> nanosleep({0, 250000000}, NULL)         = 0
->> ioctl(3, PIO_FONT, 0xfbc010)            = -1 EINVAL (Invalid argument)
->> write(2, ".", 1.)                        = 1
->> nanosleep({0, 250000000}, NULL)         = 0
->> ioctl(3, PIO_FONT, 0xfbc010)            = -1 EINVAL (Invalid argument)
->> write(2, ".", 1.)                        = 1
->> nanosleep({0, 250000000}, NULL)         = 0
->> ioctl(3, PIO_FONT, 0xfbc010)            = -1 EINVAL (Invalid argument)
->> write(2, ".", 1.)                        = 1
->>
->> This thing has only a serial console:
->>
->> # cat /proc/consoles
->> ttyS0                -W- (EC   a)    4:64
->>
->> setfont does this:
->>
->>         /* we allow ourselves to hang here for ca 5 seconds, xdm may
->> be playing tricks on us. */
->>         while ((loop++ < 20) && (i = ioctl(fd, PIO_FONT, buf)))
->>           {
->>             if (loop <= 1)
->>               fprintf(stderr, "putfont: PIO_FONT trying ...\n");
->>             else
->>               fprintf(stderr, ".");
->>             usleep(250000);
->>           }
->>         fprintf(stderr, "\n");
->>
->> Alexey, would it make sense to remove this loop or to add a way to turn it off?
+>> Hmm, why is the "vm gadget" you run configuring a custom console font
+>> at all? If there is no custom font specified in t he config, systemd
+>> will not run setfont.
 >
-> Ping, everyone?
+> It's not intentionally configuring a custom font, but it might be
+> inheriting Fedora's settings.
+
+Ideally, /etc/vconsole.conf does not even exist in a default setup. It
+is only needed for foreign language keyboard support or more exotic
+font requirements.
+
+>> Or did you mean to have vconsole-setup detect that it should not even
+>> try to run setfont? Not sure how to find that out.
+>>
+>> I don't really see how vconsole-setup could get rid of calling setfont
+>> from systemd, it is needed in many setups.
 >
-> This issue still exists.  AFAICT systemd is relying on a really old
-> tool, that that really old tool (setfont) is sometimes delaying boot
-> by a very large amount.  Can we either fix the tool (Alexey) or stop
-> using it (systemd people)?
+> vconsole-setup could set the font itself instead of using setfont if
+> setfont can't be configured or fixed not to keep retrying for five
+> seconds (!).
 
-Hmm, why is the "vm gadget" you run configuring a custom console font
-at all? If there is no custom font specified in t he config, systemd
-will not run setfont.
+It is a rather complex logic which would need to be duplicated in
+systemd. We so far have avoided it, because the kernel VC font and
+keymaps are so conceptually limited, that it does not really make
+sense to build a modern system on top of it.
 
-Or did you mean to have vconsole-setup detect that it should not even
-try to run setfont? Not sure how to find that out.
+If systemd gets advanvced console support with systemd-consoled,
+we need full unicode support, high-dpi display support, display hotplug,
+..., all things the kernel's vc stuff will never give us. That is why we rely
+on setfont and loadkeys for now.
 
-I don't really see how vconsole-setup could get rid of calling setfont
-from systemd, it is needed in many setups.
+> Ideally, I think that setfont would just stop retrying on failure.
+
+Right, that sounds like a simple and sensible fix.
+
+> Or
+> perhaps all of this could go through udev or some other mechanism that
+> doesn't try to set the font until the device actually exists.  But the
+> console system is weird and may be that's hard.
+
+The devices should be always there, /dev/tty1-15. It looks like the
+driver behind the ttys seems not to accept the font and return EINVAL.
+Not sure if udev could make a difference here.
+
+Do you have an idea why the VM does not accept the custom font? If
+that is something obvious, and we can detect it, we could make
+vconsole-setup check for it. But then again, fixing setfont seems like
+the obvious fix here.
 
 Kay
 
