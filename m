@@ -1,34 +1,26 @@
-Return-Path: <kay@vrfy.org>
+Return-Path: <luto@amacapital.net>
 X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
  sa.local.altlinux.org
 X-Spam-Level: 
-X-Spam-Status: No, score=-0.0 required=5.0 tests=BAYES_00,DKIM_SIGNED,
- DKIM_VALID,DKIM_VALID_AU,DNS_FROM_AHBL_RHSBL,RCVD_IN_DNSWL_LOW,
- RCVD_IN_MSPIKE_H3,RCVD_IN_MSPIKE_WL,SPF_PASS autolearn=no autolearn_force=no
- version=3.4.0
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vrfy.org; s=google;
- h=mime-version:in-reply-to:references:from:date:message-id:subject:to
- :cc:content-type;
- bh=W3tFZTXXevBdUoOORaNSU0PIjXVT9Pabw+T4znxgNc0=;
- b=e9COtD+/3GiArCUNd8z2gny8ZkVDhoBKBNN785bWYI4bDKFV6LWhUMhzrPJ4ZrBKzl
- fHj/b+/n/hlZsGJTH0Gm4jXnlbFT8ARXt/KrmEyYgdcjbpkWg3NfQ0wCkzBGpaiARXpo
- UXH0OjZgvrs0H/QJDgTfR3MxYtHzkMMjWHnbE=
+X-Spam-Status: No, score=0.1 required=5.0 tests=BAYES_00, DNS_FROM_AHBL_RHSBL, 
+ RCVD_IN_DNSWL_LOW, RCVD_IN_MSPIKE_H3, RCVD_IN_MSPIKE_WL,
+ SPF_PASS autolearn=no autolearn_force=no version=3.4.0
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20130820;
  h=x-gm-message-state:mime-version:in-reply-to:references:from:date
  :message-id:subject:to:cc:content-type;
- bh=W3tFZTXXevBdUoOORaNSU0PIjXVT9Pabw+T4znxgNc0=;
- b=UrRtbdDaos/b6YFvI5VJxu/en+SoIocGMwl+AN8+WUoEeHkiirAvyrnRGf7F9lCstU
- /KsQSzr2tDTI6BaRJOkOVtYEH/A9SUFqByKpjffuD+CbrRyaPsTtoj2bOVVPfAgN5XLY
- hkIkFSbaBzw9+y4lmEsvZg6q2o5uMLCDeuOcFJP8GEIV2re9E3zHYWXrZ8IufCn7B6vy
- 7wCd2FlpVpgz1vnYsZ6HV6Ec7wvJs+aVOXlge1OqVpT9H//9sUoCyzMMPAU8sWelq/42
- mAyzixwRdlmgho6jrwBYQc1Zk87Kg0s6qwSJdM5FlIkXM2dTh11h2z7kgfa3w4wwLREE
- x33A==
-X-Gm-Message-State: ALoCoQkfbBaXR/Kb2gEwTZOcV4WVFLL9UuuPalk2t8kyUQQTE0V6gUPYUJHPfAronPoeMHYnQgxq
-X-Received: by 10.50.43.130 with SMTP id w2mr15339154igl.30.1427924897320;
- Wed, 01 Apr 2015 14:48:17 -0700 (PDT)
+ bh=hZyiYx9t28Za2qme9Bq9k/aRzfGgQ+HPy2GMIKI9fnE=;
+ b=APnAGT8U4xlaAmnhEw8c8rLBpXumaWyD1TWtTR1Jz3Vi4OrwtLyPcu7t8FRazxptVu
+ dj5HHFkNWYXDWGSU1fIHziQvDKspuSt9Yzw2RtaKwgMgEm38FgJeqdpvqHwgMPyl36Jk
+ IQsdORAqSBrHBjfCaWta8MbNWVbGWdHCbCo2ROb1PcyNXbcJAs3vMwmD920Ku8chv3ZE
+ Agpa0yn7acRJM/baOcDQ+XnFyvNBZ6I8PPWzBRAAILabr6Ff5alWUdSVCCaUxFxViWNF
+ aQlUC/H2HYtZzYBGlnMMe7idjKcAENUGH1OYW2WyfAZb8deX8YCacaN2nVlJsglX284Y
+ E63g==
+X-Gm-Message-State: ALoCoQlikAWU/J1ZY7YYlWhPshO4tUQljsc/dshWkjUeUPEQYBjeg7efwepWFdU7PbMjEBxJXxx5
+X-Received: by 10.112.162.232 with SMTP id yd8mr10982641lbb.41.1427924355566; 
+ Wed, 01 Apr 2015 14:39:15 -0700 (PDT)
 MIME-Version: 1.0
-In-Reply-To: <CALCETrVZUS8OCfmAH_ZiZXZm7rMPY7ve7E2t_n__mE5MCiv0+g@mail.gmail.com>
+In-Reply-To: <CAPXgP12nLEijL31vNgzGxzf0SjwnOA2pP+p7_+QpopHfxHoRDw@mail.gmail.com>
 References: <CALCETrUGg9=3wxCY+5PM3r2PJ0ozNAC_9nKyDuDF9tdp6DWbuQ@mail.gmail.com>
  <20150123021329.GF2702@gardel-login>
  <CALCETrXw3THgwcGUJxp8UFAAFshSDxvD22jWoBQs9gmRkJkp_Q@mail.gmail.com>
@@ -40,13 +32,12 @@ References: <CALCETrUGg9=3wxCY+5PM3r2PJ0ozNAC_9nKyDuDF9tdp6DWbuQ@mail.gmail.com>
  <CAPXgP12L7U2yVtXXyy-2vVniQBsdAGczKCs6xD3MB__su8_tkg@mail.gmail.com>
  <CALCETrU5Cz_1ucQuERwWSQyF-nFnM65Sk80G+LTRbWzO04tSZg@mail.gmail.com>
  <CAPXgP12nLEijL31vNgzGxzf0SjwnOA2pP+p7_+QpopHfxHoRDw@mail.gmail.com>
- <CALCETrVZUS8OCfmAH_ZiZXZm7rMPY7ve7E2t_n__mE5MCiv0+g@mail.gmail.com>
-From: Kay Sievers <kay@vrfy.org>
-Date: Wed, 1 Apr 2015 23:47:56 +0200
-Message-ID: <CAPXgP126ArYuCF6QZ+mMSOAhAhiMeG4vXup1+qBg48qD1ZMtGQ@mail.gmail.com>
-To: Andy Lutomirski <luto@amacapital.net>
+From: Andy Lutomirski <luto@amacapital.net>
+Date: Wed, 1 Apr 2015 14:38:55 -0700
+Message-ID: <CALCETrVZUS8OCfmAH_ZiZXZm7rMPY7ve7E2t_n__mE5MCiv0+g@mail.gmail.com>
+To: Kay Sievers <kay@vrfy.org>
 Content-Type: text/plain; charset=UTF-8
-X-Mailman-Approved-At: Thu, 02 Apr 2015 00:48:59 +0300
+X-Mailman-Approved-At: Thu, 02 Apr 2015 00:49:07 +0300
 Cc: systemd Mailing List <systemd-devel@lists.freedesktop.org>,
  Lennart Poettering <lennart@poettering.net>, kbd@lists.altlinux.org
 Subject: Re: [kbd] [systemd-devel] systemd-vconsole-setup fails very slowly
@@ -62,52 +53,86 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
  <mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Wed, 01 Apr 2015 21:48:20 -0000
+X-List-Received-Date: Wed, 01 Apr 2015 21:39:17 -0000
 
-On Wed, Apr 1, 2015 at 11:38 PM, Andy Lutomirski <luto@amacapital.net> wrote:
-> On Wed, Apr 1, 2015 at 2:36 PM, Kay Sievers <kay@vrfy.org> wrote:
-
->> They should only get created when something accesses the corresponding
->> tty. deallocvt(1) can kill unused ones and the device nodes should
->> disappear.
+On Wed, Apr 1, 2015 at 2:36 PM, Kay Sievers <kay@vrfy.org> wrote:
+> On Wed, Apr 1, 2015 at 11:19 PM, Andy Lutomirski <luto@amacapital.net> wrote:
+>> On Wed, Apr 1, 2015 at 1:53 PM, Kay Sievers <kay@vrfy.org> wrote:
+>>> On Wed, Apr 1, 2015 at 10:45 PM, Andy Lutomirski <luto@amacapital.net> wrote:
+>>>> On Apr 1, 2015 12:56 PM, "Kay Sievers" <kay@vrfy.org> wrote:
+>>>
+>>>>> Do you have an idea why the VM does not accept the custom font? If
+>>>>> that is something obvious, and we can detect it, we could make
+>>>>> vconsole-setup check for it. But then again, fixing setfont seems like
+>>>>> the obvious fix here.
+>>>>
+>>>> I assume it's because the VM has no graphical console at all.
+>>>
+>>> We check the existence of the corresponding /dev/vcs%i, to check if
+>>> the tty is allocated where we want to apply the font to. Do these
+>>> devices exist on the running machine?
 >>
->
-> deallocvt doesn't seem to kill those device nodes for me.
-
-Seems to work here:
-
-# ls -l /dev/vcs[6789]
-crw-rw---- 1 root tty 7, 6 Apr  1 22:21 /dev/vcs6
-# cat /dev/tty7
-^C
-# cat /dev/tty9
-^C
-# ls -l /dev/vcs[6789]
-crw-rw---- 1 root tty 7, 6 Apr  1 22:21 /dev/vcs6
-crw-rw---- 1 root tty 7, 7 Apr  1 23:42 /dev/vcs7
-crw-rw---- 1 root tty 7, 9 Apr  1 23:42 /dev/vcs9
-# deallocvt 7
-# ls -l /dev/vcs[6789]
-crw-rw---- 1 root tty 7, 6 Apr  1 22:21 /dev/vcs6
-crw-rw---- 1 root tty 7, 9 Apr  1 23:42 /dev/vcs9
-# deallocvt 9
-# ls -l /dev/vcs[6789]
-crw-rw---- 1 root tty 7, 6 Apr  1 22:21 /dev/vcs6
-
->>> The offending qemu command line args appear to be -vga none -display
->>> none.  I assume I have "CGA" because it's the fallback case in
->>> vgacon.c if nothing matches.
+>> Yes:
 >>
->> Hehe, blast from the past. :) If you give kvm a VGA device, it all works fine?
+>> # ls /dev/vcs*
+>> /dev/vcs   /dev/vcs2  /dev/vcs4  /dev/vcsa1  /dev/vcsa3
+>> /dev/vcs1  /dev/vcs3  /dev/vcsa  /dev/vcsa2  /dev/vcsa4
+>>
+>> Looking at the code, the vc_screen.c code seems to create those
+>> devices unconditionally.
 >
-> I just tried it.  setfont succeeds, and the VGA device matches
-> /dev/vcs's contents.
+> They should only get created when something accesses the corresponding
+> tty. deallocvt(1) can kill unused ones and the device nodes should
+> disappear.
+>
 
-Ah, nice.
+deallocvt doesn't seem to kill those device nodes for me.
 
-If we figure out some dummy font-related call to check if the kernel
-supports font handling at all, we could just add that to
-vconsole-setup, I guess.
+>>> And what does this say?
+>>>   grep . /sys/class/tty/tty0/active /sys/class/tty/console/active
+>>
+>> # grep . /sys/class/tty/tty0/active /sys/class/tty/console/active
+>> /sys/class/tty/tty0/active:tty1
+>> /sys/class/tty/console/active:ttyS0
+>>
+>> vcs1 has, roughly:
+>>
+>> early console in decompress_kernel
+>> Decompressing Linux... Parsing ELF... done.
+>> Booting the kernel.
+>>
+>> Now I'm wondering how that buffer came to be.
+>>
+>> In any event, some tracing of the code suggests that I have
+>> vga_video_type == VIDEO_TYPE_CGA, and that fails "if (vga_video_type <
+>> VIDEO_TYPE_EGAM)" in vgacon_font_set.
+>>
+>> Indeed, /proc/ioports has:
+>>
+>>   03d4-03d5 : cga
+>>
+>> and dmesg says:
+>>
+>> [    0.000000] Console: colour *CGA 80x25
+>>
+>> I don't see this information in sysfs anywhere.  Perhaps checking for
+>> an active console and detecting -EINVAL from vgacon_font_get would
+>> work.
+>
+> Hmm, yeah, maybe we could try one of the font-related ioctls to find
+> out if the driver supports that before we spawn setfont.
+>
+>> /proc/fb is empty on this VM, so maybe that would help.  Grr, this
+>> stuff is really old and crufty.
+>>
+>> The offending qemu command line args appear to be -vga none -display
+>> none.  I assume I have "CGA" because it's the fallback case in
+>> vgacon.c if nothing matches.
+>
+> Hehe, blast from the past. :) If you give kvm a VGA device, it all works fine?
 
-Kay
+I just tried it.  setfont succeeds, and the VGA device matches
+/dev/vcs's contents.
+
+--Andy
 
