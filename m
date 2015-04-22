@@ -5,16 +5,16 @@ X-Spam-Level:
 X-Spam-Status: No, score=-0.5 required=5.0 tests=BAYES_00, DNS_FROM_AHBL_RHSBL,
  RCVD_IN_DNSWL_LOW,RCVD_IN_MSPIKE_H3,RCVD_IN_MSPIKE_WL,RP_MATCHES_RCVD,
  SPF_PASS autolearn=no autolearn_force=no version=3.4.0
-Date: Wed, 22 Apr 2015 21:06:30 +0200
+Date: Wed, 22 Apr 2015 21:06:40 +0200
 From: Felix Janda <felix.janda@posteo.de>
 To: kbd@lists.altlinux.org
-Message-ID: <20150422190630.GC3170@euler>
+Message-ID: <20150422190640.GD3170@euler>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 User-Agent: Mutt/1.5.23 (2014-03-12)
 X-Mailman-Approved-At: Thu, 23 Apr 2015 13:19:25 +0300
-Subject: [kbd] [PATCH 3/5] setvtrgb: simplify loop
+Subject: [kbd] [PATCH 4/5] setvtrgb: inline set_colormap
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
 Precedence: list
@@ -27,35 +27,81 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
  <mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Wed, 22 Apr 2015 19:06:34 -0000
+X-List-Received-Date: Wed, 22 Apr 2015 19:06:45 -0000
 
 ---
- src/setvtrgb.c | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+ src/setvtrgb.c | 34 ++++++++++++++--------------------
+ 1 file changed, 14 insertions(+), 20 deletions(-)
 
 diff --git a/src/setvtrgb.c b/src/setvtrgb.c
-index b398615..94501ef 100644
+index 94501ef..3fa03a7 100644
 --- a/src/setvtrgb.c
 +++ b/src/setvtrgb.c
-@@ -72,9 +72,7 @@ parse_file(FILE *fd, const char *filename)
- 	unsigned int rows, cols, val;
+@@ -54,18 +54,6 @@ usage(int code)
+ }
  
- 	for (rows = 0; rows < 3; rows++) {
--		cols = 0;
+ static void
+-set_colormap(unsigned char *colormap)
+-{
+-	int fd = getfd(NULL);
 -
--		while (cols < 16) {
-+		for (cols = 0; cols < 16; cols++) {
- 			if ((c = fscanf(fd, "%u", &val)) != 1) {
- 				if (c == EOF)
- 					error(EXIT_FAILURE, errno, "fscanf");
-@@ -88,7 +86,6 @@ parse_file(FILE *fd, const char *filename)
- 			if (cols < 15 && fgetc(fd) != ',')
- 				error(EXIT_FAILURE, 0, _("Error: %s: Insufficient number of fields in line %u."),
- 				      filename, rows + 1);
--			cols++;
- 		}
+-	/* Apply the color map to the tty via ioctl */
+-	if (ioctl(fd, PIO_CMAP, colormap) == -1)
+-		error(EXIT_FAILURE, errno, "ioctl");
+-
+-	close(fd);
+-}
+-
+-static void
+ parse_file(FILE *fd, const char *filename)
+ {
+ 	int c;
+@@ -100,9 +88,10 @@ parse_file(FILE *fd, const char *filename)
  
- 		if ((c = fgetc(fd)) == EOF)
+ int
+ main(int argc, char **argv) {
+-	int c;
++	int c, fd;
+ 	const char *file;
+-	FILE *fd;
++	unsigned char *colormap = cmap;
++	FILE *f;
+ 
+ 	set_progname(argv[0]);
+ 
+@@ -127,21 +116,26 @@ main(int argc, char **argv) {
+ 	file = argv[optind];
+ 
+ 	if (!strcmp(file, "vga")) {
+-		set_colormap(vga_colors);
+-		return EXIT_SUCCESS;
++		colormap = vga_colors;
+ 
+ 	} else if (!strcmp(file, "-")) {
+ 		parse_file(stdin, "stdin");
+ 
+ 	} else {
+-		if ((fd = fopen(file, "r")) == NULL)
++		if ((f = fopen(file, "r")) == NULL)
+ 			error(EXIT_FAILURE, errno, "fopen");
+ 
+-		parse_file(fd, file);
+-		fclose(fd);
++		parse_file(f, file);
++		fclose(f);
+ 	}
+ 
+-	set_colormap(cmap);
++	fd = getfd(NULL);
++
++	/* Apply the color map to the tty via ioctl */
++	if (ioctl(fd, PIO_CMAP, colormap) == -1)
++		error(EXIT_FAILURE, errno, "ioctl");
++
++	close(fd);
+ 
+ 	return EXIT_SUCCESS;
+ }
 -- 
 2.0.5
 
