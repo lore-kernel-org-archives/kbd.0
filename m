@@ -5,16 +5,17 @@ X-Spam-Level: **
 X-Spam-Status: No, score=2.4 required=5.0 tests=BAYES_00, DKIM_ADSP_CUSTOM_MED,
  DNS_FROM_AHBL_RHSBL,FREEMAIL_FROM,NML_ADSP_CUSTOM_MED,SPF_SOFTFAIL
  autolearn=no autolearn_force=no version=3.4.0
-Message-ID: <5547BCB9.3030200@gmail.com>
-Date: Mon, 04 May 2015 21:38:49 +0300
+Message-ID: <5547FC63.5090205@gmail.com>
+Date: Tue, 05 May 2015 02:10:27 +0300
 From: Alexey Gladkov <gladkov.alexey@gmail.com>
 User-Agent: Mozilla/5.0 (X11; Linux x86_64;
  rv:31.0) Gecko/20100101 Thunderbird/31.3.0
 MIME-Version: 1.0
 To: Felix Janda <felix.janda@posteo.de>
 References: <20150422190649.GE3170@euler> <554004DA.3060108@gmail.com>
- <20150429181152.GC1364@euler>
-In-Reply-To: <20150429181152.GC1364@euler>
+ <20150429181152.GC1364@euler> <5547BCB9.3030200@gmail.com>
+ <20150504195148.GA3967@euler>
+In-Reply-To: <20150504195148.GA3967@euler>
 OpenPGP: id=4CFFD434;
  url=http://pgp.mit.edu:11371/pks/lookup?op=vindex&fingerprint=on&search=0xA45ABA544CFFD434
 Content-Type: text/plain; charset=utf-8
@@ -33,16 +34,23 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
  <mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Mon, 04 May 2015 18:38:07 -0000
+X-List-Received-Date: Mon, 04 May 2015 23:09:45 -0000
 
-29.04.2015 21:11, Felix Janda пишет:
-> For example init_vt() in vlock/vt.c
-> or main() in kbdinfo.c mix fprintf(stderr) and error(). It seems to me
-> that error was mainly used as a convenient shorthand for
-> fprint(stderr) && exit(). (Having a shorthand makes sense.)
+04.05.2015 22:51, Felix Janda пишет:
+> Спасибо, looks like much more consistent and also more informative
+> error reporting.
 
-I did my homework and reduce the calls of perror and fprint(stderr) &&
-exit(). Other calls in the parts that I will replace soon.
+:))))
+
+> Now that there is also kbd_warning(), it is no longer necessary to let
+> kbd_error() treat 0 specially and it can get an __attribute__(noreturn).
+> See attached patch.
+
+Good catch!
+
+I prefer to save compatibility with the error() function. It costs
+nothing, but it does not require to keep in mind the difference
+between two implementations.
 
 -- 
 Rgrds, legion
