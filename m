@@ -1,22 +1,21 @@
-Return-Path: <gladkov.alexey@gmail.com>
+Return-Path: <felix.janda@posteo.de>
 X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
  sa.local.altlinux.org
 X-Spam-Level: 
-X-Spam-Status: No, score=0.7 required=5.0 tests=BAYES_00, DKIM_ADSP_CUSTOM_MED,
- DNS_FROM_AHBL_RHSBL,FREEMAIL_FROM,NML_ADSP_CUSTOM_MED,SPF_SOFTFAIL
- autolearn=no autolearn_force=no version=3.4.0
-Message-ID: <557C8454.9030509@gmail.com>
-Date: Sat, 13 Jun 2015 22:28:20 +0300
-From: Alexey Gladkov <gladkov.alexey@gmail.com>
-User-Agent: Mozilla/5.0 (X11; Linux x86_64;
- rv:31.0) Gecko/20100101 Thunderbird/31.3.0
+X-Spam-Status: No, score=-2.2 required=5.0 tests=BAYES_00, DNS_FROM_AHBL_RHSBL,
+ RCVD_IN_DNSWL_LOW,RP_MATCHES_RCVD,SPF_PASS autolearn=ham autolearn_force=no
+ version=3.4.0
+Date: Sun, 14 Jun 2015 10:40:32 +0200
+From: Felix Janda <felix.janda@posteo.de>
+To: Linux console tools development discussion <kbd@lists.altlinux.org>
+Message-ID: <20150614084031.GA22173@euler>
+References: <557C8454.9030509@gmail.com>
 MIME-Version: 1.0
-To: kbd@lists.altlinux.org
-OpenPGP: id=4CFFD434;
- url=http://pgp.mit.edu:11371/pks/lookup?op=vindex&fingerprint=on&search=0xA45ABA544CFFD434
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 7bit
-Subject: [kbd] kbd plans
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <557C8454.9030509@gmail.com>
+User-Agent: Mutt/1.5.23 (2014-03-12)
+Subject: Re: [kbd] kbd plans
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
 Precedence: list
@@ -29,14 +28,21 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
  <mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Sat, 13 Jun 2015 19:28:10 -0000
+X-List-Received-Date: Sun, 14 Jun 2015 08:41:00 -0000
 
-Greetings!
+Alexey Gladkov wrote:
+> Greetings!
+> 
+> I'll make a new release next week (20 Jun 2015).
 
-I'll make a new release next week (20 Jun 2015). So, if you have any
-patches please send them this week.
+Thanks!
 
--- 
-Rgrds, legion
+> So, if you have any patches please send them this week.
 
+Consider adding the keymap from
+
+http://lists.altlinux.org/pipermail/kbd/2015-May/000542.html
+
+
+Felix
 
