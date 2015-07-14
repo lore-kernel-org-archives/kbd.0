@@ -1,20 +1,16 @@
-Return-Path: <gladkov.alexey@gmail.com>
+Return-Path: <vapier@gentoo.org>
 X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
  sa.local.altlinux.org
 X-Spam-Level: 
-X-Spam-Status: No, score=0.7 required=5.0 tests=BAYES_00, DKIM_ADSP_CUSTOM_MED,
- DNS_FROM_AHBL_RHSBL,FREEMAIL_FROM,NML_ADSP_CUSTOM_MED,SPF_SOFTFAIL
- autolearn=no autolearn_force=no version=3.4.0
-From: Alexey Gladkov <gladkov.alexey@gmail.com>
-To: Linux console tools development discussion <kbd@lists.altlinux.org>
-Message-ID: <55A43FD7.2060709@gmail.com>
-Date: Tue, 14 Jul 2015 01:46:47 +0300
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
- Thunderbird/38.0.1
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
-Subject: [kbd] [ANNOUNCE] kbd-2.0.3 (stable)
+X-Spam-Status: No, score=-4.7 required=5.0 tests=BAYES_00, DNS_FROM_AHBL_RHSBL,
+ RCVD_IN_DNSWL_HI,RP_MATCHES_RCVD,SPF_PASS,URIBL_BLACK autolearn=ham
+ autolearn_force=no version=3.4.0
+From: Mike Frysinger <vapier@gentoo.org>
+To: kbd@lists.altlinux.org
+Date: Mon, 13 Jul 2015 23:38:41 -0400
+Message-Id: <1436845121-19437-1-git-send-email-vapier@gentoo.org>
+X-Mailer: git-send-email 2.4.4
+Subject: [kbd] [PATCH] add configure flag to disable tests
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
 Precedence: list
@@ -27,75 +23,65 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
  <mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Mon, 13 Jul 2015 22:46:35 -0000
+X-List-Received-Date: Tue, 14 Jul 2015 03:38:52 -0000
 
-kbd 2.0.3 Release Notes
-==========================
+The tests require the check package to be installed.  There is a configure
+test for this package (which is good), but it's unconditional (which is
+bad) as it means you can't even build & install kbd w/out the check
+package being installed.
 
-The kbd-2.0.3 is available at
+URL: https://bugs.gentoo.org/485116
+Reported-by: Arfrever Frehtes Taifersar Arahesis <arfrever.fta@gmail.com>
+---
+ Makefile.am  |  5 ++++-
+ configure.ac | 17 +++++++++++++++--
+ 2 files changed, 19 insertions(+), 3 deletions(-)
 
-ftp://ftp.altlinux.org/pub/people/legion/kbd/
-ftp://ftp.kernel.org/pub/linux/utils/kbd/
-
-Git repository
---------------
-
-git://git.altlinux.org/people/legion/packages/kbd.git
-git://git.kernel.org/pub/scm/linux/kernel/git/legion/kbd.git
-https://github.com/legionus/kbd.git
-
-Feedback and bug reports, as always, are welcomed.
-
-Changelog
----------
-
-Alexey Gladkov (15):
-      Add sun fonts
-      fr-bepo.map: Add missing keycode definitions
-      dvorak-es.map: Fix include
-      loadkeys: Add option to search and parse keymap
-      Revert part of 1.12-9-gc6af796
-      Replace error() by kbd_error()
-      Fix kbd_error
-      Reduce perror usage
-      Update README
-      Add Latin American Dvorak keymap
-      Close descriptor after use
-      Fix memory leak
-      Update pot
-      po: Update translations (from translationproject.org)
-      v2.0.3
-
-Dmitry V. Levin (2):
-      vlock: move some code around
-      vlock: handle disappearing ttys gracefully
-
-Felix Janda (10):
-      src/kbdrate: iconv from iso-8859-2 to utf8
-      libkeymap: include <sys/types.h> for u_short
-      kbdrate.c, openvt.c: include <fcntl.h> for open()
-      openvt.c: include <limits.h> for NAME_MAX
-      <sys/io.h> is already enough to get ioperm()
-      setvtrgb: Don't gratuitously use malloc
-      setvtrgb: simplify loop
-      setvtrgb: inline set_colormap
-      kbd_error(0,...) -> kbd_warning(), so that kbd_error can be reverted to previous version
-      Remove dependency on <linux/types.h> by writing out u_char and u_short
-
-Marko Myllynen (2):
-      README.eurlatgr: describe differences with other often used fonts
-      Add README.eurlatgr.mappings
-
-Merlin Dou (1):
-      Add dvorak-programmer keymap
-
-Vinícius dos Santos Oliveira (1):
-      br-abnt2: added support for AltGr + Q and AltGr + W key combinations.
-
-Álvar Ibeas (1):
-      keymaps.5: Fix markup
-
+diff --git a/Makefile.am b/Makefile.am
+index 89c7e83..f855110 100644
+--- a/Makefile.am
++++ b/Makefile.am
+@@ -8,7 +8,10 @@ EXTRA_DIST = \
+ 	CREDITS \
+ 	contrib docs rc
+ 
+-SUBDIRS = src data po tests docs
++SUBDIRS = src data po docs
++if BUILD_TESTS
++SUBDIRS += tests
++endif
+ 
+ kbd-$(VERSION).tar.xz:
+ 	make distcheck
+diff --git a/configure.ac b/configure.ac
+index d0b462b..f659758 100644
+--- a/configure.ac
++++ b/configure.ac
+@@ -10,8 +10,21 @@ AC_CONFIG_MACRO_DIR([m4])
+ AM_INIT_AUTOMAKE([1.9 -Wall color-tests dist-xz])
+ AC_CONFIG_SRCDIR([src/loadkeys.c])
+ AC_CONFIG_HEADERS(config.h)
+-
+-PKG_CHECK_MODULES([CHECK], [check >= 0.9.4])
++PKG_PROG_PKG_CONFIG
++
++AC_ARG_ENABLE(tests,
++	[AS_HELP_STRING([--disable-tests], [do not build tests])],
++	[build_tests=$enableval], [build_tests=auto])
++if test "$build_tests" != "no"; then
++	PKG_CHECK_MODULES([CHECK], [check >= 0.9.4],
++		[build_tests="yes"], [
++			if test "$build_tests" = "yes"; then
++				AC_MSG_ERROR([tests requested, but check package is missing])
++			fi
++			build_tests="no"
++		])
++fi
++AM_CONDITIONAL(BUILD_TESTS, test "$build_tests" != "no")
+ 
+ m4_ifndef([AM_SILENT_RULES], [m4_define([AM_SILENT_RULES],[])])
+ AM_SILENT_RULES([yes])
 -- 
-Rgrds, legion
+2.4.4
 
 
