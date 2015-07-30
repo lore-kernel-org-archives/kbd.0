@@ -1,22 +1,35 @@
-Return-Path: <gladkov.alexey@gmail.com>
+Return-Path: <tobereplaced@gmail.com>
 X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
  sa.local.altlinux.org
 X-Spam-Level: 
-X-Spam-Status: No, score=0.7 required=5.0 tests=BAYES_00, DKIM_ADSP_CUSTOM_MED,
- DNS_FROM_AHBL_RHSBL,FREEMAIL_FROM,NML_ADSP_CUSTOM_MED,SPF_SOFTFAIL
- autolearn=no autolearn_force=no version=3.4.0
+X-Spam-Status: No, score=-1.7 required=5.0 tests=BAYES_00,DKIM_SIGNED,
+ DKIM_VALID, DKIM_VALID_AU, DNS_FROM_AHBL_RHSBL, FREEMAIL_FROM,
+ RCVD_IN_DNSWL_LOW, 
+ RCVD_IN_MSPIKE_H3,RCVD_IN_MSPIKE_WL,SPF_PASS autolearn=no autolearn_force=no
+ version=3.4.0
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+ h=from:message-id:subject:to:date:content-type:mime-version
+ :content-transfer-encoding;
+ bh=gd6DsYPP3m4Yjy44zrF45HPDG8bs+cZcwNR6mRp23NA=;
+ b=1FbjdJXj00QlDxtIcCL707dqAfFxh1kebHwqYvvOrszNhLB6khrYHK0woX0u0NugPe
+ PtuRcPYGciJqS71sxBz0f9gWbnQ84jaJSV6cUikbuxEdfdxXTNknfY3LWXRkyKW+Zb7X
+ dzCkaPg7hbf6+Ubuy0LSa66rxRespy+n3XlI98ZwbrEMoeVzfNhEZZd7SANf8+L6nwzm
+ mmbmo93n6zRSQUMm5v40YZqux//UO349qOwfNgwbpev7l2nzBrzyKZJFMkfUQe07kJsG
+ 0SuBq+RnENOah1gKZaxprC5YnUlFtZq7fO4vuDj+kR1rlDLjYAVX/GeIoPNSnB+YXOZa
+ AnNA==
+X-Received: by 10.50.124.1 with SMTP id me1mr1324492igb.83.1438225788574;
+ Wed, 29 Jul 2015 20:09:48 -0700 (PDT)
+From: ToBeReplaced <tobereplaced@gmail.com>
+X-Google-Original-From: ToBeReplaced <ToBeReplaced@gmail.com>
+Message-ID: <1438225782.2870.2.camel@gmail.com>
 To: kbd@lists.altlinux.org
-References: <1436845121-19437-1-git-send-email-vapier@gentoo.org>
-From: Alexey Gladkov <gladkov.alexey@gmail.com>
-Message-ID: <55ACEF59.40003@gmail.com>
-Date: Mon, 20 Jul 2015 15:53:45 +0300
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101
- Thunderbird/38.0.1
-MIME-Version: 1.0
-In-Reply-To: <1436845121-19437-1-git-send-email-vapier@gentoo.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
-Subject: Re: [kbd] [PATCH] add configure flag to disable tests
+Date: Wed, 29 Jul 2015 21:09:42 -0600
+Content-Type: text/plain; charset="UTF-8"
+X-Mailer: Evolution 3.16.4 (3.16.4-2.fc22) 
+Mime-Version: 1.0
+Content-Transfer-Encoding: 7bit
+X-Mailman-Approved-At: Thu, 30 Jul 2015 14:14:36 +0300
+Subject: [kbd] Return code of openvt command
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
 Precedence: list
@@ -29,20 +42,15 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
  <mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Mon, 20 Jul 2015 12:53:18 -0000
+X-List-Received-Date: Thu, 30 Jul 2015 03:09:54 -0000
 
-14.07.2015 06:38, Mike Frysinger пишет:
-> The tests require the check package to be installed.  There is a configure
-> test for this package (which is good), but it's unconditional (which is
-> bad) as it means you can't even build & install kbd w/out the check
-> package being installed.
-> 
-> URL: https://bugs.gentoo.org/485116
-> Reported-by: Arfrever Frehtes Taifersar Arahesis <arfrever.fta@gmail.com>
+On openvt from kbd 2.0.2, `openvt -c 1 -fw /bin/false` exits with
+return code 0 instead of 1.
 
-Applied.
+There's a bug report from 2003 and a claim that it was resolved as of
+kbd 1.14.1: https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=190386
 
--- 
-Rgrds, legion
+I'm not sure if this is a bug or desired behavior. 
 
+How can I get the return code of the command passed to openvt?
 
