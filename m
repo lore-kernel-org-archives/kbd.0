@@ -1,31 +1,19 @@
-Return-Path: <zarniwhoop@ntlworld.com>
+Return-Path: <felix.janda@posteo.de>
 X-Spam-Checker-Version: SpamAssassin 3.4.0 (2014-02-07) on
  sa.local.altlinux.org
 X-Spam-Level: 
-X-Spam-Status: No, score=-1.6 required=5.0 tests=BAYES_00, DNS_FROM_AHBL_RHSBL,
- RCVD_IN_DNSWL_LOW,RCVD_IN_MSPIKE_H2,SPF_PASS autolearn=no autolearn_force=no
+X-Spam-Status: No, score=-2.2 required=5.0 tests=BAYES_00, DNS_FROM_AHBL_RHSBL,
+ RCVD_IN_DNSWL_LOW,RP_MATCHES_RCVD,SPF_PASS autolearn=ham autolearn_force=no
  version=3.4.0
-X-Originating-IP: [81.106.150.188]
-X-Spam: 0
-X-Authority: v=2.1 cv=JuUM15MC c=1 sm=1 tr=0 a=DGj713NdaxKrsjjgQne7PA==:117
- a=DGj713NdaxKrsjjgQne7PA==:17 a=NLZqzBF-AAAA:8 a=yEdEr6MRgwAA:10
- a=IkcTkHD0fZMA:10 a=uRRa74qj2VoA:10 a=vTr9H3xdAAAA:8 a=WCt56ELzAAAA:8
- a=521NDg7DPIbexE8JFLEA:9 a=QEXdDO2ut3YA:10
-Date: Wed, 5 Aug 2015 17:45:23 +0100
-From: Ken Moffat <zarniwhoop@ntlworld.com>
-To: Linux console tools development discussion <kbd@lists.altlinux.org>
-Message-ID: <20150805164523.GB9854@milliways>
-References: <1438726577.3435.7.camel@redhat.com>
+Date: Sun, 9 Aug 2015 10:10:24 +0200
+From: Felix Janda <felix.janda@posteo.de>
+To: kbd@lists.altlinux.org
+Message-ID: <20150809081024.GA623@nyan>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-X-Clacks-Overhead: GNU Terry Pratchett
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <1438726577.3435.7.camel@redhat.com>
 User-Agent: Mutt/1.5.23 (2014-03-12)
-Cc: mfabian@redhat.com
-Subject: Re: [kbd] eurlatgr uses different glyph for ' (single quote) than
- latarcyrheb-sun16
+Subject: [kbd] Rename keymaps to have a unique name
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
 Precedence: list
@@ -38,47 +26,30 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
  <mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Wed, 05 Aug 2015 16:46:16 -0000
+X-List-Received-Date: Sun, 09 Aug 2015 08:13:11 -0000
 
-On Tue, Aug 04, 2015 at 03:16:17PM -0700, Adam Williamson wrote:
-> Hi, folks. Per 
-> https://fedoraproject.org/wiki/Changes/NewDefaultConsoleFont -
-> "eurlatgr is based on latarcyrheb-sun16 so the typeface does not
-> change" - it sounds like eurlatgr is intended to have the same
-> appearance as latarcyrheb-sun16 for characters they share in common,
-> but in fact there seems to be at least one noticeable difference: the
-> single quote character ('). In eurlatgr it's a straight, vertical line;
-> in latarcyrheb-sun16 (and the qemu firmware font, for whatever that's
-> worth...) it's a curl, like a comma.
-> 
-> It's easy to see this: just type a ' in a console and flip between
-> eurlatgr and latarcyrheb-sun16 .
-> 
-> I noticed this because we've been implementing some Fedora tests using
-> openQA, SUSE's screenshot-match-based automated test framework, and one
-> of the tests we use matches against a string with a ' in it on a
-> console. For $BORING_REASONS the font used wound up being eurlatgr in
-> some tests I was running and the qemu console font in others, so the
-> match failed sometimes.
-> 
-> Thanks!
-> -- 
-> Adam Williamson
-> Fedora QA Community Monkey
-> IRC: adamw | Twitter: AdamW_Fedora | XMPP: adamw AT happyassassin . net
-> http://www.happyassassin.net
-> 
-For fedora testing, this is undoubtedly an issue.  But for the kbd
-list I cannot see that this has any relevance - a font designer is
-free to change any, or all, the glyphs.  My LatGrkCyr-12x22 is based
-on iso1-12x22, derived from the kernel's sun12x22, but most of the
-glyphs are altered (in that case I needed more rows for diacriticals
-so that I could recognise them).
+Hello,
 
-Good luck with fixing your test infrastructure.
+we ship several keymaps with identical names. This might lead to the
+"wrong" keymap being loaded. Therefore at least Fedora[1] and Gentoo[2]
+do the following renames:
 
-ĸen
--- 
-This one goes up to eleven: but only on a clear day, with the wind in
-the right direction.
+mv dvorak/no.map dvorak/no-dvorak.map
+mv fgGIod/trf.map fgGIod/trf-fgGIod.map
+mv olpc/es.map olpc/es-olpc.map
+mv olpc/pt.map olpc/pt-olpc.map
+mv qwerty/cz.map qwerty/cz-qwerty.map
+
+Here, the rename of pt.map is not strictly necessary and has only been
+done for consistency. The others cover all conflicts.
+
+I think we should rename these files but I'm not sure about some of
+the new names. It would be more consistent to name the Norwegian map
+dvorak-no.map. cz-qwerty.map looks good. For the rest it does not seem
+to matter much whether to use a prefix or suffix.
+
+Felix
+
+[1]: https://bugzilla.redhat.com/show_bug.cgi?id=481674
+[2]: https://bugs.gentoo.org/show_bug.cgi?id=293228
 
