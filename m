@@ -5,15 +5,17 @@ X-Spam-Level:
 X-Spam-Status: No, score=-2.2 required=5.0 tests=BAYES_00, DNS_FROM_AHBL_RHSBL,
  RCVD_IN_DNSWL_LOW,RP_MATCHES_RCVD,SPF_PASS autolearn=ham autolearn_force=no
  version=3.4.0
-Date: Sun, 9 Aug 2015 10:10:24 +0200
+Date: Sun, 9 Aug 2015 10:46:02 +0200
 From: Felix Janda <felix.janda@posteo.de>
-To: kbd@lists.altlinux.org
-Message-ID: <20150809081024.GA623@nyan>
+To: Linux console tools development discussion <kbd@lists.altlinux.org>
+Message-ID: <20150809084602.GA13418@nyan>
+References: <1438225782.2870.2.camel@gmail.com> <20150730173355.GA11486@nyan>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
+In-Reply-To: <20150730173355.GA11486@nyan>
 User-Agent: Mutt/1.5.23 (2014-03-12)
-Subject: [kbd] Rename keymaps to have a unique name
+Subject: [kbd] [PATCHv2] openvt -w: Return exit status from child
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
 Precedence: list
@@ -26,30 +28,38 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
  <mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Sun, 09 Aug 2015 08:13:11 -0000
+X-List-Received-Date: Sun, 09 Aug 2015 08:48:47 -0000
 
-Hello,
+Return 128+signum when child exited because of a signal.
+---
+ src/openvt.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-we ship several keymaps with identical names. This might lead to the
-"wrong" keymap being loaded. Therefore at least Fedora[1] and Gentoo[2]
-do the following renames:
+diff --git a/src/openvt.c b/src/openvt.c
+index 1ba8912..4386584 100644
+--- a/src/openvt.c
++++ b/src/openvt.c
+@@ -386,7 +386,6 @@ main(int argc, char *argv[])
+ 	if (do_wait) {
+ 		int retval = 0; /* actual value returned form process */
+ 
+-		wait(NULL);
+ 		waitpid(pid, &retval, 0);
+ 
+ 		if (show) {	/* Switch back... */
+@@ -403,7 +402,10 @@ main(int argc, char *argv[])
+ 
+ 		/* if all our stuff went right, we want to return the exit code of the command we ran
+ 		   super vital for scripting loops etc */
+-		return(retval);
++		if (WIFEXITED(retval))
++			return WEXITSTATUS(retval);
++		else
++			return 128 + WTERMSIG(retval);
+ 	}
+ 
+ 	return EXIT_SUCCESS;
+-- 
+2.4.6
 
-mv dvorak/no.map dvorak/no-dvorak.map
-mv fgGIod/trf.map fgGIod/trf-fgGIod.map
-mv olpc/es.map olpc/es-olpc.map
-mv olpc/pt.map olpc/pt-olpc.map
-mv qwerty/cz.map qwerty/cz-qwerty.map
-
-Here, the rename of pt.map is not strictly necessary and has only been
-done for consistency. The others cover all conflicts.
-
-I think we should rename these files but I'm not sure about some of
-the new names. It would be more consistent to name the Norwegian map
-dvorak-no.map. cz-qwerty.map looks good. For the rest it does not seem
-to matter much whether to use a prefix or suffix.
-
-Felix
-
-[1]: https://bugzilla.redhat.com/show_bug.cgi?id=481674
-[2]: https://bugs.gentoo.org/show_bug.cgi?id=293228
 
