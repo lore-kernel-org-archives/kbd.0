@@ -5,16 +5,18 @@ X-Spam-Level:
 X-Spam-Status: No, score=0.7 required=5.0 tests=BAYES_00, DKIM_ADSP_CUSTOM_MED,
  DNS_FROM_AHBL_RHSBL,FREEMAIL_FROM,NML_ADSP_CUSTOM_MED,SPF_SOFTFAIL
  autolearn=no autolearn_force=no version=3.4.0
-Date: Sat, 2 Apr 2016 18:35:00 +0200
+Date: Sat, 2 Apr 2016 18:36:15 +0200
 From: Alexey Gladkov <gladkov.alexey@gmail.com>
 To: Linux console tools development discussion <kbd@lists.altlinux.org>
-Message-ID: <20160402163500.GB24230@comp-core-i7-2640m-0182e6.brq.redhat.com>
-References: <20160327200032.GA13508@nyan>
+Message-ID: <20160402163615.GC24230@comp-core-i7-2640m-0182e6.brq.redhat.com>
+References: <20160321104152.654b0d38@pc1>
+ <20160327195922.GA13409@nyan>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
-In-Reply-To: <20160327200032.GA13508@nyan>
-Subject: Re: [kbd] [PATCH] tests: Fix typo in dumpkeys-fulltable
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20160327195922.GA13409@nyan>
+Subject: Re: [kbd] Invalid out of bounds memory read when running make check
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
 Precedence: list
@@ -27,25 +29,33 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
  <mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Sat, 02 Apr 2016 16:34:53 -0000
+X-List-Received-Date: Sat, 02 Apr 2016 16:36:08 -0000
 
-On Sun, Mar 27, 2016 at 09:00:32PM +0100, Felix Janda wrote:
+On Sun, Mar 27, 2016 at 08:59:22PM +0100, Felix Janda wrote:
+> Subject: ksyms: Fix out of bounds memory read in codetoksym
+> 
+> Bug detected by Hanno Böck using asan.
 > ---
->  tests/dumpkeys-fulltable.in | 2 +-
+>  src/libkeymap/ksyms.c | 2 +-
 >  1 file changed, 1 insertion(+), 1 deletion(-)
 > 
-> diff --git a/tests/dumpkeys-fulltable.in b/tests/dumpkeys-fulltable.in
-> index 7c856e5..86af9e2 100755
-> --- a/tests/dumpkeys-fulltable.in
-> +++ b/tests/dumpkeys-fulltable.in
-> @@ -33,7 +33,7 @@ check_keymap "$DATADIR"/dumpkeys.qwerty-layout.map DEFAULT FALSE
->  kmap="$DATADIR/dumpkeys.ua-ws.map"
->  line0="$(grep '^#keymaps ' "$kmap")" ||:
->  line0="${line0#\#}"
-> -line1="$(./libkeymap-dumpkeys "$kmap" SEPARATE_LINE FALSE |grep '^keymaps ')" ||:
-> +line1="$(./libkeymap-dumpkeys "$kmap" SEPARATE_LINES FALSE |grep '^keymaps ')" ||:
+> diff --git a/src/libkeymap/ksyms.c b/src/libkeymap/ksyms.c
+> index 22b1336..3d35ead 100644
+> --- a/src/libkeymap/ksyms.c
+> +++ b/src/libkeymap/ksyms.c
+> @@ -197,7 +197,7 @@ codetoksym(struct lk_ctx *ctx, int code) {
+>  		i = ctx->charset;
+>  		while (1) {
+>  			p = (sym *) charsets[i].charnames;
+> -			if (p) {
+> +			if (p && (KVAL(code) >= charsets[i].start)) {
+>  				p += KVAL(code) - charsets[i].start;
+>  
+>  				if (p->name[0])
+> -- 
+> 2.7.3
 
-Ouch! Thank you for your keen eye! Applied.
+Applied, thanks!
 
 -- 
 Rgrds, legion
