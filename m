@@ -1,20 +1,25 @@
-Return-Path: <gladkov.alexey@gmail.com>
+Return-Path: <soltys@ziu.info>
 X-Spam-Checker-Version: SpamAssassin 3.4.1 (2015-04-28) on
  sa.local.altlinux.org
 X-Spam-Level: 
-X-Spam-Status: No, score=-1.0 required=5.0 tests=BAYES_00, DKIM_ADSP_CUSTOM_MED,
- FREEMAIL_FROM,NML_ADSP_CUSTOM_MED autolearn=no autolearn_force=no
- version=3.4.1
-Date: Mon, 30 May 2016 21:59:44 +0200
-From: Alexey Gladkov <gladkov.alexey@gmail.com>
+X-Spam-Status: No, score=-1.9 required=5.0 tests=BAYES_00 autolearn=ham
+ autolearn_force=no version=3.4.1
 To: kbd@lists.altlinux.org
-Message-ID: <20160530195944.GH3049@comp-core-i7-2640m-0182e6>
-References: <574BCE4D.40003@redhat.com>
+From: Michal Soltys <soltys@ziu.info>
+Message-ID: <10c42442-39d5-a138-b2b6-902c70296d89@ziu.info>
+Date: Thu, 16 Jun 2016 03:06:43 +0200
+User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64; rv:45.0) Gecko/20100101
+ Thunderbird/45.0
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <574BCE4D.40003@redhat.com>
-Subject: Re: [kbd] eurlatgr: add Adobe Latin 2 / 3 support
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-MailScanner-ID: 74AD056A51.A263E
+X-MailScanner: Not scanned: please contact your Internet E-Mail Service
+ Provider for details
+X-MailScanner-From: soltys@ziu.info
+X-Mailman-Approved-At: Thu, 16 Jun 2016 12:42:40 +0300
+Subject: [kbd] unicode option for not working correctly since commit:
+	bad17ea03
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
 Precedence: list
@@ -27,24 +32,36 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
  <mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Mon, 30 May 2016 19:58:12 -0000
+X-List-Received-Date: Thu, 16 Jun 2016 01:06:55 -0000
 
-On Mon, May 30, 2016 at 08:23:25AM +0300, Marko Myllynen wrote:
-> Hi,
-> 
-> It was found out that eurlatgr support for Adobe Latin 2 [1] and Adobe
-> Latin 3 is only one glyph away: U+2113 SCRIPT SMALL L. But since we're
-> out of free slots, we have to follow the eurlatgr tradition and remap.
-> 
-> Based on https://en.wikipedia.org/wiki/Litre I think L is better than l.
-> 
-> 1) https://github.com/adobe-type-tools/adobe-latin-charsets
-> 
-> Patch below, please apply.
+Hi,
 
-Applied.
+The last commit (found through biscection) where kbd worked correctly with:
 
--- 
-Rgrds, legion
+loadkeys -u
+
+when the console is set to proper unicode mode was
+
+http://git.kernel.org/cgit/linux/kernel/git/legion/kbd.git/commit/?id=8d37c0e76fdb487845da74bdf0bbce13eebf7596
+
+So for example (assuming LANG is set correctly as well to utf8 locale):
+
+unicode_start LatArCyrHeb-16
+loadkeys -u pl
+
+still behaved fine.
+
+But after two subsequent commits:
+
+1) 
+http://git.kernel.org/cgit/linux/kernel/git/legion/kbd.git/commit/?id=3fdbff332a6ef88a2447584c47a8616dceb19548 
+(kbd doesn't compile as-is in this commit)
+
+2) 
+http://git.kernel.org/cgit/linux/kernel/git/legion/kbd.git/commit/?id=bad17ea033bf571e03b05e1330e81e6238fd61f0 
+(kbd compiles fine here)
+
+loadkeys -u no longer works and despite the console operating in utf-8 
+mode requires console map (in this case -m 8859-2).
 
 
