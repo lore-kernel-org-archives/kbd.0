@@ -6,20 +6,20 @@ X-Spam-Status: No, score=-1.9 required=5.0 tests=BAYES_00 autolearn=ham
  autolearn_force=no version=3.4.1
 To: kbd@lists.altlinux.org
 From: Michal Soltys <soltys@ziu.info>
-Message-ID: <10c42442-39d5-a138-b2b6-902c70296d89@ziu.info>
-Date: Thu, 16 Jun 2016 03:06:43 +0200
+Message-ID: <c64be86c-dc68-d9b2-0f0f-b93303a41f83@ziu.info>
+Date: Thu, 16 Jun 2016 20:35:51 +0200
 User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64; rv:45.0) Gecko/20100101
  Thunderbird/45.0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-MailScanner-ID: 74AD056A51.A263E
+X-MailScanner-ID: A798157CA5.A335A
 X-MailScanner: Not scanned: please contact your Internet E-Mail Service
  Provider for details
 X-MailScanner-From: soltys@ziu.info
-X-Mailman-Approved-At: Thu, 16 Jun 2016 12:42:40 +0300
-Subject: [kbd] unicode option for not working correctly since commit:
-	bad17ea03
+Cc: gladkov.alexey@gmail.com
+Subject: [kbd] loadkey's unicode option (-u) not working correctly since
+ commit bad17ea03
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
 Precedence: list
@@ -32,36 +32,45 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
  <mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Thu, 16 Jun 2016 01:06:55 -0000
+X-List-Received-Date: Thu, 16 Jun 2016 18:35:58 -0000
 
 Hi,
 
-The last commit (found through biscection) where kbd worked correctly with:
+There seems to be an issue since the following commit:
 
-loadkeys -u
+2) 
+http://git.kernel.org/cgit/linux/kernel/git/legion/kbd.git/commit/?id=bad17ea033bf571e03b05e1330e81e6238fd61f0
 
-when the console is set to proper unicode mode was
+(the commit directly preceeding this one doesn't compile)
+
+which causes invocations such as 'loadkeys -u' or 'dumpkeys | loadkeys 
+-u' to not work correctly in utf8 mode (after for example unicode_start).
+
+The last working (and able to compile easily) commit where loadkeys 
+works fine is
 
 http://git.kernel.org/cgit/linux/kernel/git/legion/kbd.git/commit/?id=8d37c0e76fdb487845da74bdf0bbce13eebf7596
 
-So for example (assuming LANG is set correctly as well to utf8 locale):
+For example consider:
 
+export LANG=en_US.utf8
 unicode_start LatArCyrHeb-16
 loadkeys -u pl
 
-still behaved fine.
+This will produce correct output (e.g. alt+l) on builds up to commit 
+bad17ea03.
 
-But after two subsequent commits:
+Afterwards it will behave as if the keymap wasn't translated to unicode 
+and followed charset specification from the keymap file itself. This (in 
+this particular case) requries - to behave correctly:
 
-1) 
-http://git.kernel.org/cgit/linux/kernel/git/legion/kbd.git/commit/?id=3fdbff332a6ef88a2447584c47a8616dceb19548 
-(kbd doesn't compile as-is in this commit)
+setfont -m 8859-2 LatArCyrHeb-16
 
-2) 
-http://git.kernel.org/cgit/linux/kernel/git/legion/kbd.git/commit/?id=bad17ea033bf571e03b05e1330e81e6238fd61f0 
-(kbd compiles fine here)
+Despite full utf8/unicode mode.
 
-loadkeys -u no longer works and despite the console operating in utf-8 
-mode requires console map (in this case -m 8859-2).
 
+PS.
+
+I earlier sent similar message w/o subscribing to the mailing list, so 
+just disregard it.
 
