@@ -1,25 +1,21 @@
-Return-Path: <soltys@ziu.info>
+Return-Path: <ajv-mberaterrity@vsta.org>
 X-Spam-Checker-Version: SpamAssassin 3.4.1 (2015-04-28) on
  sa.local.altlinux.org
 X-Spam-Level: 
-X-Spam-Status: No, score=-1.9 required=5.0 tests=BAYES_00 autolearn=ham
- autolearn_force=no version=3.4.1
+X-Spam-Status: No, score=-3.3 required=5.0 tests=BAYES_00,RP_MATCHES_RCVD
+ autolearn=ham autolearn_force=no version=3.4.1
+Message-ID: <41945c929b9cb3612b962988d4a3df23.squirrel@vsta.org>
+Date: Mon, 29 Aug 2016 08:17:29 -0700
+From: Andy Valencia <ajv-mberaterrity@vsta.org>
 To: kbd@lists.altlinux.org
-From: Michal Soltys <soltys@ziu.info>
-Message-ID: <c64be86c-dc68-d9b2-0f0f-b93303a41f83@ziu.info>
-Date: Thu, 16 Jun 2016 20:35:51 +0200
-User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64; rv:45.0) Gecko/20100101
- Thunderbird/45.0
+User-Agent: SquirrelMail/1.4.23 [SVN]
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-MailScanner-ID: A798157CA5.A335A
-X-MailScanner: Not scanned: please contact your Internet E-Mail Service
- Provider for details
-X-MailScanner-From: soltys@ziu.info
-Cc: gladkov.alexey@gmail.com
-Subject: [kbd] loadkey's unicode option (-u) not working correctly since
- commit bad17ea03
+Content-Type: text/plain;charset=iso-8859-1
+Content-Transfer-Encoding: 8bit
+X-Priority: 3 (Normal)
+Importance: Normal
+Subject: [kbd] [Fwd: Re: [Pkg-kbd-devel] kbd -b needlessly requires VT
+	access]
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
 Precedence: list
@@ -32,45 +28,47 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
  <mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Thu, 16 Jun 2016 18:35:58 -0000
+X-List-Received-Date: Mon, 29 Aug 2016 15:17:37 -0000
 
-Hi,
+At the request of Andreas, I am forwarding this bug I reported on Debian.
+Briefly, loadkeys in -b mode is just a file utility, converting text
+format to binary.  And yet the code is structured so that a console
+FD must be opened, needlessly requiring the file conversion to be run
+in a console environment.
 
-There seems to be an issue since the following commit:
-
-2) 
-http://git.kernel.org/cgit/linux/kernel/git/legion/kbd.git/commit/?id=bad17ea033bf571e03b05e1330e81e6238fd61f0
-
-(the commit directly preceeding this one doesn't compile)
-
-which causes invocations such as 'loadkeys -u' or 'dumpkeys | loadkeys 
--u' to not work correctly in utf8 mode (after for example unicode_start).
-
-The last working (and able to compile easily) commit where loadkeys 
-works fine is
-
-http://git.kernel.org/cgit/linux/kernel/git/legion/kbd.git/commit/?id=8d37c0e76fdb487845da74bdf0bbce13eebf7596
-
-For example consider:
-
-export LANG=en_US.utf8
-unicode_start LatArCyrHeb-16
-loadkeys -u pl
-
-This will produce correct output (e.g. alt+l) on builds up to commit 
-bad17ea03.
-
-Afterwards it will behave as if the keymap wasn't translated to unicode 
-and followed charset specification from the keymap file itself. This (in 
-this particular case) requries - to behave correctly:
-
-setfont -m 8859-2 LatArCyrHeb-16
-
-Despite full utf8/unicode mode.
+Thanks,
+Andy Valencia
 
 
-PS.
+---------------------------- Original Message ----------------------------
+Subject: Re: [Pkg-kbd-devel] kbd -b needlessly requires VT access
+From:    "Andreas Henriksson" <andreas@fatal.se>
+Date:    Sun, August 28, 2016 4:59 am
+--------------------------------------------------------------------------
 
-I earlier sent similar message w/o subscribing to the mailing list, so 
-just disregard it.
+Hello Andy Valencia.
+
+On Fri, Aug 26, 2016 at 08:54:53AM -0700, Andy Valencia wrote:
+> When generating a binary map using "loadkeys -b" to target a smaller
+> device, the command fails unless run in an environment where it can
+> access a console device for itself.  This is due to its unconditional
+> use of getfd(), even when all the command is going to do is write
+> out a binary version of its input file.
+
+I see that the fd returned from getfd is only conditionally used, but
+the call to getfd will result in exit(1) being called if getfd is
+about to fail. This indeed sounds suboptimal.
+Not sure if moving the getfd call to where fd is used, or if guarding
+the early call to getfd with the same guards that will make use
+of getfd, is the best option.
+
+Could you please try to contact the upstream development list about
+this issue?
+
+https://lists.altlinux.org/mailman/listinfo/kbd
+
+Regards,
+Andreas Henriksson
+
+
 
