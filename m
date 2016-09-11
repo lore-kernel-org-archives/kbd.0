@@ -1,21 +1,42 @@
-Return-Path: <gladkov.alexey@gmail.com>
+Return-Path: <baurthefirst@gmail.com>
 X-Spam-Checker-Version: SpamAssassin 3.4.1 (2015-04-28) on
  sa.local.altlinux.org
 X-Spam-Level: 
-X-Spam-Status: No, score=-1.0 required=5.0 tests=BAYES_00, DKIM_ADSP_CUSTOM_MED,
- FREEMAIL_FROM,NML_ADSP_CUSTOM_MED autolearn=no autolearn_force=no
+X-Spam-Status: No, score=-2.0 required=5.0 tests=BAYES_00,DKIM_SIGNED,
+ DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FROM autolearn=ham autolearn_force=no
  version=3.4.1
-Date: Tue, 6 Sep 2016 21:26:14 +0200
-From: Alexey Gladkov <gladkov.alexey@gmail.com>
-To: Linux console tools development discussion <kbd@lists.altlinux.org>
-Message-ID: <20160906192614.GH31992@comp-core-i7-2640m-0182e6.fortress>
-References: <10c42442-39d5-a138-b2b6-902c70296d89@ziu.info>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20120113;
+ h=mime-version:from:date:message-id:subject:to
+ :content-transfer-encoding;
+ bh=WDEFrQg+zJaG8MdOl3ZpTheV28z4mBeEGUUJVrttdwQ=;
+ b=PGXHuggIBRYVMjtS7nVyxGaoZBY7EZ5Mhm5BIRH9IWse+OHUKBdRVKSF+BrN49g7vT
+ 1x5Z2ucna2i1KBx8Z9CuZDPhegWJaZJtd3P6qWd1ZVdjOES2+YxUAOERG+6sa2cNUxu3
+ mS6ZFNgA49JweQlVQb+4DvXKHO12WmlgbzR7Uot8k2LCgbDoAsz5JiHQ6sATl1dZLXQE
+ qpwTNr9vr/BuDlWwdO3ku7bUof4hXEUMV3gnZF3OaZzaMBSYN7vXdReHRni7TLGBFTqg
+ VjPEC0tXyJ3zK6WULXzxoqHvQvA1mNnXc0fX+7Hn/8qalYbdiNRAoLdcNDCPqDMGC6Ql
+ U4yw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20130820;
+ h=x-gm-message-state:mime-version:from:date:message-id:subject:to
+ :content-transfer-encoding;
+ bh=WDEFrQg+zJaG8MdOl3ZpTheV28z4mBeEGUUJVrttdwQ=;
+ b=R1pBZXJbJmw6+SuI6gAbaQZggmeDOYgkeR66JpC+fMZ2QkFPTUbS78YgTUWcsF5p0D
+ 7jAvrg+krsXDpC+QdsmNyToVHQ2J7bPC0Q1ZXwJG5hRCu7DqV1uUKgVgKoKJDxKVK2oH
+ igKikObTo7e6aJAeK0cb83WeseeK4pPFPvq+0ImJJqM/BH13BcsXnaKpzfXveJpuhIHs
+ 2GH9OMaAzLliEEfT8UPCB3maGfFUcS5XoNnNF0ElKdbJCed53I0/rUCETiQJGYAX0pCE
+ qMfO/na1U7qwSHuDN+MQvzGWBdIKXCqlDiFwegtWvCyu3hymVm3UJyvD58WFeAO7OQUn
+ AkIg==
+X-Gm-Message-State: AE9vXwM4cuTlPXLDpm+is1NxXjIb1csbnBg4hbeXp5MF6WIHzCaYYxUfv05pnNC8MMqI+38wLXvamD70VVxDuA==
+X-Received: by 10.194.175.106 with SMTP id bz10mr11563197wjc.42.1473577043886; 
+ Sat, 10 Sep 2016 23:57:23 -0700 (PDT)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <10c42442-39d5-a138-b2b6-902c70296d89@ziu.info>
-Subject: Re: [kbd] unicode option for not working correctly since commit:
- bad17ea03
+From: Baurzhan Muftakhidinov <baurthefirst@gmail.com>
+Date: Sun, 11 Sep 2016 11:57:03 +0500
+Message-ID: <CAFp4thRRZBmNCmdp=VRmxXi7E6cfyocU=TYgHKkHtpYYdQyUAw@mail.gmail.com>
+To: kbd@lists.altlinux.org
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+Subject: [kbd] quote sign in Kazakh keyboard
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
 Precedence: list
@@ -28,26 +49,16 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
  <mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Tue, 06 Sep 2016 19:25:27 -0000
+X-List-Received-Date: Sun, 11 Sep 2016 06:57:29 -0000
 
-On Thu, Jun 16, 2016 at 03:06:43AM +0200, Michal Soltys wrote:
-> Hi,
-> 
-> So for example (assuming LANG is set correctly as well to utf8 locale):
-> 
-> unicode_start LatArCyrHeb-16
-> loadkeys -u pl
+Hi,
 
-Can you show me your keymap ?
+In Kazakh keyboard on Windows, quote sign is regular ".
+But in Linux, it is =E2=80=9E
 
-> still behaved fine.
-> 
-> loadkeys -u no longer works and despite the console operating in utf-8 
-> mode requires console map (in this case -m 8859-2).
+I wonder how to permanently fix Linux version of layout
+to match Windows version.
 
-You mean `setfont -m 8859-2 ...` ?
 
--- 
-Rgrds, legion
-
+Thanks,
 
