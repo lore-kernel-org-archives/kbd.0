@@ -1,29 +1,24 @@
-Return-Path: <soltys@ziu.info>
+Return-Path: <ah@fatal.se>
 X-Spam-Checker-Version: SpamAssassin 3.4.1 (2015-04-28) on
  sa.local.altlinux.org
 X-Spam-Level: 
-X-Spam-Status: No, score=-1.9 required=5.0 tests=BAYES_00 autolearn=ham
- autolearn_force=no version=3.4.1
-To: Alexey Gladkov <gladkov.alexey@gmail.com>
-References: <10c42442-39d5-a138-b2b6-902c70296d89@ziu.info>
- <20160921095336.GA17671@comp-core-i7-2640m-0182e6>
- <20161019193651.GP1985@comp-core-i7-2640m-0182e6.fortress>
-From: Michal Soltys <soltys@ziu.info>
-Message-ID: <8ff2ae5f-85b9-84b8-5941-894a7953675d@ziu.info>
-Date: Wed, 19 Oct 2016 23:36:40 +0200
-User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64; rv:45.0) Gecko/20100101
- Thunderbird/45.4.0
+X-Spam-Status: No, score=-0.9 required=5.0 tests=BAYES_00,RDNS_DYNAMIC
+ autolearn=no autolearn_force=no version=3.4.1
+Date: Sun, 30 Oct 2016 14:14:37 +0100
+From: Andreas Henriksson <andreas@fatal.se>
+To: Mikulas Patocka <mikulas@twibright.com>
+Message-ID: <20161030131437.GA31118@fatal.se>
+References: <alpine.DEB.2.02.1610301228350.372@leontynka>
 MIME-Version: 1.0
-In-Reply-To: <20161019193651.GP1985@comp-core-i7-2640m-0182e6.fortress>
-Content-Type: text/plain; charset=windows-1252
-Content-Transfer-Encoding: 7bit
-X-MailScanner-ID: A594A112715.AD73F
-X-MailScanner: Not scanned: please contact your Internet E-Mail Service
- Provider for details
-X-MailScanner-From: soltys@ziu.info
-Cc: Linux console tools development discussion <kbd@lists.altlinux.org>
-Subject: Re: [kbd] unicode option for not working correctly since commit:
- bad17ea03
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <alpine.DEB.2.02.1610301228350.372@leontynka>
+User-Agent: Mutt/1.5.23 (2014-03-12)
+X-Mailman-Approved-At: Sun, 30 Oct 2016 16:33:03 +0300
+Cc: Alexey Gladkov <gladkov.alexey@gmail.com>,
+ Console utilities maintainers <pkg-kbd-devel@lists.alioth.debian.org>,
+ kbd@lists.altlinux.org
+Subject: Re: [kbd] [Pkg-kbd-devel] loadkeys can't load Czech keyboard
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
 Precedence: list
@@ -36,24 +31,38 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
  <mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Wed, 19 Oct 2016 21:36:49 -0000
+X-List-Received-Date: Sun, 30 Oct 2016 13:14:44 -0000
 
-On 2016-10-19 21:36, Alexey Gladkov wrote:
-> On Wed, Sep 21, 2016 at 11:53:37AM +0200, Alexey Gladkov wrote:
->> On Thu, Jun 16, 2016 at 03:06:43AM +0200, Michal Soltys wrote:
->> > http://git.kernel.org/cgit/linux/kernel/git/legion/kbd.git/commit/?id=3fdbff332a6ef88a2447584c47a8616dceb19548 
->> > (kbd doesn't compile as-is in this commit)
->> 
->> I think problem in this commit.
-> 
-> http://git.altlinux.org/people/legion/packages/kbd.git?p=kbd.git;a=commit;h=64dfc1442011b3d9d892fd20476efa46fcaa992f
-> 
-> Can you test this fix ?
+Hello Mikulas Patocka.
 
-Of course will do.
+On Sun, Oct 30, 2016 at 12:51:09PM +0100, Mikulas Patocka wrote:
+> Hi
+> 
+> The loadkeys program on debian sid loads the Czech keyboard incorrectly.
+
+Thanks for notifying us in the Debian camp. Please consider filing
+a proper bug report using the reportbug utility.
+
+We'll be freezing Debian for the next stable release soon, so if
+you'd like to see some fixes cherry-picked before that I'd be happy
+to have bug reports where we can discuss what to cherry-pick.
 
 > 
-> P.S. I will also appreciate the wider testing of all concerned.
-> 
+> The bug is in the upstream package "kbd", I bisected it and it is caused 
+> by the commit 3fdbff332a6ef88a2447584c47a8616dceb19548 ("ksyms: Global 
+> syms[] and charsets[] shouldn't be modified"). Prior to this commit, the 
+> keyboard is loaded correctly.
+
+Have you tried the latest commit[0] to see if it fixes the problem as
+discussed recently on this mailing list post[1]?
+
+(Maybe your issue is unrelated to the discussed one, but you're both using
+unicode and both references the same commit causing the issue.....)
+
+Regards,
+Andreas Henriksson
+
+[0]: http://git.altlinux.org/people/legion/packages/kbd.git?p=kbd.git;a=commitdiff;h=64dfc1442011b3d9d892fd20476efa46fcaa992f
+[1]: https://lists.altlinux.org/pipermail/kbd/2016-October/000602.html
 
 
