@@ -1,23 +1,19 @@
-Return-Path: <mikulas@twibright.com>
+Return-Path: <benoit@neviani.fr>
 X-Spam-Checker-Version: SpamAssassin 3.4.1 (2015-04-28) on
  sa.local.altlinux.org
 X-Spam-Level: 
-X-Spam-Status: No, score=-1.1 required=5.0 tests=BAYES_00,RDNS_NONE
- autolearn=no autolearn_force=no version=3.4.1
-Date: Thu, 3 Nov 2016 23:16:59 +0100 (CET)
-From: Mikulas Patocka <mikulas@twibright.com>
-X-X-Sender: mikulas@leontynka
-To: Alexey Gladkov <gladkov.alexey@gmail.com>
-In-Reply-To: <20161101144705.GG2194@comp-core-i7-2640m-0182e6.fortress>
-Message-ID: <alpine.DEB.2.02.1611032316350.21565@leontynka>
-References: <20161101144705.GG2194@comp-core-i7-2640m-0182e6.fortress>
-User-Agent: Alpine 2.02 (DEB 1266 2009-07-14)
+X-Spam-Status: No, score=-1.9 required=5.0 tests=BAYES_00 autolearn=ham
+ autolearn_force=no version=3.4.1
+Date: Thu, 10 Nov 2016 20:13:16 +0100
+From: =?iso-8859-1?Q?Beno=EEt?= <benoit@neviani.fr>
+To: kbd@lists.altlinux.org
+Message-ID: <20161110191316.GA31120@xps.localdomain>
 MIME-Version: 1.0
-Content-Type: TEXT/PLAIN; charset=US-ASCII
-X-Mailman-Approved-At: Fri, 04 Nov 2016 15:38:02 +0300
-Cc: Oleg Bulatov <oleg@bulatov.me>, pkg-kbd-devel@lists.alioth.debian.org,
- kbd@lists.altlinux.org
-Subject: Re: [kbd] Fix charsets handling in the loadkeys
+Content-Type: text/plain; charset=us-ascii; format=flowed
+Content-Disposition: inline
+User-Agent: Mutt/1.7.1 (2016-10-04)
+X-Mailman-Approved-At: Thu, 10 Nov 2016 22:32:29 +0300
+Subject: [kbd] ctrl arrow keys not working in linux virtual consoles
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
 Precedence: list
@@ -30,27 +26,28 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
  <mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Thu, 03 Nov 2016 22:17:05 -0000
+X-List-Received-Date: Thu, 10 Nov 2016 19:15:10 -0000
 
+Hi, 
 
+Trying my luck here as I don't find a solution after mutiple tries.
+I posted my issue in archlinux forum for reference :
 
-On Tue, 1 Nov 2016, Alexey Gladkov wrote:
+https://bbs.archlinux.org/viewtopic.php?id=219078
 
-> Hello!
-> 
-> Oleg Bulatov has fixed charsets handling. There must be a better fix for
-> bug which is found Michal Soltys. Also it should fix the problem with
-> deadkeys.
-> 
-> Can you test it and confirm the fix ?
-> 
-> http://git.altlinux.org/people/legion/packages/kbd.git?a=log;h=refs/heads/from-dmage
-> https://github.com/legionus/kbd/commits/from-dmage
-> 
-> -- 
-> Rgrds, legion
+To summarize, I am unable to make a ctrl arrow combination recognized 
+and work under virtual consoles (working in X).
 
-Czech keyboard works with the from-dmage branch. Thanks.
+Pushing ctrl + arrow is giving the same hex as pushing only arrow key.
+I am thinking about remapping keys and use a customizable .map for my 
+virtual console but I don't see how to get the right code to put into my 
+.map
 
-Mikulas
+I am under an azerty keyboard.
+I would very appreciate if you have any idea :)
+
+Many thanks
+
+-- 
+Benoit
 
