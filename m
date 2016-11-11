@@ -1,33 +1,24 @@
-Return-Path: <zarniwhoop@ntlworld.com>
+Return-Path: <gladkov.alexey@gmail.com>
 X-Spam-Checker-Version: SpamAssassin 3.4.1 (2015-04-28) on
  sa.local.altlinux.org
 X-Spam-Level: 
-X-Spam-Status: No, score=-1.9 required=5.0 tests=BAYES_00 autolearn=ham
- autolearn_force=no version=3.4.1
-X-Originating-IP: [81.100.29.190]
-X-Spam: 0
-X-Authority: v=2.1 cv=XKnNMlVE c=1 sm=1 tr=0 a=+He7s6SjlwGdCRwhjLOitA==:117
- a=+He7s6SjlwGdCRwhjLOitA==:17 a=L9H7d07YOLsA:10 a=9cW_t1CCXrUA:10
- a=s5jvgZ67dGcA:10 a=IkcTkHD0fZMA:10 a=L24OOQBejmoA:10 a=Br9LfDWDAAAA:8
- a=-Z53KwaH7bQ1aHMzd98A:9 a=tj7p4LFrL5lEof1-:21 a=QEXdDO2ut3YA:10
- a=TRW-o2S9CEoA:10 a=gR_RJRYUad_6_ruzA8cR:22
-Date: Thu, 10 Nov 2016 20:32:35 +0000
-From: Ken Moffat <zarniwhoop@ntlworld.com>
+X-Spam-Status: No, score=-1.0 required=5.0 tests=BAYES_00, DKIM_ADSP_CUSTOM_MED,
+ FREEMAIL_FROM,NML_ADSP_CUSTOM_MED autolearn=no autolearn_force=no
+ version=3.4.1
+Date: Fri, 11 Nov 2016 14:51:33 +0100
+From: Alexey Gladkov <gladkov.alexey@gmail.com>
 To: Linux console tools development discussion <kbd@lists.altlinux.org>
-Message-ID: <20161110203235.GA30093@milliways.localdomain>
-References: <20161110191316.GA31120@xps.localdomain>
+Message-ID: <20161111135133.GE27548@comp-core-i7-2640m-0182e6.fortress>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-X-Clacks-Overhead: GNU Terry Pratchett
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20161110191316.GA31120@xps.localdomain>
-User-Agent: Mutt/1.7.1 (2016-10-04)
 Subject: Re: [kbd] ctrl arrow keys not working in linux virtual consoles
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
 Precedence: list
-Reply-To: Linux console tools development discussion <kbd@lists.altlinux.org>
+Reply-To: =?iso-8859-1?Q?Beno=EEt?= <benoit@neviani.fr>,
+ Linux console tools development discussion <kbd@lists.altlinux.org>
 List-Id: Linux console tools development discussion <kbd.lists.altlinux.org>
 List-Unsubscribe: <https://lists.altlinux.org/mailman/options/kbd>,
  <mailto:kbd-request@lists.altlinux.org?subject=unsubscribe>
@@ -36,7 +27,27 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
  <mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Thu, 10 Nov 2016 20:32:45 -0000
+X-List-Received-Date: Fri, 11 Nov 2016 13:47:59 -0000
+
+----- Forwarded message -----
+
+Date: Fri, 11 Nov 2016 13:00:28 +0100
+From: Benoît <benoit@neviani.fr>
+Subject: Re: ctrl arrow keys not working in linux virtual consoles
+
+Hi Ken and thanks for your reply!
+
+Thanks to your suggestion I found that the problem is not coming from kbd...
+
+In a normal virtual console (linux VT) it is working well (your â test) but I
+am using kmscon and now I know the issue is coming from there...
+
+I have tried to import the keymap but it is not working as they use XKB format
+so I have to deal with it and I have no clue how, example of the format :
+
+key <AE01>  { [ ampersand,          1,  onesuperior,   exclamdown ] };
+key <AE02>  { [    eacute,          2,   asciitilde,    oneeighth ] };
+key <AE03>  { [  quotedbl,          3,   numbersign,     sterling ] };
 
 On Thu, Nov 10, 2016 at 08:13:16PM +0100, Benoît wrote:
 > Hi,
@@ -65,7 +76,7 @@ If by 'arrow' you mean 'up arrow', on my keyboard that is keycode
 
 Then add a line to your map, something like
 
-	control	keycode   103 = acircumflex
+       control keycode   103 = acircumflex
 
 and when that gives you an â you will know it works.  Then change it
 to whichever key or glyph you wish.
@@ -90,4 +101,13 @@ HTH
 -- 
 `I shall take my mountains', said Lu-Tze. `The climate will be good
 for them.'     -- Small Gods
+-- 
+Benoit
+
+
+----- End forwarded message -----
+
+-- 
+Rgrds, legion
+
 
