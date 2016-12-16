@@ -1,32 +1,43 @@
-Return-Path: <tobias@stoeckmann.org>
+Return-Path: <xose.vazquez@gmail.com>
 X-Spam-Checker-Version: SpamAssassin 3.4.1 (2015-04-28) on
  sa.local.altlinux.org
 X-Spam-Level: 
-X-Spam-Status: No, score=-1.9 required=5.0 tests=BAYES_00 autolearn=ham
- autolearn_force=no version=3.4.1
-Date: Sun, 20 Nov 2016 18:15:43 +0100
-From: Tobias Stoeckmann <tobias@stoeckmann.org>
-To: kbd@lists.altlinux.org
-Message-ID: <20161120171543.GA30913@localhost>
-MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="FCuugMFkClbJLl1L"
-Content-Disposition: inline
-X-Provags-ID: V03:K0:2NISQ9fr3By0dLAbAxuofrKuXEoc8A7kwaIS8sZs/OJ60760lNv
- 5C8cPpUmewcctYKMaC7T3Ce0PN6yprvNORZlX0sD4ogbirNaIvyA2acPhxobX8OZADklSVF
- DNrhlyvHElrOqMZinKPK8iYx/7RiLbIpFauH+VhrDNRtfD4He2cfIka+/pirFwzqCNjK4Bh
- YaZcpqaN6InsyK1bkwJuQ==
-X-UI-Out-Filterresults: notjunk:1;V01:K0:sLEK05s70Vs=:P8ZxSUWH4exBTIED7YvQnI
- WLMH5ffZW2CJmDdmAibFiYXq9oeQcN3JZ/agjAKVz3Ms4twcO4zLdfDjtoaJcY3EtcfGfNW3+
- Oywjrtaz9YLBOYxLDS0ByT1rRicb1UqfiL7C2uSjXVnCp2+6rBeClZ/jpE0Z5wSX5pFRmkkCN
- 4e3TkNTY0qM1k/U3KhvaM1cAoLq7d9/da016fDUdjw0tBCzid+nmtaOcW5ShhQWr5Lt2zN4J0
- 61nGuCMvNbqlQMywsvZZtGbfxx4QoVqSw7xkTWeM+4tbLMGmre500pOLuRNgXR7UeYFeOFC47
- r7KcoIM7l/2T2LDYp11EyJUS4sue0Nsm6KHkpgwEyLz95HUYR1c0eV1mk9zV6hbrm03+KF/eC
- 31zh8D8oMotrsga4IXVKDZ+IdWDSSzFUY2RUJz9O7hcPg/9JnBqHTM5WwYxeH9XO1kH5+33WN
- FcyLusDU08gzbUIDSWLHWmNWQc+gR9NpTZtYfRkhAEpzhpyQC3/Q2MTUqNQz50OrCnE8439vp
- nE4nI8hp3OyMs+uEGFWXNKhBPQ9Z+Yu5zzubWTFZBVdFG+5IIO9wHwpSktcuBVhjiop1sL0Q3
- F7kLMGIQ1GJI1fRUIm5Tet4NA9gzwmtHBwGTsQHdcV3naVpPVoSU5w9H9zCwZNFK46CwRvhu6
- VJU8YQUO+IfTGcXN1N92fV+TUrvUPGcFQ4evxHs+6Zdjn4JMVQepP3C3sk7FJQ8Putug=
-Subject: [kbd] [PATCH] Validate psfu headers to avoid integer overflows.
+X-Spam-Status: No, score=-2.0 required=5.0 tests=BAYES_00,DKIM_SIGNED,
+ DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FROM autolearn=ham autolearn_force=no
+ version=3.4.1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
+ h=from:to:cc:subject:date:message-id;
+ bh=ByBmfAZXJaljFZOBWKARueiPolycXWE8dNQVM6VIhyU=;
+ b=mtyXe9Z7NQ6GujJZWPQHmyTsCXGZSerjgYJ3MDGQx504YubUH0WTz5vb8lUJguL1QR
+ LiOdW67BGF3zFfskDXe2EEUzhwFYifrUn3Nx41iWk3QawawrHMrVepzvE0UIVRHfH5Wj
+ EnaFAvFkzwHnZjFNCEL5frFA05hP+UHWqEIadTh2p+QoNI9Qr60/kejNpqLImPyrX8uo
+ e9exvTDxF9qnEQWxr9/To+fIicrhJj5PWjMBpQN76mmGLf0n9NxwAUZIxD4kwrIRKnKt
+ PpZOV0vaH+CQnCLVrkXWf8E4D/p1wK8jbLBlZL1q/Wa+Feq6ZEqAM2PHQb1qf2inH7uG
+ uC3A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20161025;
+ h=x-gm-message-state:from:to:cc:subject:date:message-id;
+ bh=ByBmfAZXJaljFZOBWKARueiPolycXWE8dNQVM6VIhyU=;
+ b=iV4VLkB+kMU5JAYKSlOssxDPWkuOS2U8tGJuIw5JLGcvCTvD+HFzolnHLnGvtaeZfz
+ 2bJrQu8gJLnmLL0Oy+zeYf7gEcSzNBfWxqZ/KoWquBXwPLVNIOGkUfhb4E5xycdDnO6z
+ Zj7gCyDgEKO5Vk0CBlFR2B9Sx+SkRxBWj87kudjr7E3r9s74BrC/skHvuNr3M8dRSeJb
+ MkAiacbEB8HpIuYrNAZI4Ui/A5OeZ6Ho+MzEjUlB1ZzSqXu6vldIfHbQZhIK2wUieUGO
+ bdZn0QR6vQ8L3jSsW3XN2CQzDQf+Nghkzez1TPQj4xaU26reKB+sJkvPIISQ8O1jJ/LA
+ sFQg==
+X-Gm-Message-State: AKaTC02ZJFgAV74uQRKl4bm3/c6tFzgqqRbYX1d/+RnBD1pGftlMMm6NUWnNUx5ycYxYCg==
+X-Received: by 10.194.162.8 with SMTP id xw8mr4167150wjb.125.1481922028337;
+ Fri, 16 Dec 2016 13:00:28 -0800 (PST)
+From: Xose Vazquez Perez <xose.vazquez@gmail.com>
+To: 
+Date: Fri, 16 Dec 2016 22:00:26 +0100
+Message-Id: <20161216210026.26523-1-xose.vazquez@gmail.com>
+X-Mailer: git-send-email 2.11.0
+X-Mailman-Approved-At: Sat, 17 Dec 2016 00:08:00 +0300
+Cc: Alexey Gladkov <gladkov.alexey@gmail.com>,
+ Alex Burmashev <alexander.burmashev@oracle.com>,
+ Xose Vazquez Perez <xose.vazquez@gmail.com>,
+ kbd -- Linux console tools development discussion <kbd@lists.altlinux.org>
+Subject: [kbd] [PATCH] kbd: install getkeycodes/setkecodes binaries on SPARC
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
 Precedence: list
@@ -39,100 +50,31 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
  <mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Sun, 20 Nov 2016 17:15:51 -0000
+X-List-Received-Date: Fri, 16 Dec 2016 21:00:33 -0000
 
-
---FCuugMFkClbJLl1L
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-
-The psfu parser does not properly validate parsed values:
-
-* unsigned int values are casted to signed int values when
-  parameters are supplied, therefore they must be checked against
-  INT_MAX (local size_t variables are used)
-* fontwidth must not be larger than INT_MAX - 7, otherwise later
-  alignment codes would overflow, e.g. (fontwidth + 7) / 8
-* "ftoffset + fontlen * charsize" is prone to overflow, make sure
-  that it does not; later on it will be checked against file size
-* when parsing multiple files, make sure that the sum of all
-  fonts won't overflow
-
+Orabug: 21263213
+Cc: Alex Burmashev <alexander.burmashev@oracle.com>
+Cc: Alexey Gladkov <gladkov.alexey@gmail.com>
+Cc: kbd -- Linux console tools development discussion <kbd@lists.altlinux.org>
+Signed-off-by: Xose Vazquez Perez <xose.vazquez@gmail.com>
 ---
-I've sent this mail in August 2015 already. Based on the upcoming
-release, it might be a good idea to re-evaluate it.
+ configure.ac | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Attached are two files which will crash the current code:
-
-$ setfont setfont-fpe.psfu # font width too large
-Floating point exception
-$ psfxtable -i psfxtable-segfault.psfu # on 32 bit archs
-Segmentation fault
-
-Maybe there are more ways to trigger overflows, which makes it a
-good target for fuzzing.
-
----
- src/psffontop.c | 22 ++++++++++++++++++++++
- 1 file changed, 22 insertions(+)
-
-diff --git a/src/psffontop.c b/src/psffontop.c
-index 9d7ee54..e86d3cd 100644
---- a/src/psffontop.c
-+++ b/src/psffontop.c
-@@ -2,6 +2,7 @@
-  * psffontop.c - aeb@cwi.nl, 990921
-  */
+diff --git a/configure.ac b/configure.ac
+index 2620ac1..92f0b52 100644
+--- a/configure.ac
++++ b/configure.ac
+@@ -87,7 +87,7 @@ CC_CHECK_CFLAGS_APPEND([\
+ 	-Wmissing-declarations])
  
-+#include <limits.h>
- #include <stdio.h>
- #include <stdlib.h>
- #include <string.h>
-@@ -275,6 +276,27 @@ readpsffont(FILE *fontf, char **allbufp, int *allszp,
- 		fprintf(stderr, u, progname);
- 		exit(EX_DATAERR);
- 	}
-+	if (INT_MAX - 7 < fontwidth) {
-+		char *u = _("%s: Input file: font width too large\n");
-+		fprintf(stderr, u, progname);
-+		exit(EX_DATAERR);
-+	}
-+
-+	/* validate header to avoid integer overflows */
-+	if ((size_t)(INT_MAX - fontpos0) < fontlen ||
-+	    INT_MAX / sizeof(struct unicode_list) < fontpos0 + fontlen ||
-+	    INT_MAX / charsize < fontlen) {
-+		char *u = _("%s: too many glyphs to load\n");
-+		fprintf(stderr, u, progname);
-+		exit(EX_DATAERR);
-+	}
-+	if (ftoffset > inputbuflth ||
-+	    INT_MAX - ftoffset < fontlen * charsize) {
-+		char *u = _("%s: Input file: bad offset\n");
-+		fprintf(stderr, u, progname);
-+		exit(EX_DATAERR);
-+	}
-+
- 	i = ftoffset + fontlen * charsize;
- 	if (i > inputlth || (!hastable && i != inputlth)) {
- 		char *u = _("%s: Input file: bad input length (%d)\n");
+ case $host_cpu in
+-	m68*|sparc*) KEYCODES_PROGS=no ;;
++	m68*) KEYCODES_PROGS=no ;;
+ 	*)           KEYCODES_PROGS=yes ;;
+ esac
+ AM_CONDITIONAL(KEYCODES_PROGS, test "$KEYCODES_PROGS" = "yes")
 -- 
-2.10.2
+2.11.0
 
-
---FCuugMFkClbJLl1L
-Content-Type: application/octet-stream
-Content-Disposition: attachment; filename="psfxtable-segfault.psfu"
-Content-Transfer-Encoding: base64
-
-crVKhgAAAAAfAAAAAAAAAFZVVRUMAAAAAQAAAPn///8AAAAAAAAA
-
---FCuugMFkClbJLl1L
-Content-Type: application/octet-stream
-Content-Disposition: attachment; filename="setfont-fpe.psfu"
-Content-Transfer-Encoding: base64
-
-crVKhgAAAAAfAAAAAAAAAAEAAAABAAAAAQAAAPn///8=
-
---FCuugMFkClbJLl1L--
 
