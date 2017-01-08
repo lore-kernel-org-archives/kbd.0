@@ -5,14 +5,14 @@ X-Spam-Level:
 X-Spam-Status: No, score=-1.0 required=5.0 tests=BAYES_00, DKIM_ADSP_CUSTOM_MED,
  FREEMAIL_FROM,NML_ADSP_CUSTOM_MED autolearn=no autolearn_force=no
  version=3.4.1
-Date: Mon, 26 Dec 2016 17:29:56 +0100
+Date: Sun, 8 Jan 2017 20:37:31 +0100
 From: Alexey Gladkov <gladkov.alexey@gmail.com>
 To: Linux console tools development discussion <kbd@lists.altlinux.org>
-Message-ID: <20161226162956.GB22155@comp-core-i7-2640m-0182e6.fortress>
+Message-ID: <20170108193731.GD24330@comp-core-i7-2640m-0182e6>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Subject: [kbd] [ANNOUNCE] upcoming release
+Subject: [kbd] [ANNOUNCE] kbd-2.0.4 (stable)
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
 Precedence: list
@@ -25,17 +25,30 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
  <mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Mon, 26 Dec 2016 16:24:55 -0000
+X-List-Received-Date: Sun, 08 Jan 2017 19:31:52 -0000
 
 
-Greetings!
+kbd 2.0.4 Release Notes
+=======================
 
-Since accumulated a lot of important changes I plan to soon release a new
-release. The release will be January 8, 2017.
+The kbd-2.0.4 is available at
 
-Changelog:
+ftp://ftp.altlinux.org/pub/people/legion/kbd/
+ftp://ftp.kernel.org/pub/linux/utils/kbd/
 
-Alexey Gladkov (9):
+Git repository
+--------------
+
+git://git.altlinux.org/people/legion/packages/kbd.git
+git://git.kernel.org/pub/scm/linux/kernel/git/legion/kbd.git
+https://github.com/legionus/kbd.git
+
+Feedback and bug reports, as always, are welcomed.
+
+Changelog
+---------
+
+Alexey Gladkov (13):
       Add bar to turkish keymap
       Update pancyrillic
       loadkeys: require a console device only to load keymap
@@ -45,6 +58,10 @@ Alexey Gladkov (9):
       Include config.h first
       Check the return code of getfd
       Reformat source code in the single style
+      Fix implicit function declaration
+      Update po
+      po: Update translations (from translationproject.org)
+      v2.0.4
 
 Felix Janda (2):
       ksyms: Fix out of bounds memory read in codetoksym
