@@ -1,27 +1,28 @@
-Return-Path: <paulo@matos-sorge.com>
+Return-Path: <lomov.vl@yandex.ru>
 X-Spam-Checker-Version: SpamAssassin 3.4.1 (2015-04-28) on
  sa.local.altlinux.org
 X-Spam-Level: 
 X-Spam-Status: No, score=-2.0 required=5.0 tests=BAYES_00,DKIM_SIGNED,
- DKIM_VALID,DKIM_VALID_AU autolearn=ham autolearn_force=no version=3.4.1
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=matos-sorge.com;
- s=mail; t=1491820869;
- bh=EfuvNFW95LphvS1jCfwANcE6x/3p92zVO19beZu+CEI=;
- h=To:From:Subject:Date:From;
- b=WJUgiV4dmi3QBoxvwu1JVCgfN1bYSbrOkmYsi2PjUr4pYPSklI9rKEF/x6ePFtmhQ
- VqJe8s8vYyDgHTBMjytwG130cx53jwCZkR5If1Z/+D31f8O2Kx1Iwyj1Epvg1ciBUj
- OpUkVpnqoPRdAzV7cwyUU5H8aF4w8opwQPQ32HJTQSwJrzAQOD6oVWSyN3CTOXirac
- 4dzWKzUb8jlweXBQ2zxYa+Fs4C4vV4fy8MhWwAGZZeMmaJKSMANxtj6VLmZEQoVkM4
- mt9mDPBFWNYU5ud0wrI+0I1pSPKSMIJBl5EbjKkAKHYYgq+//Dc2vzdiBjKNQs4jke
- Kk6JSFhMw8ShA==
+ DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FROM autolearn=ham autolearn_force=no
+ version=3.4.1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yandex.ru; s=mail;
+ t=1496328889; bh=6v+aCRM8yEQ97JOKgm6kt2kUcp8St41y076AuLeN/U0=;
+ h=Date:From:To:Subject:Message-ID;
+ b=VJVc+CuJIKwwh3Hp62JcYf/Ve0NXBI5KOVfbbAi+wy3wHbvo9jl7f/9loCGkoeomd
+ L+943FUXu+N1x4H/Iuc+3qYmBoTb72tevLXDRhQ0LQoYdvuZc2wKaKVdWnGggRaqDX
+ 8v9aSjera08r6MZ3dRJANc79YbFmx0FgdhaYnkMs=
+Authentication-Results: smtp1o.mail.yandex.net; dkim=pass header.i=@yandex.ru
+X-Yandex-Suid-Status: 1 0
+Date: Thu, 1 Jun 2017 22:54:47 +0800
+From: Vladimir Lomov <lomov.vl@yandex.ru>
 To: kbd@lists.altlinux.org
-From: Paulo Matos <paulo@matos-sorge.com>
-Message-ID: <56fe2dea-8f25-49c6-3e06-47a408554f55@matos-sorge.com>
-Date: Mon, 10 Apr 2017 12:41:08 +0200
+Message-ID: <20170601145447.GA703@smoon.vl-lomov.ru>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 7bit
-Subject: [kbd] Backspace code not being passed on to apps
+Content-Type: multipart/mixed; boundary="WIyZ46R2i8wDzkSu"
+Content-Disposition: inline
+User-Agent: Mutt/1.8.3 (2017-05-23)
+X-Mailman-Approved-At: Sat, 03 Jun 2017 02:32:34 +0300
+Subject: [kbd] [Enhancement] Add hostname to message on locked screen
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
 Precedence: list
@@ -34,34 +35,56 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
  <mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Mon, 10 Apr 2017 10:41:11 -0000
+X-List-Received-Date: Thu, 01 Jun 2017 14:54:55 -0000
+
+
+--WIyZ46R2i8wDzkSu
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
 Hello,
 
+I'd like to propose small enhancement: to add to the message on locked
+screen information about current host. May be it is worth to store the
+same information in syslog, I don't have any opinion.
 
-I hope this is the correct place to ask this question. Please keep
-reading (I understand that you have rolled your eyes as soon as you saw
-the 'backspace' word).
+I attached small patch that works (basically) on my system (Archlinux
+x86_64).
 
-Long story short, the kernel is not passing on backspace information to
-the system. Kernel is 4.10.8-200.fc25.x86_64.
+---
+WBR, Vladimir Lomov
 
-During normal running operation after my disk filled up and fedora
-failed to upgrade backspace stopped working. However, I can't tell for
-certain it was because disk space filled up. It just suddenly happened.
-
-xev, showkeys and evtest do not show any key code for backspace.
-journalctl does not show unknown key message and I used wireshark to
-prove that usb does send keycode showing this is not a hardware problem.
-
-So, when I press backspace 0x81 usb endpoint sends 0x2a to the kernel or
-whoever receives these messages from the usb device (my point is that
-the code gets into the software from the usb device). From this point
-onward nothing seems to happen to this code. My question is, what should
-my steps be in order to diagnose what's happening with the key inside
-the kernel?
-
- Kind regards,
 -- 
-Paulo Matos
+I can give you my word, but I know what it's worth and you don't.
+		-- Nero Wolfe, "Over My Dead Body"
+
+--WIyZ46R2i8wDzkSu
+Content-Type: text/x-diff; charset=us-ascii
+Content-Disposition: attachment; filename="kbd-vlock.patch"
+
+diff --git a/src/vlock/auth.c b/src/vlock/auth.c
+index 25efb5e..f0200eb 100644
+--- a/src/vlock/auth.c
++++ b/src/vlock/auth.c
+@@ -60,6 +60,7 @@ do_account_password_management(pam_handle_t *pamh)
+ int get_password(pam_handle_t *pamh, const char *username, const char *tty)
+ {
+ 	uid_t uid = getuid();
++	char *hostname = getenv("HOSTNAME");
+ 
+ 	for (;;) {
+ 		int rc;
+@@ -83,8 +84,8 @@ int get_password(pam_handle_t *pamh, const char *username, const char *tty)
+ 			printf(_("The entire console display is now completely locked by %s.\n"),
+ 			       username);
+ 		} else {
+-			printf(_("The %s is now locked by %s.\n"), tty,
+-			       username);
++			printf(_("The %s is now locked by %s on %s.\n"), tty,
++			       username, hostname);
+ 			if (is_vt)
+ 				puts(_("Use Alt-function keys to switch to other virtual consoles."));
+ 		}
+
+--WIyZ46R2i8wDzkSu--
 
