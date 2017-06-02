@@ -6,23 +6,25 @@ X-Spam-Status: No, score=-2.0 required=5.0 tests=BAYES_00,DKIM_SIGNED,
  DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FROM autolearn=ham autolearn_force=no
  version=3.4.1
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yandex.ru; s=mail;
- t=1496328889; bh=6v+aCRM8yEQ97JOKgm6kt2kUcp8St41y076AuLeN/U0=;
- h=Date:From:To:Subject:Message-ID;
- b=VJVc+CuJIKwwh3Hp62JcYf/Ve0NXBI5KOVfbbAi+wy3wHbvo9jl7f/9loCGkoeomd
- L+943FUXu+N1x4H/Iuc+3qYmBoTb72tevLXDRhQ0LQoYdvuZc2wKaKVdWnGggRaqDX
- 8v9aSjera08r6MZ3dRJANc79YbFmx0FgdhaYnkMs=
-Authentication-Results: smtp1o.mail.yandex.net; dkim=pass header.i=@yandex.ru
+ t=1496381000; bh=vVUVJTmWUAQMKOihZIErWo8R6/3qmzkiWYV3AE/+LXo=;
+ h=Date:From:To:Subject:Message-ID:References:In-Reply-To;
+ b=TBqCcIbwVegF/EUBysrb4x4JR98f4OmkGA5cQVpJbJdRc/U0La8Ik7yPDIqpdjO4x
+ Qf9nDQFxn+D5SpHf7jcNGN+bW/bz+0zA+aj3nxnyKSg2gx2+6hVxH6devXp7vGvKCg
+ om15VOnLAykxuyUNH9N5mdL91WiWgBEPcpLqIb6Y=
+Authentication-Results: smtp1p.mail.yandex.net; dkim=pass header.i=@yandex.ru
 X-Yandex-Suid-Status: 1 0
-Date: Thu, 1 Jun 2017 22:54:47 +0800
+Date: Fri, 2 Jun 2017 13:23:19 +0800
 From: Vladimir Lomov <lomov.vl@yandex.ru>
 To: kbd@lists.altlinux.org
-Message-ID: <20170601145447.GA703@smoon.vl-lomov.ru>
+Message-ID: <20170602052319.GB703@smoon.vl-lomov.ru>
+References: <20170601145447.GA703@smoon.vl-lomov.ru>
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="WIyZ46R2i8wDzkSu"
+Content-Type: multipart/mixed; boundary="rJwd6BRFiFCcLxzm"
 Content-Disposition: inline
+In-Reply-To: <20170601145447.GA703@smoon.vl-lomov.ru>
 User-Agent: Mutt/1.8.3 (2017-05-23)
-X-Mailman-Approved-At: Sat, 03 Jun 2017 02:32:34 +0300
-Subject: [kbd] [Enhancement] Add hostname to message on locked screen
+X-Mailman-Approved-At: Sat, 03 Jun 2017 02:32:47 +0300
+Subject: Re: [kbd] [Enhancement] Add hostname to message on locked screen
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
 Precedence: list
@@ -35,56 +37,77 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
  <mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Thu, 01 Jun 2017 14:54:55 -0000
+X-List-Received-Date: Fri, 02 Jun 2017 05:23:24 -0000
 
 
---WIyZ46R2i8wDzkSu
+--rJwd6BRFiFCcLxzm
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 
 Hello,
+** Vladimir Lomov [2017-06-01 22:54:47 +0800]:
 
-I'd like to propose small enhancement: to add to the message on locked
-screen information about current host. May be it is worth to store the
-same information in syslog, I don't have any opinion.
+> Hello,
+> 
+> I'd like to propose small enhancement: to add to the message on locked
+> screen information about current host. May be it is worth to store the
+> same information in syslog, I don't have any opinion.
+> 
+> I attached small patch that works (basically) on my system (Archlinux
+> x86_64).
 
-I attached small patch that works (basically) on my system (Archlinux
-x86_64).
+I was too optimistic. On one host patched vlock works as expected but on
+other one it output (null) instead of host name. Seems that my
+assumption that env. variable HOSTNAME is always set is wrong, esp.
+according to environ(7). I prepared another patch that should work in
+most cases.
 
 ---
 WBR, Vladimir Lomov
 
 -- 
-I can give you my word, but I know what it's worth and you don't.
-		-- Nero Wolfe, "Over My Dead Body"
+[Wisdom] is a tree of life to those laying
+hold of her, making happy each one holding her fast.
+		-- Proverbs 3:18, NSV
 
---WIyZ46R2i8wDzkSu
+--rJwd6BRFiFCcLxzm
 Content-Type: text/x-diff; charset=us-ascii
-Content-Disposition: attachment; filename="kbd-vlock.patch"
+Content-Disposition: attachment; filename="vlock-message.patch"
 
 diff --git a/src/vlock/auth.c b/src/vlock/auth.c
-index 25efb5e..f0200eb 100644
+index 25efb5e..cb8f057 100644
 --- a/src/vlock/auth.c
 +++ b/src/vlock/auth.c
-@@ -60,6 +60,7 @@ do_account_password_management(pam_handle_t *pamh)
+@@ -37,6 +37,8 @@
+ #define LONG_DELAY 10
+ /* Delay after other PAM errors, in seconds. */
+ #define SHORT_DELAY 1
++/* Max length of hostname. */
++#define HOSTNAME_MAX 256
+ 
+ static int
+ do_account_password_management(pam_handle_t *pamh)
+@@ -60,6 +62,9 @@ do_account_password_management(pam_handle_t *pamh)
  int get_password(pam_handle_t *pamh, const char *username, const char *tty)
  {
  	uid_t uid = getuid();
-+	char *hostname = getenv("HOSTNAME");
++	char hostname[HOSTNAME_MAX];
++	hostname[HOSTNAME_MAX - 1] = '\0';
++	gethostname(hostname, HOSTNAME_MAX - 1);
  
  	for (;;) {
  		int rc;
-@@ -83,8 +84,8 @@ int get_password(pam_handle_t *pamh, const char *username, const char *tty)
+@@ -83,8 +88,8 @@ int get_password(pam_handle_t *pamh, const char *username, const char *tty)
  			printf(_("The entire console display is now completely locked by %s.\n"),
  			       username);
  		} else {
 -			printf(_("The %s is now locked by %s.\n"), tty,
 -			       username);
-+			printf(_("The %s is now locked by %s on %s.\n"), tty,
-+			       username, hostname);
++			printf(_("The %s on %s is now locked by %s.\n"), tty,
++			       hostname, username);
  			if (is_vt)
  				puts(_("Use Alt-function keys to switch to other virtual consoles."));
  		}
 
---WIyZ46R2i8wDzkSu--
+--rJwd6BRFiFCcLxzm--
 
