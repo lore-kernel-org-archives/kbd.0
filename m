@@ -1,32 +1,18 @@
-Return-Path: <oleg@bulatov.me>
+Return-Path: <esr@thyrsus.com>
 X-Spam-Checker-Version: SpamAssassin 3.4.1 (2015-04-28) on
  sa.local.altlinux.org
 X-Spam-Level: 
-X-Spam-Status: No, score=-2.0 required=5.0 tests=BAYES_00,DKIM_SIGNED,
- DKIM_VALID,DKIM_VALID_AU autolearn=ham autolearn_force=no version=3.4.1
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bulatov.me; s=mail;
- t=1525703772; bh=f8G0Ki/muF4sjl6mznjf7uYHDIrLaeGms+aIKXrrLRc=;
- h=From:Subject:Message-Id:Date:To;
- b=Y7zzvb5SEWsdJgk+KJSBMYQnN0JwmbjVS249ERv3vXdi8b4EF6Q5B+PfUe8qPaFiU
- 8lZUaaOavIj0ytr2M2B37Tg5mrYyq0FU4wUS/U1RtJ3hSvR/Tn1PUwVNZkeIsN+UPu
- sXkKmQAYMontobHnH6yb/5N4g2XBbk/8i9DeMq3Y=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bulatov.me; s=mail;
- t=1525703771; bh=f8G0Ki/muF4sjl6mznjf7uYHDIrLaeGms+aIKXrrLRc=;
- h=From:Subject:Message-Id:Date:To;
- b=mXUSB4ezX/2anuJOIqoh60JlMzvhb9LCszk5Gka3/F7/lw1Db0197z3/axJURDUEw
- ZThpHkGXpVd7rfXoNeD9JwFpN0nqp6HQ+Mq4X3eNLTtjRrmaMK19tNor+VLqj4Aw6T
- m0l9zOERDSlLV9luOCbpF1UeBJEq8RCKUOmQRN88=
-Authentication-Results: smtp1p.mail.yandex.net; dkim=pass header.i=@bulatov.me
-From: Oleg Bulatov <oleg@bulatov.me>
-Content-Type: multipart/signed;
- boundary="Apple-Mail=_577C678D-5BCF-4FC3-AB6F-5C3E19298731";
- protocol="application/pgp-signature"; micalg=pgp-sha256
-Mime-Version: 1.0 (Mac OS X Mail 11.3 \(3445.6.18\))
-Message-Id: <356D93D8-7109-4ECF-9A34-5562D41A65DA@bulatov.me>
-Date: Mon, 7 May 2018 16:36:10 +0200
+X-Spam-Status: No, score=-1.7 required=5.0 tests=BAYES_00, DATE_IN_PAST_03_06, 
+ RP_MATCHES_RCVD autolearn=ham autolearn_force=no version=3.4.1
+X-Mailbox-Line: From nobody Tue Jun 12 15:16:13 2018
+Content-Type: multipart/mixed; boundary="===============4884228166834321139=="
+MIME-Version: 1.0
 To: kbd@lists.altlinux.org
-X-Mailer: Apple Mail (2.3445.6.18)
-Subject: [kbd] plain keycode changes not only the first column
+Message-Id: <20180612191613.AD9F13A4F12@snark.thyrsus.com>
+Date: Tue, 12 Jun 2018 15:16:13 -0400 (EDT)
+From: esr@thyrsus.com
+X-Mailman-Approved-At: Wed, 13 Jun 2018 11:35:00 +0300
+Subject: [kbd] Problems in codepage.1, loadkeys.1
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
 Precedence: list
@@ -39,59 +25,92 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
  <mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Mon, 07 May 2018 14:36:17 -0000
+X-List-Received-Date: Wed, 13 Jun 2018 00:04:16 -0000
 
+--===============4884228166834321139==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
---Apple-Mail=_577C678D-5BCF-4FC3-AB6F-5C3E19298731
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain;
-	charset=utf-8
+This is automatically generated email about markup problems in a man
+page for which you appear to be responsible.  If you are not the right
+person or list, please tell me so I can correct my database.
 
-Hi,
+See http://catb.org/~esr/doclifter/bugs.html for details on how and
+why these patches were generated.  Feel free to email me with any
+questions.  Note: These patches do not change the modification date of
+any manual page.  You may wish to do that by hand.
 
-when a key is defined with exactly one action code, and `plain keycode =
-NNN =3D ACTION` is used after that, it acts as if the `plain` modifier =
-is not present. It changes the key definitions for all modifiers.
-
-Steps to reproduce:
-
-$ cat example.map
-keymaps 0-1
-keycode 46 =3D x
-plain keycode 46 =3D +c
-$ loadkeys ./example.map
-$ dumpkeys -f | grep ' 46=E2=80=99
-
-Expected output:
-
-keycode  46 =3D +c               +X
-
-Actual output:
-
-keycode  46 =3D +c               +C
+I apologize if this message seems spammy or impersonal. The volume of
+markup bugs I am tracking is over five hundred - there is no real
+alternative to generating bugmail from a database and template.
 
 --
-WBR, Oleg
+                             Eric S. Raymond
 
---Apple-Mail=_577C678D-5BCF-4FC3-AB6F-5C3E19298731
+--===============4884228166834321139==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment;
-	filename=signature.asc
-Content-Type: application/pgp-signature;
-	name=signature.asc
-Content-Description: Message signed with OpenPGP
 
------BEGIN PGP SIGNATURE-----
+Problems with codepage.1:
 
-iQEzBAEBCAAdFiEEZMAS6GX2TeYKU4UCUVdIgoAMWSIFAlrwZFoACgkQUVdIgoAM
-WSKlaggAsjHKNztfcgCzSRkOLJLXWJEZ0p5hDBHU2SNked3o4efr5mr6odx29OHF
-CqLlROS9cz4C8uVdN5gSphPxJy7KUv9iDXJ2EKhVQm9gx292vz9a/hYqSZXCKvTC
-d0T5Hv9CJvHFv6aT0TFAeBfaxaP/pSjBQoHScsAvZ0EVHhkYTELG54ZpTkM7jhBV
-EA0s2LMCXD5Iu+Vb4FtIQi2sGKRO/jw4zUEFV2Lh3k5PndD6I2hIrSkZAMRY6sH+
-FxbRhEzfAPZVuoYtGt9SPNNiP7qPBINYFi1jNZgrVNl1VesPXzTGaa9og072Jg75
-8d0mdNZr//QB99nWUWSp+vbY6ATy9w==
-=kMCV
------END PGP SIGNATURE-----
+Broken command synopsis syntax.  This may mean you're using a
+construction in the command synopsis other than the standard
+[ ] | { }, or it may mean you have running text in the command synopsis
+section (the latter is not technically an error, but most cases of it
+are impossible to translate into DocBook markup), or it may mean the
+command syntax fails to match the description.
 
---Apple-Mail=_577C678D-5BCF-4FC3-AB6F-5C3E19298731--
+The incorrect sytntax used to express option alternation cannot be lifted
+to XML.  In addition, use of <> around the filename argument violates
+the normal convention and is unparseable.
+
+--- codepage.1-unpatched	2010-07-24 20:52:28.000000000 -0400
++++ codepage.1	2010-07-24 20:53:50.000000000 -0400
+@@ -7,16 +7,16 @@
+ .B codepage 
+ [ 
+ .I \-c 
+-] | [ 
++| 
+ .I \-l
+-] | 
++| 
+ .I \-L 
+-] | [
++|
+ .I \-a 
+ | 
+ .I nnn
+ ] 
+-.I <file.cpi>
++.I file.cpi
+ 
+ .SH DESCRIPTION
+ The
+
+--===============4884228166834321139==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
+Problems with loadkeys.1:
+
+Unbalanced group in command synopsis. You probably forgot
+to open or close a [ ] or { } group properly.
+
+--- loadkeys.1-unpatched	2018-05-16 19:54:23.148111507 -0400
++++ loadkeys.1	2018-05-16 19:57:02.391029285 -0400
+@@ -7,7 +7,6 @@
+ [
+ .I -a --ascii
+ ] [
+-[
+ .I -b --bkeymap
+ ] [
+ .I -c --clearcompose
+
+--===============4884228166834321139==--
+
 
