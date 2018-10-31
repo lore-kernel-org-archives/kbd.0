@@ -1,24 +1,23 @@
-Return-Path: <gladkov.alexey@gmail.com>
+Return-Path: <ov@annexe3.com>
 X-Spam-Checker-Version: SpamAssassin 3.4.1 (2015-04-28) on
  sa.local.altlinux.org
 X-Spam-Level: 
-X-Spam-Status: No, score=-1.0 required=5.0 tests=BAYES_00, DKIM_ADSP_CUSTOM_MED,
- FREEMAIL_FROM,NML_ADSP_CUSTOM_MED autolearn=no autolearn_force=no
- version=3.4.1
-Date: Wed, 24 Oct 2018 17:14:48 +0200
-From: Alexey Gladkov <gladkov.alexey@gmail.com>
-To: Fredrik Noring <noring@nocrew.org>
-Message-ID: <20181024151448.GV3219@comp-core-i7-2640m-0182e6>
-References: <cover.1539266874.git.noring@nocrew.org>
- <20181022084956.GT3219@comp-core-i7-2640m-0182e6>
- <20181022153738.GA2331@sx9>
+X-Spam-Status: No, score=-1.9 required=5.0 tests=BAYES_00 autolearn=ham
+ autolearn_force=no version=3.4.1
+Date: Wed, 31 Oct 2018 01:48:47 +0100
+From: "Matthieu Ov." <ov@annexe3.com>
+To: kbd@lists.altlinux.org
+Message-ID: <20181031004847.GA6042@t460>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
-In-Reply-To: <20181022153738.GA2331@sx9>
-Cc: kbd@lists.altlinux.org
-Subject: Re: [kbd] [PATCH 0/5] Add Apple USB keyboard models A1048 and A1243,
- Swedish localization
+Content-Transfer-Encoding: 8bit
+User-Agent: Mutt/1.10.1 (2018-07-13)
+X-Ovh-Tracer-Id: 18187505622494119093
+X-VR-SPAMSTATE: OK
+X-VR-SPAMSCORE: 0
+X-VR-SPAMCAUSE: gggruggvucftvghtrhhoucdtuddrgedtkedriedugddvkecutefuodetggdotefrodftvfcurfhrohhfihhlvgemucfqggfjpdevjffgvefmvefgnecuuegrihhlohhuthemucehtddtnecu
+Subject: [kbd] Compose with repeated dead key
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
 Precedence: list
@@ -31,28 +30,34 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
  <mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Wed, 24 Oct 2018 15:14:53 -0000
+X-List-Received-Date: Wed, 31 Oct 2018 00:50:50 -0000
 
-On Mon, Oct 22, 2018 at 05:37:38PM +0200, Fredrik Noring wrote:
-> Hi Alexey,
-> 
-> > You put the product ID in the filename. Do you think the keycodes will be
-> > unique for each product?
-> 
-> For Apple keyboards (at least), I hope that the USB triplet idVendor,
-> idProduct, and bCountryCode can distinctly indicate the proper keymap.
-> 
-> Most variations are due to bCountryCode (localization), with minor
-> differences for idProduct (such as the difference between keycodes 41
-> and 86 for Apple models A1048 and A1243, for example). I would be
-> surprised if they reused idProduct for incompatible products.
-> 
-> It would be very helpful if the kernel could automatically select the
-> corresponding keymap when recognising a known USB-keyboard product.
+Hi list-
 
-OK. Applied. Thanks!
+I am looking for a way to make hitting a dead key twice send the
+corresponding character to the console.
+
+For instance to insert a circumflex '^' I would just want to hit `^^`
+instead of the current `^SPACE` sequence, which I am not used to after
+many years in a X.org environment. There repeating seems to be the
+default..
+
+I am using the stock `fr-bepo` keymap (kbd 2.0.4) where the circumflex
+dead key allows to type characters like '^', 'ê', 'ô', etc, often used
+in the French language.
+
+At first I tried to add the following rule:
+
+    compose '^' '^' to asciicircum
+
+but this doesn't help. Is it because `dead_circumflex` is equivalent to
+the `COMPOSE^` prefix, so repeating it would lead to a
+`COMPOSE^COMPOSE^` sequence instead of the `COMPOSE^^` expected to match
+the `compose` rule?
+
+Regards,
 
 -- 
-Rgrds, legion
+Matthieu Ov.
 
 
