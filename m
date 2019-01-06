@@ -1,23 +1,25 @@
-Return-Path: <ah@fatal.se>
+Return-Path: <noring@nocrew.org>
 X-Spam-Checker-Version: SpamAssassin 3.4.1 (2015-04-28) on
  sa.local.altlinux.org
 X-Spam-Level: 
-X-Spam-Status: No, score=-0.9 required=5.0 tests=BAYES_00,RDNS_DYNAMIC
- autolearn=no autolearn_force=no version=3.4.1
-Date: Fri, 9 Nov 2018 10:58:48 +0100
-From: Andreas Henriksson <andreas@fatal.se>
-To: s3v <c0llapsed@yahoo.it>, 913252@bugs.debian.org
-Message-ID: <20181109095848.ftitkgulmatrcfhw@fatal.se>
-References: <ebae7312-f533-c181-4202-07d56640c35f@yahoo.it>
+X-Spam-Status: No, score=-1.9 required=5.0 tests=BAYES_00 autolearn=ham
+ autolearn_force=no version=3.4.1
+X-Virus-Scanned: Debian amavisd-new at bahnhof.se
+Date: Sun, 6 Jan 2019 09:37:35 +0100
+From: Fredrik Noring <noring@nocrew.org>
+To: Alexey Gladkov <gladkov.alexey@gmail.com>
+Message-ID: <20190106083735.GA10014@sx9>
+References: <cover.1539266874.git.noring@nocrew.org>
+ <20181022084956.GT3219@comp-core-i7-2640m-0182e6>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <ebae7312-f533-c181-4202-07d56640c35f@yahoo.it>
-User-Agent: NeoMutt/20170113 (1.7.2)
-X-Mailman-Approved-At: Fri, 09 Nov 2018 13:10:34 +0300
-Cc: Alexey Gladkov <gladkov.alexey@gmail.com>, kbd@lists.altlinux.org
-Subject: Re: [kbd] [Pkg-kbd-devel] Bug#913252: loadkeys: segmentation fault
- with a very long file name
+In-Reply-To: <20181022084956.GT3219@comp-core-i7-2640m-0182e6>
+User-Agent: Mutt/1.10.1 (2018-07-13)
+X-Mailman-Approved-At: Wed, 09 Jan 2019 15:51:48 +0300
+Cc: kbd@lists.altlinux.org
+Subject: Re: [kbd] [PATCH 0/5] Add Apple USB keyboard models A1048 and A1243,
+ Swedish localization
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
 Precedence: list
@@ -30,52 +32,37 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
  <mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Fri, 09 Nov 2018 09:58:54 -0000
+X-List-Received-Date: Sun, 06 Jan 2019 08:37:43 -0000
 
-Control: tags -1 upstream
+Hi Alexey,
 
-Hello s3v,
+> > The top row keys with printed feature icons are normally used to control
+> > features such as volume adjustments in macOS. They can also be used as
+> > function keys (F1-F19) by holding the Fn key. The default behaviour of
+> > the Fn key can be reversed.
 
-Thanks for your bug report.
+I have discovered a better way to reverse the function keys. It turns out
+that the keys can be reversed by the setting the fnmode parameter to 2 for
+the apple_hid kernel module. This can be done by for example
 
-On Thu, Nov 08, 2018 at 07:06:36PM +0100, s3v wrote:
-> Package: kbd
-> Version: 2.0.4-4
-> Severity: important
+# echo 2 >/sys/module/hid_apple/parameters/fnmode
 
-Why important? This seems mostly cosmetical to me so why not minor?
+One advantage with this method (as opposed to the reversed keymap files)
+is that the function keys remain reversed with X11 as well. The apple_hid
+kernel module needs to loaded regardless.
 
-> 
-> Dear maintainer,
-> 
-> loadkeys segfaults with a very long file name and if the "-b" or "-m" option
-> was specified:
-> 
->  $ foo="0"; for i in {1..6000}; do foo="$foo$i"; done; loadkeys -b $foo
->  segmentation fault
-> 
->  $ loadkeys -b $foo
->  segmentation fault
+> >  data/keymaps/mac/all/apple-a1048-sv.map            | 70 ++++++++++++++++++
+> >  data/keymaps/mac/all/apple-a1243-sv-fn-reverse.map | 13 ++++
+> >  data/keymaps/mac/all/apple-a1243-sv.map            | 17 +++++
+> >  .../all/apple-internal-0x0253-sv-fn-reverse.map    | 15 ++++
+> >  data/keymaps/mac/all/apple-internal-0x0253-sv.map  | 15 ++++
+> >  data/keymaps/mac/include/apple-a1048-base.inc      | 85 ++++++++++++++++++++++
+> >  .../keymaps/mac/include/apple-a1243-fn-reverse.inc | 51 +++++++++++++
+> >  data/keymaps/mac/include/apple-a1243-fn.inc        | 52 +++++++++++++
+> >  8 files changed, 318 insertions(+)
 
-This is caused by calls like these in src/libkeymap/findfile.c :
-        strcpy(fp->pathname, filename);
+Therefore I suggest that we remove the map files named apple-*-reverse.*
+and instead refer to the use of the fnmode parameter. Would you agree?
 
-fp->pathname is MAXPATHLEN size and filenames are assumed to fit.
-(The oversized filename apparently corrupts argv here which causes
-a crash soon after the lk_findfile calls when argv is dereferenced.)
-
-This is done in atleast two places.
-
-Even with that fixed (with strncpy and null-terminating the string)
-there are followup bugs, like checking filename/fname rather than
-operating on fp->pathname.
-Possibly prepending a simple condition like this should prevent
-the entire mess:
-	if (strlen(filename) >= MAXPATHLEN) return ERR;
-
-Given the situation I'm to lazy to propose a patch. Leaving it up
-to whoever decides about which way to go.
-
-Regards,
-Andreas Henriksson
+Fredrik
 
