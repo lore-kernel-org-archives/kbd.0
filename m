@@ -1,19 +1,44 @@
-Return-Path: <gladkov.alexey@gmail.com>
+Return-Path: <mforney@mforney.org>
 X-Spam-Checker-Version: SpamAssassin 3.4.1 (2015-04-28) on
  sa.local.altlinux.org
 X-Spam-Level: 
-X-Spam-Status: No, score=-1.0 required=5.0 tests=BAYES_00, DKIM_ADSP_CUSTOM_MED,
- FREEMAIL_FROM,NML_ADSP_CUSTOM_MED autolearn=no autolearn_force=no
- version=3.4.1
-Date: Wed, 26 Jun 2019 12:34:20 +0200
-From: Alexey Gladkov <gladkov.alexey@gmail.com>
-To: Linux console tools development discussion <kbd@lists.altlinux.org>
-Message-ID: <20190626103420.GF10968@localhost.localdomain>
+X-Spam-Status: No, score=-1.9 required=5.0 tests=BAYES_00,DKIM_SIGNED,
+ DKIM_VALID autolearn=ham autolearn_force=no version=3.4.1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=mforney-org.20150623.gappssmtp.com; s=20150623;
+ h=from:to:subject:date:message-id:mime-version
+ :content-transfer-encoding;
+ bh=nE8t9a1/AG6QKluZ+XwecEiunbXvu3wNCRvFH3ZiaCE=;
+ b=dUO6hTGxMrFnk+IVE3BlZcMVt3QlgnnwmblUWmJNX80LmqqdRaWSlFVNkzY/h1Eyvu
+ j0hyZePTad+1DgPYQAiIN+g8LhgpQPK8l52s/aC1K48s1jr7tq9jBBabT49tfvrsaOPA
+ ommTFp4v+SW3UMK5OgrOnQK6bFfEiGVKIRDRS69kh1PrOjQpe2cf4+XC6mFC0UG9CWIE
+ tS/gNAT9S3jeFoDp/R5Zo0V/O2phx19hbJOM6Bq1/RdAK9yzl84do3Jva/mMXbzJgyER
+ Wuii5VX8IhgynFdsobxTSo7dvwUhFAo/VSNiML1LS9WbDHLjeV064w62umph3Fnh7lp+
+ wE2A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20161025;
+ h=x-gm-message-state:from:to:subject:date:message-id:mime-version
+ :content-transfer-encoding;
+ bh=nE8t9a1/AG6QKluZ+XwecEiunbXvu3wNCRvFH3ZiaCE=;
+ b=tPXqpMHECbsGmF8qrtyuOLtqmGilqyli67lKfxFPThKJH/0HzmyOL0TWdTsOknQ5Dq
+ nWORYFXITb21TRK7yz0eg0ybdMeQbCQR4fP1xFwzgSXAnA313okdPRqWbqhTrdjQAJMx
+ R4+rMtWbiQ4XMBog6G0i5RqpYanuGm4XDANR7UVfitErFrI8aZOCkKbdg8rx5JjmiFjW
+ Dq5BwPWdEwYGr6NN3tE6o9QDYlHx6zYEW9THi9HBX7ryJpikBaelHzaL1dlvHOE9FyVF
+ 3HX4An0uxytPbqVuUxLGiFoU1U5kGc35E5oHEMxhWxbxEYkFLisrglyVSqneJ0VsBZ0+
+ zu1A==
+X-Gm-Message-State: APjAAAW2wRY6DySIc+7xizkziU/2GSzNesZu0SSctrPmDEFb6ZQlRfOC
+ z2trbnEtFdXk2w/qsMJZp1eXr3Uo9zn58A==
+X-Google-Smtp-Source: APXvYqw6yqPIcAYN4ZMUqfGhovMGOVwe7ItStpn9syfoqwwcaWZC0zj0jLrS+5pbCcr2WYzfatHzpw==
+X-Received: by 2002:a63:f953:: with SMTP id q19mr1268527pgk.367.1561603296420; 
+ Wed, 26 Jun 2019 19:41:36 -0700 (PDT)
+From: Michael Forney <mforney@mforney.org>
+To: kbd@lists.altlinux.org
+Date: Wed, 26 Jun 2019 19:41:35 -0700
+Message-Id: <20190627024135.11424-1-mforney@mforney.org>
+X-Mailer: git-send-email 2.20.1
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha1;
- protocol="application/pgp-signature"; boundary="fXStkuK2IQBfcDe+"
-Content-Disposition: inline
-Subject: [kbd] [ANNOUNCE] kbd-2.0.90
+Content-Transfer-Encoding: 8bit
+Subject: [kbd] [PATCH] libkeymap: Include sys/types.h in array.h for ssize_t
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
 Precedence: list
@@ -26,148 +51,28 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
  <mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Wed, 26 Jun 2019 10:34:24 -0000
+X-List-Received-Date: Thu, 27 Jun 2019 02:41:44 -0000
 
+This fixes the build with musl libc.
 
---fXStkuK2IQBfcDe+
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Signed-off-by: Michael Forney <mforney@mforney.org>
+---
+ src/libkeymap/keymap/array.h | 1 +
+ 1 file changed, 1 insertion(+)
 
-Greetings!
+diff --git a/src/libkeymap/keymap/array.h b/src/libkeymap/keymap/array.h
+index 43a5198..3ff0af0 100644
+--- a/src/libkeymap/keymap/array.h
++++ b/src/libkeymap/keymap/array.h
+@@ -2,6 +2,7 @@
+ #define LK_ARRAY_H
+ 
+ #include <sys/param.h>
++#include <sys/types.h>
+ 
+ /**
+  * @brief Basic structure for array implementation.
+-- 
+2.20.1
 
-Since accumulated a lot of important changes I am planning a new stable
-release. I decided to change the release versioning rules. I will bump the
-major and minor version number for each stable release. The patch version
-will change for beta and pre-releases.
-
-To summarize, the next stable release will be 2.1.0 while 2.0.9x is
-a pre-releases.
-
-Feedback and bug reports, as always, are welcomed.
-
-ChangeLog:
-
-Alexey Gladkov (45):
-      Add libfindfile
-      libfindfile: Fix build warnings
-      Add includes to fix build
-      Rename libfindfile -> src/libkbdfile
-      Update docs and add info how to contribute
-      Fix keymaps compression
-      dvorak-programmer keymap key error
-      Merge COPYING and CREDITS, add LICENSE
-      Remove garbage
-      Add code coverage
-      Move common code to separate internal library
-      Rewrite libkbdfile library
-      Fix memory leak
-      vlock: Fix build warnings
-      Fix build warnings (part 1)
-      Fix build warnings (part 2)
-      Update travis file
-      Fix build warnings (part 3)
-      Revert "Fix memory leaks"
-      Fix build error
-      Add help and version options
-      Add help and version options
-      Add Arabic layout from Debian
-      openvt: initialize variable to make a static analyzer happy
-      kbdrate: Add help and long options
-      kbdrate: Add option to print current values
-      kbdrate: Do not define useless function
-      Update kbdrate.8 manpage
-      kbdinfo: Add long options and manpage
-      setvtrgb: Add long options and --console option
-      Rewrite autogen.sh and update autotools stuff
-      Refactor tests and remove dependency on libcheck
-      libkbdfile: Check pathname variable size when it is filled
-      setmetamode: Add long options and update manpage
-      Move attributes to headers
-      Update Travis CI
-      Add verbosity for charset generation
-      Use EX_USAGE exit code for bad usage
-      libkeymap: Fix build warnings
-      openvt: Check vtname variable size when it is filled
-      libkbdfile: free namelist
-      Initialize the kbdfile context internally if necessary
-      Update Doxyfile and add some documentation
-      Update po
-      v2.0.90
-
-Andreas Henriksson (1):
-      setmetamode: use unsigned int type for KDGKBMETA / KDSKBMETA
-
-Balint Reczey (1):
-      kbd_mode: Add -f option and deny dangerous mode switches without it
-
-Ben Blain (1):
-      Add dvorak-ukp.map
-
-Eric S. Raymond (2):
-      Problems with codepage.1
-      Problems with loadkeys.1
-
-Erlend Pedersen (1):
-      Renamed dvorak/no keymap to avoid shadowing qwerty/no.
-
-Fredrik Noring (5):
-      Add Apple USB keyboard model A1048 with keypad, plastic, Swedish
-      Add Apple USB keyboard model A1243 with keypad, aluminium, Swedish
-      Add Apple USB keyboard model A1243, Swedish, reverse function keys
-      Add Apple USB keyboard/trackpad (ISO), Swedish
-      Add Apple USB keyboard/trackpad (ISO), Swedish, reverse function keys
-
-Garry Filakhtov (1):
-      configure.ac: Fix logic of vlock configure switch
-
-Hagbard Celine (1):
-      Please accept this patch to make Norwegian kb-layout actually match t=
-he markings on most Norwegian keyboards.
-
-Leonard Lausen (1):
-      Add neo layout and neo.map
-
-Mateusz Piotrowski (1):
-      Fix a typo in the openvt help message
-
-Oleg Bulatov (1):
-      Check existance of map before dumping it
-
-Petter Thorsen (1):
-      Create mac-no-latin1.map keymap
-
-Vitezslav Crhonek (3):
-      Fix infinite loop of vlock if locked VC is closed
-      Fix memory leaks
-      Fix typo in man loadkeys
-
-Zt (1):
-      Add sr-latin keymap
-
---=20
-Rgrds, legion
-
-
---fXStkuK2IQBfcDe+
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQIcBAEBAgAGBQJdE0osAAoJEKRaulRM/9Q0c+gQAImqA1KIBipREcvlSsKfKZKM
-YQzidA3OajeBFjMS59ApAY0xQ/0wed3XQlSId57yokVetVo5INTApzURvpcmx95T
-VL3Mv9/ZDFJlY69FQUsbvyyMjfn03SIZKQHkwnzRY3DrII3VHgUU3OuqVw1/y5cP
-N47EKJBB8hmZ/k8ezhyep0KPk1R/JD4ylQCqniYTWaObVvhcjdrgG8OG6q3iRAcN
-SnNqtJVnBotzE5pdxZb42UNDk8c6FXn/JF0h83incs1ZLG7w+BV6+/Eixa2XCQsQ
-JzerKV+iZcKytuSHHmoGPUgWUdypr9Qdzdxq6NQYo5NikVMP8UkPcduOgGaTOkj7
-58pSyh/i7Awo0G2N4GmchNxNAbnaImH2HxKcJZ5sF8FskuCxrHi0aMohcaRcyv1Q
-vaYEJMrrFf2sRTbG3vnHE1R2ZPj4wwdUjssC5EVHTi8jtrEDMOgpKSOOImGRPfpt
-zuVAxFYfhas916psJtiTN8oT1Gwt3f4tw6TSEBG5QC+eoKp0xdxI374Z1HO2+gnb
-ARoSR6io/5Y6ZnLofb1VCKvDfTp35bBRrIwnHz8jtbb9pm2KAFS2xOSgdEX3d9Gl
-VvIv31w5vqeBEkxMDLcXJT8GrRKm4ZEKc6zpULvyZ7fJioS0ONgczvuDi1VtYHb1
-evNdWbQWibehysegyVlo
-=8QRx
------END PGP SIGNATURE-----
-
---fXStkuK2IQBfcDe+--
 
