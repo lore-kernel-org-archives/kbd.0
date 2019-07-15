@@ -5,20 +5,14 @@ X-Spam-Level:
 X-Spam-Status: No, score=-1.0 required=5.0 tests=BAYES_00, DKIM_ADSP_CUSTOM_MED,
  FREEMAIL_FROM,NML_ADSP_CUSTOM_MED autolearn=no autolearn_force=no
  version=3.4.1
-Date: Thu, 11 Jul 2019 21:22:35 +0200
+Date: Mon, 15 Jul 2019 13:56:36 +0200
 From: Alexey Gladkov <gladkov.alexey@gmail.com>
-To: Vladislav Ivanishin <vlad@ispras.ru>
-Message-ID: <20190711192235.GH19890@Legion-PC.fortress>
-References: <87v9xcugq3.fsf@ispras.ru>
- <87ef2wxxbu.fsf@ispras.ru>
+To: Linux console tools development discussion <kbd@lists.altlinux.org>
+Message-ID: <20190715115635.GM19890@Legion-PC.fortress>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <87ef2wxxbu.fsf@ispras.ru>
-Cc: kbd@lists.altlinux.org
-Subject: Re: [kbd] [Lint][Bug report] src/openvt.c:386: 'pid' may be used
- uninitialized
+Subject: [kbd] [ANNOUNCE] kbd-2.1.0
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
 Precedence: list
@@ -31,45 +25,36 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
  <mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Thu, 11 Jul 2019 19:22:40 -0000
+X-List-Received-Date: Mon, 15 Jul 2019 11:56:41 -0000
 
-On Thu, Jul 11, 2019 at 09:03:49PM +0300, Vladislav Ivanishin wrote:
-> Sorry, I didn't get your reply (not sure what the actual reason is, but
-> it seems as if you've only replied to the list, and I am not subscribed)
-> so I've just read it today in the archives.
-> 
-> > On Tue, Jun 11, 2019 at 09:20:04PM +0300, Vladislav Ivanishin wrote:
-> > > Hi,
-> > > 
-> > > I've found this bug using a static analyzer (slightly improved GCC).
-> > > 
-> > > Consider variable `pid` in function main from src/openvt.c:
-> > > 
-> > > src/openvt.c:166:       int opt, pid, i;
-> > > src/openvt.c:303:       if (direct_exec || ((pid = fork()) == 0)) {
-> > > src/openvt.c:386:       if (pid < 0)
-> > > src/openvt.c:393:               waitpid(pid, &retval, 0);
-> > > 
-> > > If direct_exec is TRUE, then pid doesn't get initialized, but it is used
-> > > outside the conditional regardless of that.
-> > 
-> > This is not a bug. If direct_exec is TRUE we will never be on line 386.
-> 
-> Oh, I didn't realize that; my bad, thanks for pointing this out.
-> 
-> The real issue preventing the analyzer (i.e. the compiler) from seeing
-> this as well is kbd_error lacking the noreturn attribute.
-> 
-> > To make linter happy, I’ll make pid = 0.
-> 
-> So a more proper fix would be adding the attribute in the header file.
-> It would also make other compiler analyses/optimizations more effective.
+kbd 2.1.0 Release Notes
+=======================
 
-I already did it recently:
+The kbd-2.1.0 is available at
 
-https://github.com/legionus/kbd/commit/93689a202aeae8707c59c67aa1af5a36c27fba6c
+ftp://ftp.kernel.org/pub/linux/utils/kbd/
+ftp://ftp.altlinux.org/pub/people/legion/kbd/
 
--- 
+Git repository
+--------------
+
+git://git.kernel.org/pub/scm/linux/kernel/git/legion/kbd.git
+git://git.altlinux.org/people/legion/packages/kbd.git
+https://github.com/legionus/kbd.git
+
+Feedback and bug reports, as always, are welcomed.
+
+Changelog since kbd-2.0.90
+
+Alexey Gladkov (2):
+      Update help messages
+      v2.1.0
+
+Michael Forney (2):
+      libkeymap: Include sys/types.h in array.h for ssize_t
+      libkeymap: Avoid pointer arithmetic on `void *`
+
+--
 Rgrds, legion
 
 
