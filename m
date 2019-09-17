@@ -1,20 +1,22 @@
-Return-Path: <christoph.pleger@cs.uni-dortmund.de>
+Return-Path: <gladkov.alexey@gmail.com>
 X-Spam-Checker-Version: SpamAssassin 3.4.1 (2015-04-28) on
  sa.local.altlinux.org
 X-Spam-Level: 
-X-Spam-Status: No, score=-3.3 required=5.0 tests=BAYES_00,RP_MATCHES_RCVD
- autolearn=ham autolearn_force=no version=3.4.1
+X-Spam-Status: No, score=-1.0 required=5.0 tests=BAYES_00, DKIM_ADSP_CUSTOM_MED,
+ FREEMAIL_FROM,NML_ADSP_CUSTOM_MED autolearn=no autolearn_force=no
+ version=3.4.1
+Date: Tue, 17 Sep 2019 15:31:48 +0200
+From: Alexey Gladkov <gladkov.alexey@gmail.com>
+To: Ben Pfaff <blp@cs.stanford.edu>
+Message-ID: <20190917133148.4tnk4b6x2ayhggxr@Legion-PC.fortress>
+Mail-Followup-To: Ben Pfaff <blp@cs.stanford.edu>, kbd@lists.altlinux.org
+References: <20190906022235.30572-1-blp@cs.stanford.edu>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII;
- format=flowed
-Content-Transfer-Encoding: 7bit
-Date: Tue, 17 Sep 2019 13:18:25 +0200
-From: Christoph Pleger <christoph.pleger@cs.uni-dortmund.de>
-To: kbd@lists.altlinux.org
-Message-ID: <e47d99f51a74221d9c74eee781ba461c@cs.uni-dortmund.de>
-X-Sender: christoph.pleger@cs.uni-dortmund.de
-User-Agent: Roundcube Webmail/1.3.9
-Subject: [kbd] openvt and virtual terminals
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20190906022235.30572-1-blp@cs.stanford.edu>
+Cc: kbd@lists.altlinux.org
+Subject: Re: [kbd] [PATCH] setfont: Add option -d to double size of font.
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
 Precedence: list
@@ -27,27 +29,23 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
  <mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Tue, 17 Sep 2019 11:18:30 -0000
+X-List-Received-Date: Tue, 17 Sep 2019 13:31:57 -0000
 
-Hello,
+On Thu, Sep 05, 2019 at 07:22:35PM -0700, Ben Pfaff wrote:
+> On high pixel density systems, such as 4k displays, typical font sizes like
+> 8x16 are illegible to most readers.  One solution would be to install and
+> use fonts that are designed for these displays, but currently these are not
+> widely available and perhaps they will never be available in all the same
+> varieties as the low-density fonts that have been used for a long time.
+> 
+> This patch introduces an alternative: it implements a -d option to setfont
+> that causes each pixel to be doubled along each axis (which actually
+> quadruples the size of the font).  It makes all of the traditional fonts
+> usable on high-DPI display.
 
-I want to use openvt from the kbd project to open a new virtual terminal 
-and start a wayland session there. But after entering 'openvt -s -w -- 
-dbus-run-session startplasmacompositor' on tty1, the KDE Wayland session 
-did not start on a new virtual terminal, but on tty1. So, I tried to 
-start a shell session first with 'openvt -s -w -- /bin/bash' and then, 
-on the new virtual terminal, start the Wayland session with 
-'dbus-run-session startplasmacompositor'. Though the first of these 
-commands successfully opened a shell session on a new virtual terminal, 
-the second command caused a switch back to tty1 and again, the KDE 
-session opened there, and the new VT was only used for textual 
-stdout/stderr.
+Why you do not want to use/create bigger font ?
 
-So, my question is how to give all control for the new process to the 
-new virtual terminal and let the process started on the new VT 
-completely forget about the virtual terminal on which its parent process 
-was started.
+-- 
+Rgrds, legion
 
-Regards
-   Christoph
 
