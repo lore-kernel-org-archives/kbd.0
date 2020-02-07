@@ -1,19 +1,23 @@
-Return-Path: <hannes.winkler@st.ovgu.de>
+Return-Path: <gladkov.alexey@gmail.com>
 X-Spam-Checker-Version: SpamAssassin 3.4.1 (2015-04-28) on
  sa.local.altlinux.org
 X-Spam-Level: 
-X-Spam-Status: No, score=-3.3 required=5.0 tests=BAYES_00,RP_MATCHES_RCVD
- autolearn=ham autolearn_force=no version=3.4.1
-From: Hannes Winkler <hannes.winkler@st.ovgu.de>
-To: kbd@lists.altlinux.org
-Message-ID: <a43a5a6e-1c0e-d738-ed5b-0b72be9d7a99@st.ovgu.de>
-Date: Wed, 15 Jan 2020 10:14:29 +0100
-User-Agent: Mozilla/5.0 (Windows NT 10.0; WOW64; rv:68.0) Gecko/20100101
- Thunderbird/68.3.1
+X-Spam-Status: No, score=-1.0 required=5.0 tests=BAYES_00, DKIM_ADSP_CUSTOM_MED,
+ FREEMAIL_FROM,NML_ADSP_CUSTOM_MED autolearn=no autolearn_force=no
+ version=3.4.1
+Date: Fri, 7 Feb 2020 11:11:45 +0100
+From: Alexey Gladkov <gladkov.alexey@gmail.com>
+To: Hannes Winkler <hannes.winkler@st.ovgu.de>
+Message-ID: <20200207101145.2ntnc6oopq7vrxom@comp-core-i7-2640m-0182e6>
+Mail-Followup-To: Hannes Winkler <hannes.winkler@st.ovgu.de>,
+ kbd@lists.altlinux.org
+References: <a43a5a6e-1c0e-d738-ed5b-0b72be9d7a99@st.ovgu.de>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8; format=flowed
-Content-Transfer-Encoding: 7bit
-Subject: [kbd] add keymap loading for event devices
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <a43a5a6e-1c0e-d738-ed5b-0b72be9d7a99@st.ovgu.de>
+Cc: kbd@lists.altlinux.org
+Subject: Re: [kbd] add keymap loading for event devices
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
 Precedence: list
@@ -26,26 +30,32 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
  <mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Wed, 15 Jan 2020 09:14:35 -0000
+X-List-Received-Date: Fri, 07 Feb 2020 10:11:48 -0000
 
-Good morning,
+On Wed, Jan 15, 2020 at 10:14:29AM +0100, Hannes Winkler wrote:
+> Good morning,
+> 
+> there's currently no way to easily apply a keymap (given as a keymap file)
+> to an event device.
 
-there's currently no way to easily apply a keymap (given as a keymap 
-file) to an event device.
+I'm not sure that I understand what kind of devices you are talking about.
+Can you explain more ?
 
-What do you think about adding such a feature to loadkeys? That'd also 
-enable udev to easily apply the system keymap to hotplugged event devices.
+> What do you think about adding such a feature to loadkeys? That'd also
+> enable udev to easily apply the system keymap to hotplugged event devices.
 
-Keymaps are practically the only thing evdevs keep as global state 
-(everything else on a per-fd basis), so you don't need to apply the 
-keymap every time you open an evdev. It's sufficient to apply the keymap 
-to the evdev once, when it's plugged in - loadkeys would be perfect for 
-this.
+Yes. If it will be useful.
 
-I'd be willing to contribute if you agree to add this feature to loadkeys.
+> Keymaps are practically the only thing evdevs keep as global state
+> (everything else on a per-fd basis), so you don't need to apply the keymap
+> every time you open an evdev. It's sufficient to apply the keymap to the
+> evdev once, when it's plugged in - loadkeys would be perfect for this.
+> 
+> I'd be willing to contribute if you agree to add this feature to loadkeys.
 
-Best regards,
-Hannes Winkler
+Patches are welcome :)
 
+-- 
+Rgrds, legion
 
 
