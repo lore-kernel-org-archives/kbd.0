@@ -5,19 +5,17 @@ X-Spam-Level:
 X-Spam-Status: No, score=-1.0 required=5.0 tests=BAYES_00, DKIM_ADSP_CUSTOM_MED,
  FREEMAIL_FROM,NML_ADSP_CUSTOM_MED autolearn=no autolearn_force=no
  version=3.4.1
-Date: Fri, 7 Feb 2020 11:11:45 +0100
+Date: Sun, 23 Feb 2020 18:36:39 +0100
 From: Alexey Gladkov <gladkov.alexey@gmail.com>
-To: Hannes Winkler <hannes.winkler@st.ovgu.de>
-Message-ID: <20200207101145.2ntnc6oopq7vrxom@comp-core-i7-2640m-0182e6>
-Mail-Followup-To: Hannes Winkler <hannes.winkler@st.ovgu.de>,
- kbd@lists.altlinux.org
-References: <a43a5a6e-1c0e-d738-ed5b-0b72be9d7a99@st.ovgu.de>
+To: Linux console tools development discussion <kbd@lists.altlinux.org>
+Message-ID: <20200223173639.qf7fwnbxa6dihknn@comp-core-i7-2640m-0182e6>
+References: <20191206165759.81e4f6e3b62f22433ef27c65@urjc.es>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
-In-Reply-To: <a43a5a6e-1c0e-d738-ed5b-0b72be9d7a99@st.ovgu.de>
-Cc: kbd@lists.altlinux.org
-Subject: Re: [kbd] add keymap loading for event devices
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20191206165759.81e4f6e3b62f22433ef27c65@urjc.es>
+Subject: Re: [kbd] [PATCH] libkeymap: Fix mk_mapname for the plain map
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
 Precedence: list
@@ -30,30 +28,22 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
  <mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Fri, 07 Feb 2020 10:11:48 -0000
+X-List-Received-Date: Sun, 23 Feb 2020 17:36:43 -0000
 
-On Wed, Jan 15, 2020 at 10:14:29AM +0100, Hannes Winkler wrote:
-> Good morning,
-> 
-> there's currently no way to easily apply a keymap (given as a keymap file)
-> to an event device.
+On Fri, Dec 06, 2019 at 03:58:03PM +0000, Javier Pello García wrote:
+> mk_mapname did not correctly return "plain" for the plain map
+> (no modifier set) if it had already been called, as it did not
+> correctly reset the static buffer that it uses for the map name.
+> When mk_mapname is called for the first time from the first loop
+> in lk_dump_ctable, all is fine, since buf has not been used yet
+> and it is initialised to 0. However, when it is called again for
+> the plain map from the second loop in lk_dump_ctable, buf already
+> contains a value (left over from the last iteration in the first
+> loop), and then strcat appends "plain" to that value instead of
+> overwriting it, resulting in a bogus value.
 
-I'm not sure that I understand what kind of devices you are talking about.
-Can you explain more ?
-
-> What do you think about adding such a feature to loadkeys? That'd also
-> enable udev to easily apply the system keymap to hotplugged event devices.
-
-Yes. If it will be useful.
-
-> Keymaps are practically the only thing evdevs keep as global state
-> (everything else on a per-fd basis), so you don't need to apply the keymap
-> every time you open an evdev. It's sufficient to apply the keymap to the
-> evdev once, when it's plugged in - loadkeys would be perfect for this.
-> 
-> I'd be willing to contribute if you agree to add this feature to loadkeys.
-
-Patches are welcome :)
+Thanks for report. To fix this, it is enough to replace strcat with
+strcpy. Fixed. Thanks!
 
 -- 
 Rgrds, legion
