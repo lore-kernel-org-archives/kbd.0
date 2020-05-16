@@ -1,21 +1,45 @@
-Return-Path: <gladkov.alexey@gmail.com>
+Return-Path: <audobra@gmail.com>
 X-Spam-Checker-Version: SpamAssassin 3.4.1 (2015-04-28) on
  sa.local.altlinux.org
 X-Spam-Level: 
-X-Spam-Status: No, score=-1.0 required=5.0 tests=BAYES_00, DKIM_ADSP_CUSTOM_MED,
- FREEMAIL_FROM,NML_ADSP_CUSTOM_MED autolearn=no autolearn_force=no
+X-Spam-Status: No, score=-2.0 required=5.0 tests=BAYES_00,DKIM_SIGNED,
+ DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FROM autolearn=ham autolearn_force=no
  version=3.4.1
-Date: Wed, 1 Apr 2020 20:28:22 +0200
-From: Alexey Gladkov <gladkov.alexey@gmail.com>
-To: Massimo Masotti <massimo.masotti.1960@gmail.com>
-Message-ID: <20200401182822.3uzonb5kn337gt7u@comp-core-i7-2640m-0182e6>
-References: <CAL=N41=dFPCtZCaAE36MVkL91PZV4eSpt-BJ=MVnvC-Q0btNGA@mail.gmail.com>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
+ h=date:from:to:subject:message-id:mime-version:content-disposition
+ :content-transfer-encoding;
+ bh=ep4QgsxdMJfH4Wap40tsZUcIrmVrErbpbsleNZZf8Po=;
+ b=hzpgVOrmhQZXD5wg/7+5KVyAAMeYMneZHUcGh62CVj/4ITVQ3rsTpAR0em1OxR9X3d
+ DIfMhhpLiP6alzTbjlxCEd1tJGaivM2v1gkzLfepIRwKN3vU0BU+6abHDh1MPw5tDfhG
+ Yg+DTRPNg9Q0/eniJ+Feu+ASOQv1xmNd9ZUGoBwC/h7fmgftfUrlwUXtFg37voS8XKC7
+ zXAnKhxACloq/DwvOGOelbOzGxCoN5i6RfkpT/u0yDCLX1wJpWZ28LYtvsh8SJY5bwg3
+ bRT9MuVFXYaPkZFUqxrYxE7CKE8dtUnS3De9o3tLfn3AqsdaKGejQggzE+1oZUHjihSr
+ znpQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20161025;
+ h=x-gm-message-state:date:from:to:subject:message-id:mime-version
+ :content-disposition:content-transfer-encoding;
+ bh=ep4QgsxdMJfH4Wap40tsZUcIrmVrErbpbsleNZZf8Po=;
+ b=a9igQE1vml4dQRP7su+coMTJrHpgqxMHNYwq8SQgtUjMO7urUhYbpsFtIY+NzYEbLi
+ sm2mXr4Wn4h4jXREsvt9IZUGUzntZYeht5etKdH2P/WMkWIK1IYjpVObjU/QCls/ydwu
+ DP0iUtn45QAdzYTJs6KFP5dGkQhvgzhcq4u94Qc28Ww9QQ+WvJgTrvfIb35atT/ESRMy
+ 132xWzdNJu2abX5B+eg5dH6Ch4xHg5uJs3uWfFJH5jof6CXvzLiqUtAcB/rpU2i9SWkf
+ gU7voGSi/bOQOkUHNLUWDABPa9OF62XgVM3mt9Ty5pcdqZIVXlPgCn682j7Xtyk6752O
+ NJhA==
+X-Gm-Message-State: AOAM532NYJOKOZIBEL8DXWIN09r3N38oB0d3TRfosF7AlGUJabi+QSO5
+ h3I598zTJYM63AbCtJ8ru6oabOY6xJY=
+X-Google-Smtp-Source: ABdhPJyS4IAFA1BLpvYLaLtOdIJliK9W3Lbq/nIqp5Zi/KN8QNaCNF83EJeWIwz+REEqcSvUdM5/+Q==
+X-Received: by 2002:a5d:6581:: with SMTP id q1mr10880289wru.360.1589646012276; 
+ Sat, 16 May 2020 09:20:12 -0700 (PDT)
+Date: Sat, 16 May 2020 18:20:09 +0200
+From: DGSJ <audobra@gmail.com>
+To: kbd@lists.altlinux.org
+Message-ID: <20200516162009.GA8332@i7>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <CAL=N41=dFPCtZCaAE36MVkL91PZV4eSpt-BJ=MVnvC-Q0btNGA@mail.gmail.com>
-Cc: Linux console tools development discussion <kbd@lists.altlinux.org>
-Subject: Re: [kbd] Patch
+Content-Transfer-Encoding: 8bit
+Subject: [kbd] Plus instead acute accent
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
 Precedence: list
@@ -28,30 +52,52 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
  <mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Wed, 01 Apr 2020 18:28:56 -0000
+X-List-Received-Date: Sat, 16 May 2020 16:20:18 -0000
 
-On Wed, Apr 01, 2020 at 06:24:37PM +0000, Massimo Masotti wrote:
-> Good morning,
-> I think I have discovered a bug in kbd-2.2.0 in the program 'loadkeys'.
-> 
-> The first row of the table 'key_maps[MAX_NR_KEYMAPS]' of the generated file
-> would be, in my mind,
-> 
-> plain_map, shift_map, altgr_map, shift_altgr_map,
-> 
-> not
-> 
-> altgr_ctrl_altplain_map, shift_map, altgr_map, shift_altgr_map,
-> 
-> The attached patch fixes this thing (and the related test).
+Hello:
+I'm working in a customized Linux distro for Raspberry Pi 3 B+, in 64-bit
+architecture, with a Raspbrerry kernel, version 5.6.4-v8+.
 
-I suppose that this has already been fixed in master:
+I'm using to control the terminal kbd-2.2.0, cross-compiled from source, 
+and Graft as package manager.
 
-https://git.kernel.org/pub/scm/linux/kernel/git/legion/kbd.git/commit/?id=88ae58fe8a223d11307accc36cc293133a18e7ac
+I'm having a problem with Spanish acute accents in vowels. If you try to
+write an acute accented vowel, for example á, this is what yo see in the
+screen:
 
-Can you check kbd master branch ?
+$> +a
 
--- 
-Rgrds, legion
+It is to say, the dead key is not working, and moreover, instead of the
+acute accent, the plus symbol is displayed.
+
+There are other symptoms of the misconfiguration:
+key    ´¨{    displays    +*~
+key    `^[    displays    '(circumflex s)º
+key    +*     displays    [{
+key    }ç     displays    ]}
+
+Fortunately ñ and Ñ work fine ;-), and the rest of the keys are ok.
+
+Here are some details about the console and the keyboard.
+
+- Console.
+It is an interactive login shell invoked after boot with agetty, I mean
+it is not a GUI console. The framebuffer supports graphics. 
+
+Regarding the environmental and console variables:
+LANG=es_ES.ISO-8859-15@euro
+TERM=Linux
+FONT=lat0-16
+
+- Keyboard
+According to 'kbd_mode' the keyboard is set in Unicode mode (UTF-8), the map
+is es ('loadkeys es').
+
+Well, I think I've missed something to make the accents or the deadkeys work.
+
+Any help will be welcomed. Thank you in advance for your cooperation.
+
+-------------------------
+Daniel Gutiérrez
 
 
