@@ -1,35 +1,20 @@
-Return-Path: <anthony@acperkins.com>
+Return-Path: <gladkov.alexey@gmail.com>
 X-Spam-Checker-Version: SpamAssassin 3.4.1 (2015-04-28) on
  sa.local.altlinux.org
 X-Spam-Level: 
-X-Spam-Status: No, score=-2.0 required=5.0 tests=BAYES_00,DKIM_SIGNED,
- DKIM_VALID,DKIM_VALID_AU autolearn=ham autolearn_force=no version=3.4.1
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acperkins.com;
- s=default; t=1589900759;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=v0HTpuCA9lVwfKR7PenvoXpUzWSD8esjH68YVxwNoRk=;
- b=LnP7jRj/TXq4fZeOJEni3qS4sIw1XZQvxcZR1K4fkNJLi9Ji0ZDEqQqrj+hdUO7cb6Oe0R
- 0jEtVwlXR+FJW0AV5CMpash9+g8rwQV4rj/jZQcmh+CA1REpy5n7c9j/tRdomUYDMWWD69
- 99Ghmc2ARFqvD/RyHmmU5j3HVQ8pPlA=
-To: Alexey Gladkov <gladkov.alexey@gmail.com>
-References: <RNUFAQ.KAP9QHH3TG9M@acperkins.com>
- <20200519145448.5b44d4yybhmxqdp6@comp-core-i7-2640m-0182e6>
-X-Report-Abuse: Please report any abuse attempt to abuse@migadu.com and
- include these headers.
-From: Anthony Perkins <anthony@acperkins.com>
-Message-ID: <fa8bf9d9-1df6-3d41-fc14-d7bab83141c6@acperkins.com>
-Date: Tue, 19 May 2020 16:05:58 +0100
+X-Spam-Status: No, score=-1.0 required=5.0 tests=BAYES_00, DKIM_ADSP_CUSTOM_MED,
+ FREEMAIL_FROM,NML_ADSP_CUSTOM_MED autolearn=no autolearn_force=no
+ version=3.4.1
+Date: Thu, 28 May 2020 23:34:29 +0200
+From: Alexey Gladkov <gladkov.alexey@gmail.com>
+To: Linux console tools development discussion <kbd@lists.altlinux.org>
+Message-ID: <20200528213429.svezguekvw4x4gkh@comp-core-i7-2640m-0182e6>
+References: <20200516162009.GA8332@i7>
 MIME-Version: 1.0
-In-Reply-To: <20200519145448.5b44d4yybhmxqdp6@comp-core-i7-2640m-0182e6>
-Content-Type: text/plain; charset=utf-8; format=flowed
-Content-Language: en-GB
-Content-Transfer-Encoding: 7bit
-X-Mailman-Approved-At: Tue, 19 May 2020 19:11:33 +0300
-Cc: kbd@lists.altlinux.org
-Subject: Re: [kbd] Canadian Multilingual Standard keyboard map
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20200516162009.GA8332@i7>
+Subject: Re: [kbd] Plus instead acute accent
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
 Precedence: list
@@ -42,17 +27,75 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
  <mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Tue, 19 May 2020 15:06:07 -0000
+X-List-Received-Date: Thu, 28 May 2020 21:34:36 -0000
 
-On 19/05/2020 15:54, Alexey Gladkov wrote:
-> Thanks! I will add them.
+On Sat, May 16, 2020 at 06:20:09PM +0200, DGSJ wrote:
+> Hello:
+> I'm working in a customized Linux distro for Raspberry Pi 3 B+, in 64-bit
+> architecture, with a Raspbrerry kernel, version 5.6.4-v8+.
+> 
+> I'm using to control the terminal kbd-2.2.0, cross-compiled from source, 
+> and Graft as package manager.
+> 
+> I'm having a problem with Spanish acute accents in vowels. If you try to
+> write an acute accented vowel, for example ?, this is what yo see in the
+> screen:
 
-That's great! Thank you.
+Can you tell the keycode of what you pressed ?
+You can get it using the showkey utility.
 
-Just a note, both keyboard layouts are the same, it's just the layout of 
-the source code that is different. So only one of them would need to be 
-added.
+> $> +a
+> 
+> It is to say, the dead key is not working, and moreover, instead of the
+> acute accent, the plus symbol is displayed.
+> 
+> There are other symptoms of the misconfiguration:
+> key    ??{    displays    +*~
+> key    `^[    displays    '(circumflex s)?
+> key    +*     displays    [{
+> key    }?     displays    ]}
+> 
+> Fortunately ? and ? work fine ;-), and the rest of the keys are ok.
+> 
+> Here are some details about the console and the keyboard.
+> 
+> - Console.
+> It is an interactive login shell invoked after boot with agetty, I mean
+> it is not a GUI console. The framebuffer supports graphics. 
+> 
+> Regarding the environmental and console variables:
+> LANG=es_ES.ISO-8859-15@euro
+> TERM=Linux
+> FONT=lat0-16
+> 
+> - Keyboard
+> According to 'kbd_mode' the keyboard is set in Unicode mode (UTF-8), the map
+> is es ('loadkeys es').
 
-Kind regards,
-Anthony
+There are at least two es keymaps:
+
+keymaps/i386/olpc/es.map
+keymaps/i386/qwerty/es.map
+
+which one are you using?
+
+> Well, I think I've missed something to make the accents or the deadkeys work.
+
+However, I do not see deadkeys in both es keymaps.
+
+> Any help will be welcomed. Thank you in advance for your cooperation.
+> 
+> -------------------------
+> Daniel Guti?rrez
+> 
+
+> _______________________________________________
+> kbd mailing list
+> kbd@lists.altlinux.org
+> https://lists.altlinux.org/mailman/listinfo/kbd
+
+
+-- 
+Rgrds, legion
+
 
