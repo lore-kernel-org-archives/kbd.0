@@ -7,30 +7,28 @@ X-Spam-Status: No, score=-1.7 required=5.0 tests=BAYES_00,
  autolearn=no autolearn_force=no version=3.4.1
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
- h=x-gm-message-state:mime-version:from:date:message-id:subject:to;
- bh=5yqTUG/Q/lfakZsmBdd0zOR3/1fMDKZiFseQZVDFaNk=;
- b=r/TdlJcyOf5isgzRRMzgfQj5DCjnrA1aAFfKGMIPCp7KUPFajKEAeTILONr6cIvJPT
- szEPS80mfzYtqyerczUOE9v0svcPtiNDp3JyiTDPjPlg7EXjGo/4i6F+xdv508vM+beP
- wf06A+4GYyB85dKRCCTxn342JyQmt4q7lEqa/TloPWaFA6H+IhwBiTAkjjBEZ4LJehAO
- wEBDaAZvihqJdy18yoTVRnZcSKq3t850Vc/bWPQqqsJvCV600+N+EnDjYzi2EwiHOKEO
- nEDwi31X3sSzltvTyASz04xTuGTUvawNpQ/yBB191RlI8R/AIi61rcSWXJ0Zg9tY8Wp9
- qxVg==
-X-Gm-Message-State: AOAM532px+A7sy/cNs+wZ/y9MfDT4QSExeZ8sdFDf6AlLLk9bh7kMZEU
- Y5sBpwuQTagtqzVu+KX/6/2MvOaR
-X-Google-Smtp-Source: ABdhPJxwlAcub1e/w4d+srzK6LPZeASRwLD2bMRgaE19i/n0ubYartjsuunlCoUYIm+2c2Qz3p5gtQ==
-X-Received: by 2002:ac2:5197:: with SMTP id u23mr2505572lfi.109.1591191489908; 
- Wed, 03 Jun 2020 06:38:09 -0700 (PDT)
-X-Received: by 2002:a19:be87:: with SMTP id o129mr2456493lff.217.1591191488129; 
- Wed, 03 Jun 2020 06:38:08 -0700 (PDT)
-MIME-Version: 1.0
+ h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
+ :content-transfer-encoding;
+ bh=LIu3RcTwQh5+rsXCJY7ALMk7+QNiAdhw8u96aMF+gV0=;
+ b=c0e3D8eDRg5QKKwHkATfGJTDhkt7M/JPXdCaOYkmwmZed1IWjg5MxA9hwiNYVoKvfI
+ 6D/B8mIhKbwPX5P6qOjoFbUqlOMCW02GxWpB+kn8vpTSEGYmz4umQKiqRl0MVAfPMRmw
+ 36W4QJNHsXgP8utsLAlVZJ9ga7GXa9f21kza+Z4O2M/NnccAotxMXppFH+JXjlRiho0n
+ WtIt45BPW+SjTVLlNVJYuLA0KimSrlSBuAHDv5ALjbX77hLdfUeW7JAHP3kXEu6ncSor
+ QS+MXFpmAp8eYf3LunJEd1M16ckAytZCTgHtaXQjtz1leL9Abrtu44NEMlptGqVkEQLB
+ XbZw==
+X-Gm-Message-State: AOAM530StpkSz8AGGfg8t2lLMp0QneB/ZuLIqK1uCUQsIVlQtyrSOjc0
+ MuCiqatZIh9cfzquWWhYtKn6GF7Q52O149W7
+X-Google-Smtp-Source: ABdhPJws9Yq6IA1VIe82j+HKjOw/NSO7DCGnrdUuCC00XMwBMj/Eiivb9Z5Ht23lxWGGKgkU8cDDlQ==
+X-Received: by 2002:a37:8505:: with SMTP id h5mr4520575qkd.354.1591276361762; 
+ Thu, 04 Jun 2020 06:12:41 -0700 (PDT)
 From: Rafael Fontenelle <rafaelff@gnome.org>
-Date: Wed, 3 Jun 2020 10:37:32 -0300
-X-Gmail-Original-Message-ID: <CAFPa+Sm7oyxsgWpgxuMASvS2LEfM9BQJC1368PLz7rkzoBn8Lw@mail.gmail.com>
-Message-ID: <CAFPa+Sm7oyxsgWpgxuMASvS2LEfM9BQJC1368PLz7rkzoBn8Lw@mail.gmail.com>
 To: kbd@lists.altlinux.org
-Content-Type: text/plain; charset="UTF-8"
-Subject: [kbd] kbd binaries unable to find locale files when 'datadir' is
-	passed to configure
+Date: Thu,  4 Jun 2020 10:12:33 -0300
+Message-Id: <20200604131233.386721-1-rafaelff@gnome.org>
+X-Mailer: git-send-email 2.27.0
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Subject: [kbd] [PATCH] dumpkeys: avoid translating empty string
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
 Precedence: list
@@ -43,43 +41,28 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
  <mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Wed, 03 Jun 2020 13:46:39 -0000
+X-List-Received-Date: Thu, 04 Jun 2020 13:12:44 -0000
 
-Hello,
+Empty string marked for translation receives the header fields
+of translation files, which is not the output desired in the case
+---
+ src/dumpkeys.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-The locale files are currently being installed in '${datadir}/locale'
-regardless of 'localedir' being set to different path. This causes kbd
-binaries to not find locale files when the 'datadir' argument is
-passed to ./configure even if combined with 'localedir' argument. (see
-steps to reproduce 1)
+diff --git a/src/dumpkeys.c b/src/dumpkeys.c
+index 9395db9..abd32bd 100644
+--- a/src/dumpkeys.c
++++ b/src/dumpkeys.c
+@@ -110,7 +110,7 @@ int main(int argc, char *argv[])
+ 		{ "-n, --numeric",          _("display keytable in hexadecimal notation.") },
+ 		{ "-f, --full-table",       _("don't use short-hand notations, one row per keycode.") },
+ 		{ "-1, --separate-lines",   _("one line per (modifier,keycode) pair.") },
+-		{ "-S, --shape={2|4|8|16}", _("") },
++		{ "-S, --shape={2|4|8|16}", "" },
+ 		{ "-t, --funcs-only",       _("display only the function key strings.") },
+ 		{ "-k, --keys-only",        _("display only key bindings.") },
+ 		{ "-d, --compose-only",     _("display only compose key combinations.") },
+-- 
+2.27.0
 
-I noticed that running kbd's ./autogen.sh creates 'po/Makefile.in.in'
-file with "localedir=$(datadir)/localedir" set. This is a problem
-because running './configure' passing "--localedir=/usr/share" will
-not work with the current 'po/Makefile.in.in', and 'po/Makefile' will
-be created with "localedir=$(datadir)/localedir" set. (see steps to
-reproduce 2)
-
-Steps to reproduce 1:
-1- build kbd with non-default datadir (ex.: ./configure --prefix=/usr
---datadir=/usr/share/kbd)
-2- strace dumpkeys (or any other binary)
-3- see that locales are being searched in /usr/share/locale
-
-Steps to reproduce 2:
-1- clone kbd repository
-2- ./autogen.sh -f
-3- 'grep localedir po/Makefile.in.in' to see the value "$(datadir)/localedir"
-4- ./configure --prefix=/usr --datadir=/usr/share/kbd
---mandir=/usr/share/man --localedir=/usr/share
-5- same as step 3 for 'po/Makefile'
-6- 'grep localedir Makefile' to see correct value for localedir "/usr/share"
-7- same as step 6 for 'config.log'
-
-Environment:
-- distro: Arch Linux 64-bit
-- packages: kbd 2.2.90, autconf 2.69. automake 1.16.2, m4 1.4.18
-
-Best regards,
-Rafael Fontenelle
 
