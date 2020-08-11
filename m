@@ -5,20 +5,18 @@ X-Spam-Level:
 X-Spam-Status: No, score=-1.0 required=5.0 tests=BAYES_00, DKIM_ADSP_CUSTOM_MED,
  FREEMAIL_FROM,NML_ADSP_CUSTOM_MED autolearn=no autolearn_force=no
  version=3.4.1
-Date: Mon, 10 Aug 2020 13:16:21 +0200
+Date: Tue, 11 Aug 2020 13:03:13 +0200
 From: Alexey Gladkov <gladkov.alexey@gmail.com>
-To: Mikhail Novosyolov <m.novosyolov@rosalinux.ru>
-Message-ID: <20200810111621.2cx5xvbethx7s6pt@comp-core-i7-2640m-0182e6>
-References: <019c50c1-6190-700c-3c32-03b84973ee2b@rosalinux.ru>
- <20200809160847.dm5pi6jycm3x767q@comp-core-i7-2640m-0182e6>
- <3F10EDD9-6CBE-4E6E-AD4F-9260C6856C4A@rosalinux.ru>
+To: Linux console tools development discussion <kbd@lists.altlinux.org>
+Message-ID: <20200811110313.zfro2uzzblhhph6z@comp-core-i7-2640m-0182e6>
+References: <1909938.sMbdTEIChi@void>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: multipart/signed; micalg=pgp-sha256;
+ protocol="application/pgp-signature"; boundary="x6z2egyq56mag62f"
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <3F10EDD9-6CBE-4E6E-AD4F-9260C6856C4A@rosalinux.ru>
-Cc: Linux console tools development discussion <kbd@lists.altlinux.org>
-Subject: Re: [kbd] [PATCH] vlock: allow sudo user to unlock his session
+In-Reply-To: <1909938.sMbdTEIChi@void>
+Cc: nsklaus <nsklaus@yandex.com>
+Subject: Re: [kbd] Missing macbook keymaps
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
 Precedence: list
@@ -31,142 +29,82 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
  <mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Mon, 10 Aug 2020 11:16:26 -0000
+X-List-Received-Date: Tue, 11 Aug 2020 11:03:17 -0000
 
-On Sun, Aug 09, 2020 at 11:50:07PM +0300, Mikhail Novosyolov wrote:
-> 
-> 
-> 9 августа 2020 г. 19:08:47 GMT+03:00, Alexey Gladkov <gladkov.alexey@gmail.com> пишет:
-> >On Sat, Aug 01, 2020 at 04:19:59PM +0300, Mikhail Novosyolov wrote:
-> >> 
-> >> https://github.com/legionus/kbd/pull/45
-> >> 
-> >> 
-> >> If a non-root user ran sth like "sudo -i" and vlock'ed from inside
-> >it,
-> >> then that user himself should be able to unlock his console.
-> >> 
-> >> [user@HP-Elite-7300 tmp]$ echo $LOGNAME
-> >> user
-> >> [user@HP-Elite-7300 tmp]$ sudo -i
-> >> root@HP-Elite-7300:~# echo $LOGNAME
-> >> root
-> >> root@HP-Elite-7300:~# echo $SUDO_USER
-> >> user
-> >> root@HP-Elite-7300:~#
-> >> 
-> >> Tested on rosa2019.1 + kbd 2.2.0 + this patch:
-> >> [root@rosa-2019 kbd]# su - user
-> >> [user@rosa-2019 ~]$ sudo -i
-> >> [sudo] password for user:
-> >> [root@rosa-2019 ~]# vlock
-> >> Данное устройство tty (console) не является виртуальной консолью.
-> >> Блокировка console установлена user.
-> >> Пароль:
-> >> [root@rosa-2019 ~]#
-> >> sudo root session was successfully unlocked with user's password.
-> >> [root@rosa-2019 ~]# unset SUDO_USER
-> >> [root@rosa-2019 ~]# vlock
-> >> Данное устройство tty (console) не является виртуальной консолью.
-> >> Блокировка console установлена root.
-> >> Пароль:
-> >> root password is requested without $SUDO_ENV.
-> >
-> >I don't like the idea of implicitly changing the user through
-> >environment
-> >variables.
-> 
-> I also don't like it, but don't see much difference with setting
-> LOGNAME=vasya before running vlock and then being unable to unlock the
-> console without root due to fallback to uid=0...
 
-Now the LOGNAME is essentially not used. The vlock calls getpwnam and if
-the pw_uid does not match with current uid, vlock calls getpwuid.
-Checking the uid protects against incorrect LOGNAME.
+--x6z2egyq56mag62f
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Your patch removes uid check and forces vlock to always use environment
-variables. Now an incorrect LOGNAME cannot change the behavior of vlock,
-but with your patch it will.
+On Tue, Jul 21, 2020 at 11:34:42PM +0200, Juraj Oravec wrote:
+> Hello,
+>=20
+> One of our users reported that some keymaps for his/her macbook are=20
+> missing, which s/he was able to find in Debian.
+>=20
+> The keymaps:
+> - mac-macbook-de
+> - mac-macbook-fr
 
-I think your patch is completely wrong.
+Do I understand correctly that I add these two keymaps from console-data ?
 
-I rather think that the LOGNAME check is unnecessary here. Dmitry can
-probably remember why this check is here.
+> From our reporter:
+> > These keymaps are around 99% correct (they have only one key that is
+> > inverted, that is the "#@" key that is inverted with the "<>" key)
+> > it's a very little problem.
+> > Many macbook share the same keyboard model as me.
+>=20
+> Probably also add/create english version if it is not some default one.
+>=20
+> These keymaps are available in package "console-data"[1] in Debian.
+>=20
+> Environment:
+> HW: MacBookPro12,1 early 2015 model, the 13" intel iris 6100 gpu only.
+> OS: Artixlinux (Archlinux with simple init systems)
+>=20
+> If there is some missing information I included the original reporter in=
+=20
+> CC.
 
-> > SUDO_USER can be exposed accidentally or leak into the
-> >environment due to an error. In this case, you will lock the console
-> >without being able to unlock.
-> >
-> >Also, your patch will not allow you to block the console by another
-> >user
-> >or by root.
-> 
-> What do you mean?
+nsklaus wrote:
+> on arch, like on other distro (debian, redhat too), the keymaps
+> "mac-fr, mac-us, mac-de" aren't suitable for macbooks at all.
 
-If I want to block the console with a root password, then I can do:
+These files are very old. They are clearly not for modern macbooks.
+As far as I remember they are for old macintosh.
 
-$ sudo vlock
+The keymap for Apple USB keyboard/trackpad (ISO), Swedish was added
+recently. Unfortunately it is only for Swedish.
 
-> >
-> >> Another vlock implementation [1, 2] does not check that UIDs match,
-> >> I do not see sense in this check, removing it to make what I want
-> >work.
-> >> 
-> >> [1] Another vlock implementation: https://github.com/WorMzy/vlock
-> >> [2] My similar patch for it:
-> >https://github.com/mikhailnov/vlock/commit/ba38d5d563cdfaad3b2f260248b3434c235a7afd
-> >> ---
-> >>  src/vlock/username.c | 17 +++++++++--------
-> >>  1 file changed, 9 insertions(+), 8 deletions(-)
-> >> 
-> >> diff --git a/src/vlock/username.c b/src/vlock/username.c
-> >> index a26a148..4c6d295 100644
-> >> --- a/src/vlock/username.c
-> >> +++ b/src/vlock/username.c
-> >> @@ -40,17 +40,18 @@ get_username(void)
-> >>  {
-> >>      const char *name;
-> >>      struct passwd *pw = 0;
-> >> +    char *logname = NULL;
-> >>      uid_t uid         = getuid();
-> >>  
-> >> -    char *logname = getenv("LOGNAME");
-> >> +    /* If a non-root runs a sudo session, ask for user's
-> >> +     * password to unlock it, not root's password */
-> >> +    logname = getenv("SUDO_USER");
-> >> +    if (logname == NULL)
-> >> +        logname = getenv("LOGNAME");
-> >>  
-> >> -    if (logname) {
-> >> -        pw = getpwnam(logname);
-> >> -        /* Ensure uid is same as current. */
-> >> -        if (pw && pw->pw_uid != uid)
-> >> -            pw = 0;
-> >> -    }
-> >> -    if (!pw)
-> >> +    pw = getpwnam(logname);
-> >> +
-> >> +    if (!pw && uid)
-> >>          pw = getpwuid(uid);
-> >>  
-> >>      if (!pw)
-> >> -- 
-> >> 
-> >> Please CC me when replying, I am not subscribed to
-> >kbd@lists.altlinux.org
-> >> The same patch was submited as a pull request on Github:
-> >https://github.com/legionus/kbd/pull/45
-> >> 
-> >> _______________________________________________
-> >> kbd mailing list
-> >> kbd@lists.altlinux.org
-> >> https://lists.altlinux.org/mailman/listinfo/kbd
-> 
-> -- 
-> Простите за краткость, создано в K-9 Mail.
-> 
+I do not use these keymaps. I have a MacBookPro8,1 and I'm using the
+i386/qwerty/ruwin_cplk-UTF-8.map on it.
 
--- 
+nsklaus, keymaps from i386 don't suit you?
+
+--=20
 Rgrds, legion
 
+
+--x6z2egyq56mag62f
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCAAdFiEEfyo9BymBSaB5PJpOpFq6VEz/1DQFAl8yevEACgkQpFq6VEz/
+1DTfng//TkWrtK83WIzptxaEmIQd7QdH642a+yJsAG0nPESSvtChiDs0n1xiHKxA
+7tXhsMIagOul00zjmWx4YefU/Yh73FYsIc4c93qGLggH5y/C2J6gQRrimGU2KPbV
+BpSTI1nbSiktvMWwfEUrAoHNpfJmTlu24pD6rx4SPJ1gjyOmr7jb0ZM60nFEMu3t
+7p9NGFgAEFm6Z8zYy0Vb2pfYxcAOHWHlKAVsEkIO8yhqhXPfD2wk/xo5tgNblXMB
+VTDefv8GbXWym7XaiQSba/7Msj5cF7K56ujOBXt+pJDLL8jlWYGYml5FJ12uHab0
+fMPDfPdpkLviViAy9kF0oHaS/1M9MBOAP1QlS64XLReCQhNewBa1GCbm/Zu4JZwL
+s+7jkrl1z63hM7vTCYAlCswqJIfA5ITNP9u9SfbgNoNUPcUdrlF/bZokvreHiCjU
+LDoxO2lIuiguby19QSkSira1j58YbQw9RM9Gj3wuEgrZI3HLmB/inSgNZU6dBMDz
+n6F3aty9NaiozjGs3GI0tHI3DaZvDqR0APntIUzh7bmSCCZ5yVe6VQZidydXB3Pb
+9GNIfkgGAtmY1v4++OvjvLE4W3wRB/xgzX0v1nTuab88NvNV2cZC2U7NzJEgLWJh
+FOSWiCKFTkQP3jrYLt0TkpX0xtFXNfvchivDjYjv47oDInrdNRQ=
+=X5pE
+-----END PGP SIGNATURE-----
+
+--x6z2egyq56mag62f--
 
