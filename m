@@ -8,6 +8,7 @@ To: kbd@lists.altlinux.org
 References: <1522febd-2d76-37ff-ade8-8acb6dd54d80@dokumenteundeinstellungen.de>
  <20200829104029.tjtrxas5bk5ligrr@comp-core-i7-2640m-0182e6>
  <12ae6ffd-5032-f737-2e30-a4b8aafeea4a@dokumenteundeinstellungen.de>
+ <d857b409-6723-da51-92fc-3c6d23e1ee33@dokumenteundeinstellungen.de>
 From: Thorben <kbd@dokumenteundeinstellungen.de>
 Autocrypt: addr=kbd@dokumenteundeinstellungen.de; keydata=
  mQINBFWzfwABEADdM6m7euv+jvdHKbLMiR04OEvYTqPomrTS6I3QcXwbvb82W/2ZIWBqXckD
@@ -52,11 +53,11 @@ Autocrypt: addr=kbd@dokumenteundeinstellungen.de; keydata=
  7tIetyWTourLi5vyoCF/xXMn3Wl40gz4Ld2qJoDpyNlq8Pn2fjSYSCKSRp5JkYmyTOKxePA5
  RzxgtkhK3WCkB8oxs9/QlfuZW32AsHOZSBt5/meI8qB9rxuPYrD4fZ72XUy26DizhgVk3cwe
  6inOHWyrzxTNkA==
-Message-ID: <d857b409-6723-da51-92fc-3c6d23e1ee33@dokumenteundeinstellungen.de>
-Date: Mon, 31 Aug 2020 22:04:43 +0200
+Message-ID: <50516034-2164-740c-281c-90b3b8767d83@dokumenteundeinstellungen.de>
+Date: Mon, 31 Aug 2020 22:44:14 +0200
 User-Agent: NSA Mail Module
 MIME-Version: 1.0
-In-Reply-To: <12ae6ffd-5032-f737-2e30-a4b8aafeea4a@dokumenteundeinstellungen.de>
+In-Reply-To: <d857b409-6723-da51-92fc-3c6d23e1ee33@dokumenteundeinstellungen.de>
 Content-Type: text/plain; charset=utf-8
 Content-Language: en-GB
 Content-Transfer-Encoding: 7bit
@@ -73,17 +74,21 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
  <mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Mon, 31 Aug 2020 20:04:47 -0000
+X-List-Received-Date: Mon, 31 Aug 2020 20:44:29 -0000
 
-On 8/31/20 8:39 PM, Thorben Went wrote:
-> I've seen this problem after upgrading from kbd 2.0.4 to 2.2.0.
+On 8/31/20 10:04 PM, Thorben wrote:
+> I've pinned down the commit between those two versions and found out
+> that since commit a3751c107088884126a4838af32f3a5859c76b33 loadkeys
+> generates the file my initramfs has problems with.
 
-Hey again,
+Sorry for the spam. I've found out that there was a problem with the
+commit mentioned above which got already fixed in 2.2.90/2.3.0 with
+commit c994c7763b390d28ac92223eaa6176a136ad7b58.
 
-I've pinned down the commit between those two versions and found out
-that since commit a3751c107088884126a4838af32f3a5859c76b33 loadkeys
-generates the file my initramfs has problems with.
+As Gentoos latest stable version of kbd is 2.2.0 I've created a ticket
+in Gentoos Bugtracker to bump the version. For me this issue is now solved.
 
-Thanks
+Thanks and sorry again for this many mails coming from me,
 Thorben
+
 
