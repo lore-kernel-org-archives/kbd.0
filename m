@@ -7,7 +7,8 @@ X-Spam-Status: No, score=-1.9 required=5.0 tests=BAYES_00 autolearn=ham
 To: kbd@lists.altlinux.org
 References: <1522febd-2d76-37ff-ade8-8acb6dd54d80@dokumenteundeinstellungen.de>
  <20200829104029.tjtrxas5bk5ligrr@comp-core-i7-2640m-0182e6>
-From: Thorben Went <kbd@dokumenteundeinstellungen.de>
+ <12ae6ffd-5032-f737-2e30-a4b8aafeea4a@dokumenteundeinstellungen.de>
+From: Thorben <kbd@dokumenteundeinstellungen.de>
 Autocrypt: addr=kbd@dokumenteundeinstellungen.de; keydata=
  mQINBFWzfwABEADdM6m7euv+jvdHKbLMiR04OEvYTqPomrTS6I3QcXwbvb82W/2ZIWBqXckD
  6/IjEbELyL6qJpQ9SyI/jidmXG2NkVAyHuWrgWEN02JkKdn5TvsJ3Nw4L7nu0ghBuAWFSVV/
@@ -51,11 +52,11 @@ Autocrypt: addr=kbd@dokumenteundeinstellungen.de; keydata=
  7tIetyWTourLi5vyoCF/xXMn3Wl40gz4Ld2qJoDpyNlq8Pn2fjSYSCKSRp5JkYmyTOKxePA5
  RzxgtkhK3WCkB8oxs9/QlfuZW32AsHOZSBt5/meI8qB9rxuPYrD4fZ72XUy26DizhgVk3cwe
  6inOHWyrzxTNkA==
-Message-ID: <12ae6ffd-5032-f737-2e30-a4b8aafeea4a@dokumenteundeinstellungen.de>
-Date: Mon, 31 Aug 2020 20:39:47 +0200
+Message-ID: <d857b409-6723-da51-92fc-3c6d23e1ee33@dokumenteundeinstellungen.de>
+Date: Mon, 31 Aug 2020 22:04:43 +0200
 User-Agent: NSA Mail Module
 MIME-Version: 1.0
-In-Reply-To: <20200829104029.tjtrxas5bk5ligrr@comp-core-i7-2640m-0182e6>
+In-Reply-To: <12ae6ffd-5032-f737-2e30-a4b8aafeea4a@dokumenteundeinstellungen.de>
 Content-Type: text/plain; charset=utf-8
 Content-Language: en-GB
 Content-Transfer-Encoding: 7bit
@@ -72,28 +73,16 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
  <mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Mon, 31 Aug 2020 18:39:57 -0000
+X-List-Received-Date: Mon, 31 Aug 2020 20:04:47 -0000
 
-On 8/29/20 12:40 PM, Alexey Gladkov wrote:
-> 
-> What architecture was the initramfs image created on?
-> What architecture was the initramfs used on?
-> What are the busybox and kbd versions?
+On 8/31/20 8:39 PM, Thorben Went wrote:
+> I've seen this problem after upgrading from kbd 2.0.4 to 2.2.0.
 
-Hey Alexey,
+Hey again,
 
-thanks for replying.
-
-Everything was build on and for x84_64.
-
-I've seen this problem after upgrading from kbd 2.0.4 to 2.2.0.
-The busybox version on my system is 1.31.1
-
-For testing I downgraded to 2.0.4 and it seems that this kbd version
-creates the 2-byte version which my initramfs can read.
-
-Here a screenshot of bkeymaps generated in both kbd versions.
-https://trash.libcrypt.so/kbd204_vs_kbd220.png
+I've pinned down the commit between those two versions and found out
+that since commit a3751c107088884126a4838af32f3a5859c76b33 loadkeys
+generates the file my initramfs has problems with.
 
 Thanks
 Thorben
