@@ -1,24 +1,48 @@
-Return-Path: <gladkov.alexey@gmail.com>
+Return-Path: <anisse@astier.eu>
 X-Spam-Checker-Version: SpamAssassin 3.4.1 (2015-04-28) on
  sa.local.altlinux.org
 X-Spam-Level: 
-X-Spam-Status: No, score=-1.0 required=5.0 tests=BAYES_00, DKIM_ADSP_CUSTOM_MED,
- FREEMAIL_FROM,NML_ADSP_CUSTOM_MED autolearn=no autolearn_force=no
- version=3.4.1
-Date: Tue, 2 Mar 2021 01:47:27 +0100
-From: Alexey Gladkov <gladkov.alexey@gmail.com>
-To: Anisse Astier <anisse@astier.eu>
-Message-ID: <20210302004727.kcmcofcmw6ki5atc@example.org>
-References: <20210227143611.94982-1-anisse@astier.eu>
- <20210301140939.e2lby2uau4nm3apv@example.org>
- <20210301144952.5dpy7fjwkduqsjzu@bifrost>
+X-Spam-Status: No, score=-1.9 required=5.0 tests=BAYES_00,DKIM_SIGNED,
+ DKIM_VALID autolearn=ham autolearn_force=no version=3.4.1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=astier-eu.20150623.gappssmtp.com; s=20150623;
+ h=from:to:cc:subject:date:message-id:in-reply-to:references
+ :mime-version:content-transfer-encoding;
+ bh=ctISCRQVgcpXSS/lcMKdt70LkoYKlvPXO7EwDKXZx8k=;
+ b=K/gGEH20ezxQD+poBun86pbR1e80JDLnU2abOOvSQuMt11KipNh9vYjso4aXlNEye6
+ KIPk6ug8mGYb1Tqo9iDvJmlJneWWGYpVKEmmfHySNdyjFwl94Q0TwI4WpiOVmloHz/sX
+ 3ou4G/n4FV4tw92KSntYSu0F67YO91+LBW2ey+/p7J3RuOBvdAEKHmxSs68LvXZlk3FX
+ cRp/rez5FeRh3iQ8fUXwYGM7gtSu0zs07DUtmbt88ekBp8H5agTui5G06rbpUXGWzp88
+ KDW0QGwgNOUf07pYrFrHA9CWeyv42qCFHbiaAJVjl5EHg96zWOEE5nDKQy7ijK9X0wdT
+ OoLg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20161025;
+ h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
+ :references:mime-version:content-transfer-encoding;
+ bh=ctISCRQVgcpXSS/lcMKdt70LkoYKlvPXO7EwDKXZx8k=;
+ b=Pyja2gXrnteJ6GLAJeg6hx5X3NYzhie+eOFqS2JQexQIbjeITU07IwunD0hiWHLH8Z
+ 6sJzPBVPg4zyOw9+rCUwhTq2Ri05S1OaC0GvsSEFCsrVln+Lh1rWnViED8xnssPsDeiY
+ rw2Xtnz0MG1jxQASlzOwqFnnPBpqVPNQwkq1T1Vr7T5NmmdaUpP+h2pecoNoNCncP967
+ 6y0GV0jeofU4QSn2CYr4a7EqvHU4TU7159cJ8qWq/tAXn/dqQ0rWjr3gnd3heNZLtIPv
+ gQJuWAhYJwh1U05j3pMbjD0l3pmSEqdgDkg/+Jk9HW6g810MBb7Jb435PAMZOlysR9Lw
+ kCVQ==
+X-Gm-Message-State: AOAM530urp32t+sKaikY05onCrxK5SeytoEuKIeD3jq/Be20idTF+JX1
+ y//itsYP7KRDYVgvSVkzBY/qTMOQN1WfBsI9
+X-Google-Smtp-Source: ABdhPJyE5JtpYxzJuX6bah7vCZ5xc5w6rtTowrQ5FvLlJvpz0Yv1QLKaJ0k1fbQXQwBuIDVGp6hijw==
+X-Received: by 2002:adf:b355:: with SMTP id k21mr28484362wrd.156.1614791399363; 
+ Wed, 03 Mar 2021 09:09:59 -0800 (PST)
+From: Anisse Astier <anisse@astier.eu>
+To: kbd@lists.altlinux.org
+Date: Wed,  3 Mar 2021 18:09:43 +0100
+Message-Id: <20210303170943.28797-1-anisse@astier.eu>
+X-Mailer: git-send-email 2.29.2
+In-Reply-To: <20210302004727.kcmcofcmw6ki5atc@example.org>
+References: <20210302004727.kcmcofcmw6ki5atc@example.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20210301144952.5dpy7fjwkduqsjzu@bifrost>
-Cc: kbd@lists.altlinux.org
-Subject: Re: [kbd] [PATCH] src/libkeymap: add support for parsing more
- unicode values
+Content-Transfer-Encoding: 8bit
+Cc: Alexey Gladkov <gladkov.alexey@gmail.com>
+Subject: [kbd] [PATCH] src/libkeymap: better error message on unsupported
+	unicode value
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
 Precedence: list
@@ -31,61 +55,38 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
  <mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Tue, 02 Mar 2021 00:47:43 -0000
+X-List-Received-Date: Wed, 03 Mar 2021 17:10:03 -0000
 
-On Mon, Mar 01, 2021 at 03:49:52PM +0100, Anisse Astier wrote:
-> On Mon, Mar 01, 2021 at 03:09:39PM +0100, Alexey Gladkov wrote:
-> > On Sat, Feb 27, 2021 at 03:36:11PM +0100, Anisse Astier wrote:
-> > > The auto-generated (with ckbcomp) file fr-bepo_afnor did not load (even
-> > > partially), because of an U+1f12f (copyleft symbol) that is wrongly
-> > > parsed, generating this error message:
-> > > 
-> > > 	too many (160) entries on one line
-> > > 
-> > > Fix libkeymap so that the keymap can be parsed, even if the offending
-> > > character won't be loaded because of the ushort limitation of the
-> > > kb_value KDSKBENT uapi.
-> > > 
-> > > It's better to have the keymap partially loaded than not at all.
-> > 
-> > Nop. Partially keymap loading is very dangerous. You can get a completely
-> > unusable console. The libkeymap shouldn't break the console if it is known
-> 
-> By partially, I meant that only a single character of a single key
-> wouldn't load. I'm curious, what would be the implications here ? How
-> could it break ?
+The auto-generated (with ckbcomp) file fr-bepo_afnor did not load (even
+partially), because of an U+1f12f (copyleft symbol) that is wrongly
+parsed, generating this error message:
+	too many (160) entries on one line
 
-In this particular case, nothing will happen. An unicode character will
-not be loaded and the user will probably see a warning. And this approach
-is the best way to do it.
+Fix libkeymap so that the symbol can be parsed, and later generate a
+better error message:
+	unicode keysym out of range: U+1f12f
 
-> I tried loading this keymap, and didn't see any averse effect. The
-> character was missing, and that's about it. Why wouldn't we want that ?
+At least users will know what is wrong with their keymap.
 
->From the point of view of keymap processing in the kernel, such a keymap
-is not valid. I believe that the library should report the fact of an
-error in the keymap as early as possible.
+Signed-off-by: Anisse Astier <anisse@astier.eu>
+---
+ src/libkeymap/analyze.l | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Speaking of such restrictions, I would like to remind you that libkeymap
-also has a restriction on the number of keys, but technically libkeymap
-could parse more keys.
-
-> > in advance that the keymap is not correct. You should fix ckbcomp so that
-> > it generates the correct keymap.
-> > 
-> 
-> I thought about doing this too, but it would mean not recognizing a
-> valid (albeit unsupported) unicode symbol. At least here the parsing
-> works, even if this particular symbol isn't loaded because of kernel
-> console limitations.
-> 
-> It feels weird to use the U+ unicode symbol notation, and then refuse to
-> load 2/3rd of those.
-
->From the point of view of the kernel, unicode symbols greater than 0xf000
-are not valid.
-
+diff --git a/src/libkeymap/analyze.l b/src/libkeymap/analyze.l
+index 9e76eae..4f9a6fa 100644
+--- a/src/libkeymap/analyze.l
++++ b/src/libkeymap/analyze.l
+@@ -319,7 +319,7 @@ Include			include[ \t]*
+ Decimal			[1-9][0-9]*
+ Octal			0[0-7]*
+ Hex			0[xX][0-9a-fA-F]+
+-Unicode			U\+([0-9a-fA-F]){4}
++Unicode			U\+([0-9a-fA-F]){4,6}
+ Literal			[a-zA-Z][a-zA-Z_0-9]*
+ Octa			([0-7]){1,3}
+ Charset			charset|Charset|CharSet|CHARSET
 -- 
-Rgrds, legion
+2.29.2
 
 
