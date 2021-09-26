@@ -1,14 +1,13 @@
 Return-Path: <gladkov.alexey@gmail.com>
-Date: Sun, 26 Sep 2021 17:48:35 +0200
+Date: Mon, 27 Sep 2021 01:19:29 +0200
 From: Alexey Gladkov <gladkov.alexey@gmail.com>
 To: Cian Donovan <cian.donovan@protonmail.com>,
  Linux console tools development discussion <kbd@lists.altlinux.org>
-Message-ID: <20210926154835.4k3efo4izbj4ur7y@example.org>
+Message-ID: <20210926231929.ogkwdycyoxxqmwj2@example.org>
 References: <bb488b917edb5a6f2d294321d822ea9b471b0849.camel@protonmail.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
 In-Reply-To: <bb488b917edb5a6f2d294321d822ea9b471b0849.camel@protonmail.com>
 Subject: Re: [kbd] [PATCH] keymaps: Add Irish keyboard map
 X-BeenThere: kbd@lists.altlinux.org
@@ -23,7 +22,7 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
  <mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Sun, 26 Sep 2021 15:48:37 -0000
+X-List-Received-Date: Sun, 26 Sep 2021 23:19:30 -0000
 
 On Fri, Sep 24, 2021 at 05:53:33PM +0000, Cian Donovan wrote:
 > Hi all,
@@ -38,8 +37,10 @@ On Fri, Sep 24, 2021 at 05:53:33PM +0000, Cian Donovan wrote:
 > merging, this is my first FOSS contribution so I'm still getting to
 > grips with the process!
 
-Я начал читать, но так как кода очень много не успею за один день всё
-осилить. Я буду ещё комментировать.
+It looks like you have enabled line wrap. In some places the patch got
+corrupted. I applied it with minor modifications.
+
+Sorry for the previous email. It was sent by mistake in russian.
 
 > From dbf39e0b5d543cab21d8ae130c80ad1f96ecbfb6 Mon Sep 17 00:00:00 2001
 > From: Cian Donovan <cian.donovan@protonmail.com>
