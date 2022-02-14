@@ -6,45 +6,38 @@ X-Spam-Status: No, score=-2.0 required=5.0 tests=BAYES_00,DKIM_SIGNED,
  DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FROM autolearn=ham autolearn_force=no
  version=3.4.1
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
- h=date:from:to:cc:subject:message-id:references:mime-version
- :content-disposition:content-transfer-encoding:in-reply-to;
- bh=UvenfxXkZ4AHOyd/FKxKp+gF5SQ1AbAKjb6L9Wny6JQ=;
- b=mNxdNY6BBQOTIhNsK7QA/zes1Ov/HxfvCTJw0hY1F39OwIDjdAsvaIyEJF2sQHaroV
- gd0odvKwylZzV70Ym68kK+Nt1MkCJWa7/aAgOtZQYxRgKO3i1fMZ6vltsAvPVDdOY916
- kXmcf1pigBX42ddx1WjDIGtvu90tT5UBViYyjM9BhdKXL7w1K92NDhi+UofssjEAJate
- HEDn/t0IrCZpFANyihUz9Yanr5Fvd8BwAh4jTz3jVrmBZzeym7dHbuyfzJNg0zMldSL4
- TUhvbvBJOsRsv6MnCvBkh2pQc1NSOGmi396L5x2DdLU2SiW9gSdGDHY1AWAfCJZcnf4t
- ocYA==
+ h=date:from:to:subject:message-id:mime-version:content-disposition;
+ bh=Y2Q3r5Ig929L8HDG/d0ayqLlySOZxbrHTXuNx7D/mb4=;
+ b=nXFyZxDkJ4yRAhpQNNCmlVvij6ghyg68mGva80i2TJQHIgYDw+x9WX9L6Fi37iEMrd
+ tYfAJwW3yGFayCE2UKqZyFxsm/gc4l1HqID6xb8H7o9TWspEzR+aVubBvx/BP6Dyvq6S
+ h6gNOw/Sm4puNdaQxacpJNOKVMDscYsXkiJ0APvKTbxb+apTRlhi554LYOx6pYrnV8iu
+ gEPZMO0nKRSLuYvHQTnYX708lUtXGpgyQDAyG43xcFoP62f9SHID0gaITGuHGydJ3oTB
+ VSGZli3gkdmNvpuhV7Kuzs2P7zj51HSISRQ08MS464oIA3+gvFDLPLPVBGkOs1R3LqWE
+ DPXQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=x-gm-message-state:date:from:to:cc:subject:message-id:references
- :mime-version:content-disposition:content-transfer-encoding
- :in-reply-to;
- bh=UvenfxXkZ4AHOyd/FKxKp+gF5SQ1AbAKjb6L9Wny6JQ=;
- b=s0sZVIVRp/3hGjtoYmY6V/+LDF4eaPIH4Jh3UpiVoo/XXTFJE094GsEgINu8cSPCGD
- JGYq+Aoecfsl7CIL5YMUdcGrlpoyrFRRw1wdQNsavQ3LZhYnUhEWjDbzbq8wY4HVzVZR
- YWK50cIVRi2XMD5TpAaUV8UHIdHq+vy0L9cNc+ICLht4SY/KuqqW9sp2ImZEhRV7NOpR
- Q/6ngekGPbKEWLPO5Bpa6bfEj83rOJvdIgxMcwnZfLKs1nYfwQLz2sbCanETeelV4y8k
- 8mcf0XYX0guw5vO3LEJPSRI3WgiVBHPAZBu/hqiY7GBxNpi33A1e6t+wr+uIGuD4rKsb
- abqg==
-X-Gm-Message-State: AOAM532WAmnn0Q4r82ER6bKElYdOYoU00rfhGLQH3gZPMOHrcPQW46vq
- zBMrINr5K5mA0re/9nh54kU=
-X-Google-Smtp-Source: ABdhPJw/fCR29LFt2IfeT4ZgJaaz3yFYGh0bv1Ar3D92HltiiAi+VHYOQqn9GlSpPegCFLd2UJYe7g==
-X-Received: by 2002:adf:fe84:: with SMTP id l4mr7778113wrr.377.1642865127438; 
- Sat, 22 Jan 2022 07:25:27 -0800 (PST)
-Date: Sat, 22 Jan 2022 16:25:22 +0100
+ h=x-gm-message-state:date:from:to:subject:message-id:mime-version
+ :content-disposition;
+ bh=Y2Q3r5Ig929L8HDG/d0ayqLlySOZxbrHTXuNx7D/mb4=;
+ b=bZlr1VRfjNZpTYhBoVFs99af6bOube1LoGle30NfDpz34Cc7UM8TqWYBO1nimH2CdL
+ Sqgz9AATr6lq31SmA8DiIdjyoklZnsK3B0IyU1oakXlrKtAadynCzAhMLBq8M8MaAElz
+ luwBi66odjfY+Z4r67MDcXja6hb58D/Mg2P8RkIYEi8eLdzgsvRp1SVFFp3fnIcpIQpG
+ zZUjXRKZ+eZT+nN6VZW4dtOpT74Tx0aPlDVBJ7U4PcPLUiHZ/NganFtpL+k2Drwukj8z
+ 9/IRpiKJQ/npxyL8Q8TwLZcnPMYgb3K61T/yD6dEFV1+3OWwOiyiKOS8kmlB8s2MPw/3
+ gETw==
+X-Gm-Message-State: AOAM533i/qFOi8oD2bbAzw1uwH+8GE9y+8MJN47WeeXLnRCXKney2NcB
+ xAnHY1elpFvvg+CkWDnoZDa0BlPo+8k=
+X-Google-Smtp-Source: ABdhPJzRCi8MDi5Yv50sdkhyEODP2e3+mXoH3j93XHjboZ8XrVv1MEFGbf8eP7RQFKZTjHajALx6jw==
+X-Received: by 2002:adf:fe03:: with SMTP id n3mr10904550wrr.35.1644842962178; 
+ Mon, 14 Feb 2022 04:49:22 -0800 (PST)
+Date: Mon, 14 Feb 2022 13:49:18 +0100
 From: Alexey Gladkov <gladkov.alexey@gmail.com>
-To: Rahil Bhimjiani <rahil3108@gmail.com>
-Message-ID: <20220122152522.2vk6rskxp6og3w4p@example.org>
-References: <CABRGcNqyPjk9EJ2eS+987DvAfDPDHrXGXJo2v2C0Ya6p-uL0Lg@mail.gmail.com>
- <CABRGcNrHtt5whnA8cKZLHq9PkDU5xv-TUyVUzQvb2ZJh7eTTGQ@mail.gmail.com>
+To: Linux console tools development discussion <kbd@lists.altlinux.org>
+Message-ID: <20220214124918.r7vjp7epspvw35jd@example.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CABRGcNrHtt5whnA8cKZLHq9PkDU5xv-TUyVUzQvb2ZJh7eTTGQ@mail.gmail.com>
-Cc: kbd@lists.altlinux.org
-Subject: Re: [kbd] rename colemak map file
+Subject: [kbd] I: kbd + xkb
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
 Precedence: list
@@ -57,16 +50,33 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
  <mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Sat, 22 Jan 2022 15:25:30 -0000
+X-List-Received-Date: Mon, 14 Feb 2022 12:49:26 -0000
 
-On Sat, Jan 22, 2022 at 06:19:36AM +0530, Rahil Bhimjiani wrote:
-> currently it's named "en-latin9", requesting it to rename it to "colemak"
-> as most distributions are shipping with systemd and its command 'localectl
-> list-keymaps' shows map file name (en-latin9) resulting into no search
-> result for colemak users.
+Hi!
 
-The problem is in the localectl utility. Тhe utility must correctly parse
-the path to the keymap and correctly generate the output for the user.
+I implemented initial proof of concept[1] for using layouts from XKB.
+Using xkbcommon I process loadkeys arguments and convert the resulting
+configuration into a kernel keymap. Only what is supported by the kernel
+is converted.
+
+This support does not replace regular keymaps. There are no plans for
+this.
+
+The command looks like:
+
+loadkeys --xkb-layout="us,ru,fr" --xkb-options="grp:caps_toggle"
+
+This implementation is inspired by the console-setup[2] project. Many
+thanks to Anton Zinoviev for help.
+
+At the moment compose is not implemented. This is because xkbcommon does
+not provide an API for iterating over a compose table. I hope to solve
+this problem in the future.
+
+If you're interested then comments, bug reports and patches are welcome!
+
+[1] https://github.com/legionus/kbd/tree/xkbcommon
+[2] https://salsa.debian.org/installer-team/console-setup.git
 
 -- 
 Rgrds, legion
