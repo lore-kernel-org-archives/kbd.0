@@ -3,49 +3,44 @@ X-Spam-Checker-Version: SpamAssassin 3.4.1 (2015-04-28) on
  sa.local.altlinux.org
 X-Spam-Level: 
 X-Spam-Status: No, score=-2.0 required=5.0 tests=BAYES_00,DKIM_SIGNED,
- DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FROM autolearn=ham autolearn_force=no
- version=3.4.1
+ DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FROM,LOTS_OF_MONEY autolearn=ham
+ autolearn_force=no version=3.4.1
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
- h=date:from:to:cc:subject:message-id:references:mime-version
- :content-disposition:in-reply-to;
- bh=SW3FUNc3Vj+iiri93oh/T2/SPE2Sccvb7z7s2QNd6Nk=;
- b=BscKISRmwEnfJJt80BWCRJIyzKEm/wBrqjwOY7dY8YIY01vu6FEEw5utLA2mmFsvsQ
- v856NV8E7P/70NY95HrFa8ib+McU1LAnJkQm08dLtMzyhGnk9iMFvvxfNVKXHK0bNaGO
- hQzT5/9X/K5G2rH86ZWbQvJNJtdSdBcPTl53sYS6zQ4GQIXfY7qAqI5YdZCV50F/KU2s
- vaN4AAC1J2GEKY53aYFqHD72USyVand+omHUMEHA1mDEY/Cdi3Hy1PHqFTb/Wj30g/u6
- Oyg034uWkN6H3XVvNr0exWJkpGCxP86RLHUCyEV8u0nt+B8/oQTM5G65N3Zadf+2ghgt
- WBFw==
+ h=date:from:to:subject:message-id:mime-version:content-disposition
+ :content-transfer-encoding;
+ bh=zKaTDkJkgz0DwxB+CMBaMO4xrBBRStymkjcGMOaseHM=;
+ b=h/+SIeKMFOwJ+CfRiN5ZSlfNcb0/zT1EAhlSi2IGV2Wlu0VrNy6of/vI/+yUd27wYI
+ 2J6FbAUzQiSCzGjj6QowHEQsA8Xsm4H8c7N2olfOGohuKr4HbVj9x+0pWYSF7rvuHMwy
+ wywR+nJHlqxOJfU0cTQ/tjLXnm4DKYUZ5Ygz1F2lX7Kv12mMkyLbIWXzZ1KjDieEJW97
+ 3CNxzMqI+UhPx4q1cifwQpBsNDTiaTN5I86jNpyu3H6VzJd6WQtRxt29xe6ypp8r2VDy
+ jkm2mEeZ+7sNLbHfWRlBLSUIMf0DQglarete1G4FAz5PDtDeAJK1H0dgYllzX4KhCr96
+ fILQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20210112;
- h=x-gm-message-state:date:from:to:cc:subject:message-id:references
- :mime-version:content-disposition:in-reply-to;
- bh=SW3FUNc3Vj+iiri93oh/T2/SPE2Sccvb7z7s2QNd6Nk=;
- b=ilcJ+4p+pvTWGlKnXL4pCBzKR5sf5nn5dXZpOHOVmhrymDXPq4eL5lwlZsVChSBcly
- bXeJrV1q7bLyCc0GHc57FrrgVPW6L6EmnDugmOaoI5pE8YmkF8IdgfklhtR2TXOkHtp+
- v3M1PJ7fh+wtiofdV+5MRbl0AveqF7vAzNq00f26GL+GGWMY/RcpcY5FwLFhXFu+0MZm
- 1fcWjjEMh8TnyL6EwesEYTenCab6XnjbxZ2rNeOK9XQUA9RXaLOu/+PJ1SKNNqqH3zp6
- 1/a7mu3xg4gN5pI9wlif+q05A1PbN+0lg9F0WS7ML80v2MzV9e3/adOXK4Nzqisymj+a
- kJYA==
-X-Gm-Message-State: AOAM531gbrRmPSHZxSQoi0sMRkbMwvbzAFdsigNHaLx46iDPyh0BJDb1
- 1+2lBDPYbN/VVGDBHhBRFfU=
-X-Google-Smtp-Source: ABdhPJxDXUDgRUEjslPhgwpixPit2xwX99b66R6ILTQTnfBKTbH1FtY4iJcuYqnW+VCNscSMCwHhlQ==
-X-Received: by 2002:a05:6214:29c3:b0:461:cec5:1ee with SMTP id
- gh3-20020a05621429c300b00461cec501eemr41325002qvb.108.1653828568458; 
- Sun, 29 May 2022 05:49:28 -0700 (PDT)
-Date: Sun, 29 May 2022 14:49:23 +0200
+ h=x-gm-message-state:date:from:to:subject:message-id:mime-version
+ :content-disposition:content-transfer-encoding;
+ bh=zKaTDkJkgz0DwxB+CMBaMO4xrBBRStymkjcGMOaseHM=;
+ b=RBuEbjiwkDgCAnEsHLdAx0s0SI3JGexsgceE3fRw1OuEUgm5tUPT5cU5w3hgEXC4jy
+ SiXjFNvbhXSRO85MzB/Z0GmUqJM9ichdcVO7kxf2FWLcwI00UQn+Au+1x+2mtoN08AFa
+ ONofm/dLKEGdG4Iqn594pPSMTm6aQhYCofsfoC/H3sKegGAGVzBXPMaTyJf96IiO2e5G
+ EX26QUy14hWLj0kkYQlnn/vnJgfoNY3Rs6oqG1Mryh277Z8oTVeLrQrjqWW2Ogtdgyk+
+ nrTxj0PqK/zCLXUVIhN6UpGljv7deWvCGk46Z2tLzDp0REV6h9RkOH+aAwzViyqsFjSE
+ jHbg==
+X-Gm-Message-State: AOAM532gsHFaDjFso4awlinGwDUtask4ozMS/do4TxoNDra+ztdut5L/
+ JgWHx4cO5JVVNZsodhBZdVUX5GgXLek=
+X-Google-Smtp-Source: ABdhPJzLvRPK2VqNhHeZ7olhGrBjuQI0a1WqAJ8jWRW3QuQEC+qzrZWNgnXqfZZd1XRMJBOiWE8q4w==
+X-Received: by 2002:a5d:6b8a:0:b0:20f:f515:98d6 with SMTP id
+ n10-20020a5d6b8a000000b0020ff51598d6mr3892563wrx.527.1654181855511; 
+ Thu, 02 Jun 2022 07:57:35 -0700 (PDT)
+Date: Thu, 2 Jun 2022 16:57:30 +0200
 From: Alexey Gladkov <gladkov.alexey@gmail.com>
-To: pthom44@live.com.au
-Message-ID: <20220529124923.5al46ecuco6257wa@example.org>
-References: <SYBP282MB23822FF4083EA4671C275EBEF7D49@SYBP282MB2382.AUSP282.PROD.OUTLOOK.COM>
- <20220528154057.2zva3pnrusnlcgdz@example.org>
- <20220529104641.rjx5hxlwulzefuh7@example.org>
- <SYBP282MB2382374AC883668F6B9B5672F7DA9@SYBP282MB2382.AUSP282.PROD.OUTLOOK.COM>
+To: Linux console tools development discussion <kbd@lists.altlinux.org>
+Message-ID: <20220602145730.zkzdt34tktkexhsx@example.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <SYBP282MB2382374AC883668F6B9B5672F7DA9@SYBP282MB2382.AUSP282.PROD.OUTLOOK.COM>
-Cc: Linux console tools development discussion <kbd@lists.altlinux.org>
-Subject: Re: [kbd] PPKB map file
+Content-Transfer-Encoding: 8bit
+Subject: [kbd] [ANNOUNCE] kbd-2.5.0
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
 Precedence: list
@@ -58,60 +53,55 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
  <mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Sun, 29 May 2022 12:49:32 -0000
+X-List-Received-Date: Thu, 02 Jun 2022 14:57:38 -0000
 
-On Sun, May 29, 2022 at 09:43:02PM +1000, pthom44@live.com.au wrote:
-> I think the original suggestion will be better, in kbd/keymap/pine/en.map
-> There is only one variant that gets manufactured by pine64. I have updated
-> the codeberg repo to reflect that name change to just en.map.
-> 
-> If you agree with that thinking then I'm happy to proceed with you adding
-> the keymap.
+kbd 2.5.0 Release Notes
+-------------------------
 
-Applied. Thanks!
+The kbd-2.5.0 is available at
 
-https://git.kernel.org/pub/scm/linux/kernel/git/legion/kbd.git/commit/?id=1589e9e1019756b5287b41dddcd7285271c5990e
+https://mirrors.edge.kernel.org/pub/linux/utils/kbd/kbd-2.5.0.tar.gz
+https://mirrors.edge.kernel.org/pub/linux/utils/kbd/kbd-2.5.0.tar.xz
+https://mirrors.edge.kernel.org/pub/linux/utils/kbd/kbd-2.5.0.tar.sign
 
-> On Sun, May 29 2022 at 12:46:41 PM +0200, Alexey Gladkov
-> <gladkov.alexey@gmail.com> wrote:
-> > On Sat, May 28, 2022 at 05:41:04PM +0200, Alexey Gladkov wrote:
-> > >  On Mon, May 23, 2022 at 11:26:30AM +1000, Peter Thomason wrote:
-> > >  > Hi KBD,
-> > >  >
-> > >  > I made keymap for the PinePhone Keyboard (Linux based smartphone)
-> > > and
-> > >  > was wondering if I could get it included into the package. I have
-> > >  > included the links to my repo for the keymap file:
-> > >  > <https://nam12.safelinks.protection.outlook.com/?url=https%3A%2F%2Fcodeberg.org%2FHazardChem%2FPinePhone_Keyboard%2Fsrc%2Fbranch%2Fmain%2Ftty&data=05%7C01%7C%7C190f3a73cdda45818d7708da41608808%7C84df9e7fe9f640afb435aaaaaaaaaaaa%7C1%7C0%7C637894180126748563%7CUnknown%7CTWFpbGZsb3d8eyJWIjoiMC4wLjAwMDAiLCJQIjoiV2luMzIiLCJBTiI6Ik1haWwiLCJXVCI6Mn0%3D%7C3000%7C%7C%7C&sdata=0F9GqoFQKcSsdMO7Zzfj6ygHeR2VUjAGbp5MhEUUYSA%3D&reserved=0>
-> > >  >
-> > >  > And the phone:
-> > >  > <https://nam12.safelinks.protection.outlook.com/?url=https%3A%2F%2Fwiki.pine64.org%2Fwiki%2FPinePhone_&data=05%7C01%7C%7C190f3a73cdda45818d7708da41608808%7C84df9e7fe9f640afb435aaaaaaaaaaaa%7C1%7C0%7C637894180126748563%7CUnknown%7CTWFpbGZsb3d8eyJWIjoiMC4wLjAwMDAiLCJQIjoiV2luMzIiLCJBTiI6Ik1haWwiLCJXVCI6Mn0%3D%7C3000%7C%7C%7C&sdata=gnSLW0JhRGVki9XPSSVnyhzahPGQjG4vRKQ8amtEGkU%3D&reserved=0(Pro)_Keyboard>
-> > >  >
-> > >  > The whole keyboard can be moved apart from the meta key, space
-> > > bar, and
-> > >  > the enter key, so I used that basis to write a map that can be
-> > > adjusted
-> > >  > so the user can move the keys around and still get the
-> > > configuration
-> > >  > options that they should expect from using the internal firmware
-> > > on the
-> > >  > keyboard to change what the OS sees from the keyboard.
-> > >  >
-> > >  > Pleaase let me know if you have any other questions and have a
-> > > good
-> > >  > day!
-> > > 
-> > >  I don't mind to add this keymap but the keymap name should match the
-> > >  language i.e. in your case kbd/keymap/pine/en.map .
-> > > 
-> > >  If you have no objections, then I will add a keymap.
-> > 
-> > Sorry that I didn't think about it and didn't say it earlier.
-> > 
-> > --
-> > Rgrds, legion
-> > 
-> 
+
+Changes
+-------
+
+libkfont:
+* Make libkfont public library.
+* Add kfont_free().
+* Initialize kfont_context->options.
+* Тake the verbose parameter into account when logging messages.
+
+libkeymap:
+* Better error message on unsupported unicode value.
+
+setvtrgb:
+* Add hexadecimal file support.
+
+keymaps:
+* fa.map: drop high codepoint character that chokes loadkeys.
+* i386/neo/3l.map: Add 3l keymap.
+* i386/neo: use Delete instead of Backspace.
+* i386/qwerty/ie.map: Add Irish keyboard map.
+* i386/qwerty/it.map: Add braces to IT keyboard map.
+* pine/en.map: Keymap for PinePhone keyboard.
+* pt-latin1.map: Add Euro at Portuguese keyboards.
+
+docs:
+* Fix typos.
+
+po:
+* Update translations (from translationproject.org).
+
+
+Git repository
+--------------
+
+git://git.kernel.org/pub/scm/linux/kernel/git/legion/kbd.git
+
+Feedback and bug reports, as always, are welcomed.
 
 -- 
 Rgrds, legion
