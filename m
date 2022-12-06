@@ -10,21 +10,21 @@ X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  h=content-transfer-encoding:in-reply-to:from:references:cc:to
  :content-language:subject:user-agent:mime-version:date:message-id
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
- bh=e1mhWiQ+nK1TpnHegOmWn7jYPQfPzfQzNgARNwRVues=;
- b=PxtsegXUXvdsxfarZ7D5xOYVGXWvTYoB0FtyNdg+CD6ioIdPg1YL5G7XqorINa9M9d
- HPcJkxjytOerYpxZYEC/hpjLSpsiINTNFB2QRn9Mnf5s8Fj/b9snFw+rLAVOB/tvqmmS
- uokEKUkPHuuAXqh7xQUl/VCiltEQlRPq3nl/MV6V6U0iuxxpfdfJJhjS46VUeiPUlxPa
- qpgEre8Yo73Ta4Co4kV/kk/CClWzyus7fQnIpY4fieZutaekiiGo6a1C6T42R4n3W2S2
- BuCyhATyDup9KjH64Cn+MNHFZTWDtnwRz3twiur/M4tw8to+3iUyy9wxweoZ+/XrCqJg
- ZZbg==
-X-Gm-Message-State: ANoB5pnKdlxYCmVo6bw6jsWnWXrGm/Nh3SAxSRGIwh5WDfqqCDgjDS21
- zTZx40UzGAmBkjJtR+je+90=
-X-Google-Smtp-Source: AA0mqf7PIOY9sVwrkuF+HKiQVpAYCxXMjsNyDxp/2zaNSy/5ZlK/tcFjYPJMxwV37fhp/jBnseaaZw==
-X-Received: by 2002:aa7:daca:0:b0:46b:8078:2431 with SMTP id
- x10-20020aa7daca000000b0046b80782431mr27143396eds.408.1670308832172; 
- Mon, 05 Dec 2022 22:40:32 -0800 (PST)
-Message-ID: <27ade063-79df-dad9-0427-e16f1ddb43ef@kernel.org>
-Date: Tue, 6 Dec 2022 07:40:30 +0100
+ bh=JV4BRkcw7J2X95dDZsQQ3oLBuX11q5eUftbrluM0Dh0=;
+ b=T0Tkr7V3DaA8hlvyvHAyMDJoSVKs2CX0zdtcCUrQENOPiyzlylvOmpwyIP/SUy5jI8
+ Aw/tkjhF71kndQMWu8bR1Xc2C2Waoql+HbUiACZ5yx9j2zJAnk81lyAkj/AL3VBgNz+i
+ jtG6k/7wLQkPO9qzk9Il5kmH3vl/4MzpqHMckUu1paeXK5gtqK/4MfFmSTEbYVlYyKdY
+ t3uYTSczipcwUchBpjzxJTn5PmHVSMxmrXUUVtANurtkOaAni+FXakZu3V5PEokplS6v
+ DOluNFwlAkAxr5awtBtezuwmo8aV8NLv0tPJvWIJ1BXMR0PoMmORXPhvUrR3hwWKl9OW
+ UfpA==
+X-Gm-Message-State: ANoB5plGHs/wYv5PyyfWcB0AtXwHpDMnBSju4zZ23Qd3gXt4YRikAPXz
+ A5vzv0Xm9GNnVWthGYoG3lFRoO+4wi0=
+X-Google-Smtp-Source: AA0mqf4d4dBaMsLlYCr5A7hjQB4AHXV7Mgl/bM4ChBIFIJeXuKLvPppdkNZh7idDsmJVUnZmfUjHLg==
+X-Received: by 2002:a05:6402:2912:b0:46a:c132:8a25 with SMTP id
+ ee18-20020a056402291200b0046ac1328a25mr44300824edb.205.1670309319238; 
+ Mon, 05 Dec 2022 22:48:39 -0800 (PST)
+Message-ID: <45c09e48-9e69-2371-70d2-8a0b1e9f4899@kernel.org>
+Date: Tue, 6 Dec 2022 07:48:37 +0100
 MIME-Version: 1.0
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:102.0) Gecko/20100101
  Thunderbird/102.5.0
@@ -32,15 +32,14 @@ Content-Language: en-US
 To: Samuel Thibault <samuel.thibault@ens-lyon.org>,
  Greg Kroah-Hartman <gregkh@linuxfoundation.org>, kbd@lists.altlinux.org
 References: <20221205000739.583233140@ens-lyon.org>
- <20221205000807.751605665@ens-lyon.org>
+ <20221205000807.896278194@ens-lyon.org>
 From: Jiri Slaby <jirislaby@kernel.org>
-In-Reply-To: <20221205000807.751605665@ens-lyon.org>
+In-Reply-To: <20221205000807.896278194@ens-lyon.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 X-Mailman-Approved-At: Tue, 06 Dec 2022 15:07:26 +0300
 Cc: linux-kernel@vger.kernel.org
-Subject: Re: [kbd] [patch 1/3] VT: Add height parameter to con_font_get/set
- consw operations
+Subject: Re: [kbd] [patch 3/3] VT: Bump font size limitation to 64x128 pixels
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
 Precedence: list
@@ -53,54 +52,33 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
  <mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Tue, 06 Dec 2022 06:40:37 -0000
+X-List-Received-Date: Tue, 06 Dec 2022 06:48:41 -0000
 
 On 05. 12. 22, 1:07, Samuel Thibault wrote:
-> The current con_font_get/set API currently hardcodes a 32-pixel-tall
-> limitation, which only dates from the old VGA hardware which could not
-> handle taller fonts than that.
+> This moves 32x32 font size limitation checking down to drivers, so that
+> fbcon can allow large fonts.
 > 
-> This change just adds a vpitch parameter to release this
-> constraint. Drivers which do not support vpitch != 32 can just return
-> EINVAL when it is not 32, font loading tools will revert to trying 32
-> and succeed.
-> 
-> This change makes the fbcon driver consider vpitch appropriately, thus
-> making it able to load large fonts.
+> We still keep a limitation to 64x128 pixels so as to have a simple bounded
+> allocation for con_font_get and in the userland kbd tool. That glyph size
+> will however be enough to have 128x36 characters on a "16/9 8K display".
 > 
 > Signed-off-by: Samuel Thibault <samuel.thibault@ens-lyon.org>
 > 
+> Index: linux-6.0/drivers/tty/vt/vt.c
+> ===================================================================
+> --- linux-6.0.orig/drivers/tty/vt/vt.c
+> +++ linux-6.0/drivers/tty/vt/vt.c
+> @@ -4575,17 +4575,20 @@ void reset_palette(struct vc_data *vc)
 ...
-> --- linux-6.0.orig/drivers/usb/misc/sisusbvga/sisusb_con.c
-> +++ linux-6.0/drivers/usb/misc/sisusbvga/sisusb_con.c
-...
-> @@ -1243,13 +1244,15 @@ sisusbcon_font_set(struct vc_data *c, st
->   
->   /* Interface routine */
->   static int
-> -sisusbcon_font_get(struct vc_data *c, struct console_font *font)
-> +sisusbcon_font_get(struct vc_data *c, struct console_font *font, unsigned int vpitch)
->   {
->   	struct sisusb_usb_data *sisusb;
->   
->   	sisusb = sisusb_get_sisusb_lock_and_check(c->vc_num);
->   	if (!sisusb)
->   		return -ENODEV;
-> +	if (vpitch != 32)
-> +		return -EINVAL;
->   
->   	/* sisusb->lock is down */
->   
-> @@ -1268,7 +1271,7 @@ sisusbcon_font_get(struct vc_data *c, st
->   	}
->   
->   	/* Copy 256 chars only, like vgacon */
-> -	memcpy(font->data, sisusb->font_backup, 256 * 32);
-> +	memcpy(font->data, sisusb->font_backup, 256 * height);
+> -#define max_font_size 65536
+> +#define max_font_width	64
+> +#define max_font_height	128
+> +#define max_font_glyphs	512
+> +#define max_font_size	(max_font_glyphs*max_font_width*max_font_height)
 
-Have you tested this? What does this 'height' refer to?
+So this is 64K -> 4M switch. We should likely convert to kvmalloc() too.
 
-thanks,
+regards,
 -- 
 js
 suse labs
