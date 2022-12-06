@@ -1,25 +1,46 @@
-Return-Path: <SRS0=K5TJ=4D=aquilenet.fr=samuel.thibault@bounce.ens-lyon.org>
+Return-Path: <jirislaby@gmail.com>
 X-Spam-Checker-Version: SpamAssassin 3.4.1 (2015-04-28) on
  sa.local.altlinux.org
 X-Spam-Level: 
-X-Spam-Status: No, score=-2.3 required=5.0 tests=BAYES_00,MISSING_HEADERS,
- RP_MATCHES_RCVD autolearn=unavailable autolearn_force=no version=3.4.1
-Resent-From: Samuel Thibault <samuel.thibault@aquilenet.fr>
-Resent-Date: Mon, 5 Dec 2022 01:13:50 +0100
-Resent-Message-ID: <20221205001350.on2bkru7hdkubfub@begin>
-Resent-To: gregkh@linuxfoundation.org, jirislaby@kernel.org,
- kbd@lists.altlinux.org, linux-kernel@vger.kernel.org
-Message-ID: <20221205000959.412595871@ens-lyon.org>
-User-Agent: quilt/0.66
-Date: Mon, 05 Dec 2022 01:09:55 +0100
-From: Samuel Thibault <samuel.thibault@ens-lyon.org>
-References: <20221205000739.583233140@ens-lyon.org>
+X-Spam-Status: No, score=-1.7 required=5.0 tests=BAYES_00,
+ FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS
+ autolearn=no autolearn_force=no version=3.4.1
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20210112;
+ h=content-transfer-encoding:in-reply-to:from:references:cc:to
+ :content-language:subject:user-agent:mime-version:date:message-id
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
+ bh=e1mhWiQ+nK1TpnHegOmWn7jYPQfPzfQzNgARNwRVues=;
+ b=PxtsegXUXvdsxfarZ7D5xOYVGXWvTYoB0FtyNdg+CD6ioIdPg1YL5G7XqorINa9M9d
+ HPcJkxjytOerYpxZYEC/hpjLSpsiINTNFB2QRn9Mnf5s8Fj/b9snFw+rLAVOB/tvqmmS
+ uokEKUkPHuuAXqh7xQUl/VCiltEQlRPq3nl/MV6V6U0iuxxpfdfJJhjS46VUeiPUlxPa
+ qpgEre8Yo73Ta4Co4kV/kk/CClWzyus7fQnIpY4fieZutaekiiGo6a1C6T42R4n3W2S2
+ BuCyhATyDup9KjH64Cn+MNHFZTWDtnwRz3twiur/M4tw8to+3iUyy9wxweoZ+/XrCqJg
+ ZZbg==
+X-Gm-Message-State: ANoB5pnKdlxYCmVo6bw6jsWnWXrGm/Nh3SAxSRGIwh5WDfqqCDgjDS21
+ zTZx40UzGAmBkjJtR+je+90=
+X-Google-Smtp-Source: AA0mqf7PIOY9sVwrkuF+HKiQVpAYCxXMjsNyDxp/2zaNSy/5ZlK/tcFjYPJMxwV37fhp/jBnseaaZw==
+X-Received: by 2002:aa7:daca:0:b0:46b:8078:2431 with SMTP id
+ x10-20020aa7daca000000b0046b80782431mr27143396eds.408.1670308832172; 
+ Mon, 05 Dec 2022 22:40:32 -0800 (PST)
+Message-ID: <27ade063-79df-dad9-0427-e16f1ddb43ef@kernel.org>
+Date: Tue, 6 Dec 2022 07:40:30 +0100
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-X-Mailman-Approved-At: Mon, 05 Dec 2022 13:14:52 +0300
-Cc: Samuel Thibault <samuel.thibault@ens-lyon.org>
-Subject: [kbd] [patch 1/1] font: Leverage KD_FONT_OP_GET/SET_TALL font
-	operations
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:102.0) Gecko/20100101
+ Thunderbird/102.5.0
+Content-Language: en-US
+To: Samuel Thibault <samuel.thibault@ens-lyon.org>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, kbd@lists.altlinux.org
+References: <20221205000739.583233140@ens-lyon.org>
+ <20221205000807.751605665@ens-lyon.org>
+From: Jiri Slaby <jirislaby@kernel.org>
+In-Reply-To: <20221205000807.751605665@ens-lyon.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Mailman-Approved-At: Tue, 06 Dec 2022 15:07:26 +0300
+Cc: linux-kernel@vger.kernel.org
+Subject: Re: [kbd] [patch 1/3] VT: Add height parameter to con_font_get/set
+ consw operations
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
 Precedence: list
@@ -32,335 +53,56 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
  <mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Mon, 05 Dec 2022 05:01:54 -0000
+X-List-Received-Date: Tue, 06 Dec 2022 06:40:37 -0000
 
-The new KD_FONT_OP_GET/SET_TALL font operations allow to load fonts taller
-than 32 pixels by dropping the VGA-specific vertical pitch limitation.
+On 05. 12. 22, 1:07, Samuel Thibault wrote:
+> The current con_font_get/set API currently hardcodes a 32-pixel-tall
+> limitation, which only dates from the old VGA hardware which could not
+> handle taller fonts than that.
+> 
+> This change just adds a vpitch parameter to release this
+> constraint. Drivers which do not support vpitch != 32 can just return
+> EINVAL when it is not 32, font loading tools will revert to trying 32
+> and succeed.
+> 
+> This change makes the fbcon driver consider vpitch appropriately, thus
+> making it able to load large fonts.
+> 
+> Signed-off-by: Samuel Thibault <samuel.thibault@ens-lyon.org>
+> 
+...
+> --- linux-6.0.orig/drivers/usb/misc/sisusbvga/sisusb_con.c
+> +++ linux-6.0/drivers/usb/misc/sisusbvga/sisusb_con.c
+...
+> @@ -1243,13 +1244,15 @@ sisusbcon_font_set(struct vc_data *c, st
+>   
+>   /* Interface routine */
+>   static int
+> -sisusbcon_font_get(struct vc_data *c, struct console_font *font)
+> +sisusbcon_font_get(struct vc_data *c, struct console_font *font, unsigned int vpitch)
+>   {
+>   	struct sisusb_usb_data *sisusb;
+>   
+>   	sisusb = sisusb_get_sisusb_lock_and_check(c->vc_num);
+>   	if (!sisusb)
+>   		return -ENODEV;
+> +	if (vpitch != 32)
+> +		return -EINVAL;
+>   
+>   	/* sisusb->lock is down */
+>   
+> @@ -1268,7 +1271,7 @@ sisusbcon_font_get(struct vc_data *c, st
+>   	}
+>   
+>   	/* Copy 256 chars only, like vgacon */
+> -	memcpy(font->data, sisusb->font_backup, 256 * 32);
+> +	memcpy(font->data, sisusb->font_backup, 256 * height);
 
-The new maximum font size has thus been raised to 64x128.
+Have you tested this? What does this 'height' refer to?
 
-We however continue using the older font operations for smaller fonts, to
-continue supporting older kernels.
-
-Signed-off-by: Samuel Thibault <samuel.thibault@ens-lyon.org>
-
-Index: kbd-2.5.1/src/compat/linux-kd.h
-===================================================================
---- kbd-2.5.1.orig/src/compat/linux-kd.h
-+++ kbd-2.5.1/src/compat/linux-kd.h
-@@ -90,7 +90,8 @@ struct console_font_op {
- 	unsigned int flags; /* KD_FONT_FLAG_* */
- 	unsigned int width, height;
- 	unsigned int charcount;
--	unsigned char *data; /* font data with height fixed to 32 */
-+	unsigned char *data; /* font data with vpitch fixed to 32 for
-+                              * KD_FONT_OP_SET/GET */
- };
- 
- #define KD_FONT_OP_SET 0         /* Set font */
-@@ -98,6 +99,8 @@ struct console_font_op {
- #define KD_FONT_OP_SET_DEFAULT 2 /* Set font to default, \
-                                     data points to name / NULL */
- #define KD_FONT_OP_COPY 3        /* Copy from another console */
-+#define KD_FONT_OP_SET_TALL 4    /* Set font with arbitrary vpitch */
-+#define KD_FONT_OP_GET_TALL 5    /* Get font with arbitrary vpitch */
- 
- #define KD_FONT_FLAG_OLD 0x80000000 /* Invoked via old interface */
- #define KD_FONT_FLAG_DONT_RECALC 1  /* Don't call adjust_height() */
-Index: kbd-2.5.1/src/libkfont/kdfontop.c
-===================================================================
---- kbd-2.5.1.orig/src/libkfont/kdfontop.c
-+++ kbd-2.5.1/src/libkfont/kdfontop.c
-@@ -51,19 +51,33 @@ get_font_kdfontop(struct kfont_context *
- 		unsigned char *buf,
- 		unsigned int *count,
- 		unsigned int *width,
--		unsigned int *height)
-+		unsigned int *height,
-+		unsigned int *vpitch)
- {
- 	struct console_font_op cfo;
- 
-+#ifdef KD_FONT_OP_GET_TALL
-+	cfo.op = KD_FONT_OP_GET_TALL;
-+#else
- 	cfo.op = KD_FONT_OP_GET;
-+#endif
- 	cfo.flags = 0;
--	cfo.width = cfo.height = 32;
-+	cfo.width = 64;
-+	cfo.height = 128;
- 	cfo.charcount = *count;
- 	cfo.data = buf;
- 
-+retry:
- 	errno = 0;
- 
- 	if (ioctl(consolefd, KDFONTOP, &cfo)) {
-+#ifdef KD_FONT_OP_GET_TALL
-+		if (errno == ENOSYS && cfo.op == KD_FONT_OP_GET_TALL) {
-+			/* Kernel before 6.2.  */
-+			cfo.op = KD_FONT_OP_GET;
-+			goto retry;
-+		}
-+#endif
- 		if (errno != ENOSYS && errno != EINVAL) {
- 			KFONT_ERR(ctx, "ioctl(KDFONTOP): %m");
- 			return -1;
-@@ -76,6 +90,14 @@ get_font_kdfontop(struct kfont_context *
- 		*height = cfo.height;
- 	if (width)
- 		*width = cfo.width;
-+	if (vpitch) {
-+#ifdef KD_FONT_OP_GET_TALL
-+		if (cfo.op == KD_FONT_OP_GET_TALL)
-+			*vpitch = cfo.height;
-+		else
-+#endif
-+			*vpitch = 32;
-+	}
- 	return 0;
- }
- 
-@@ -88,16 +110,17 @@ int
- kfont_get_font(struct kfont_context *ctx, int fd, unsigned char *buf,
- 		unsigned int *count,
- 		unsigned int *width,
--		unsigned int *height)
-+		unsigned int *height,
-+		unsigned int *vpitch)
- {
--	return get_font_kdfontop(ctx, fd, buf, count, width, height);
-+	return get_font_kdfontop(ctx, fd, buf, count, width, height, vpitch);
- }
- 
- int unsigned
- kfont_get_fontsize(struct kfont_context *ctx, int fd)
- {
- 	unsigned int count = 0;
--	if (!kfont_get_font(ctx, fd, NULL, &count, NULL, NULL))
-+	if (!kfont_get_font(ctx, fd, NULL, &count, NULL, NULL, NULL))
- 		return count;
- 	return 256;
- }
-@@ -106,11 +129,20 @@ static int
- put_font_kdfontop(struct kfont_context *ctx, int consolefd, unsigned char *buf,
- 		unsigned int count,
- 		unsigned int width,
--		unsigned int height)
-+		unsigned int height,
-+		unsigned int vpitch)
- {
- 	struct console_font_op cfo;
- 
--	cfo.op        = KD_FONT_OP_SET;
-+	if (vpitch == 32 && width <= 32)
-+		cfo.op        = KD_FONT_OP_SET;
-+	else {
-+#ifdef KD_FONT_OP_SET_TALL
-+		cfo.op        = KD_FONT_OP_SET_TALL;
-+#else
-+		return 1;
-+#endif
-+	}
- 	cfo.flags     = 0;
- 	cfo.width     = width;
- 	cfo.height    = height;
-@@ -154,7 +186,7 @@ put_font_kdfontop(struct kfont_context *
- 
- int
- kfont_put_font(struct kfont_context *ctx, int fd, unsigned char *buf, unsigned int count,
--        unsigned int width, unsigned int height)
-+        unsigned int width, unsigned int height, unsigned int vpitch)
- {
- 	if (!width)
- 		width = 8;
-@@ -162,5 +194,5 @@ kfont_put_font(struct kfont_context *ctx
- 	if (!height)
- 		height = font_charheight(buf, count, width);
- 
--	return put_font_kdfontop(ctx, fd, buf, count, width, height);
-+	return put_font_kdfontop(ctx, fd, buf, count, width, height, vpitch);
- }
-Index: kbd-2.5.1/src/libkfont/kfont.h
-===================================================================
---- kbd-2.5.1.orig/src/libkfont/kfont.h
-+++ kbd-2.5.1/src/libkfont/kfont.h
-@@ -171,7 +171,8 @@ int kfont_load_unicodemap(struct kfont_c
-  * Sets number of glyphs in COUNT, glyph size in WIDTH and HEIGHT.
-  */
- int kfont_get_font(struct kfont_context *ctx, int consolefd, unsigned char *buf,
--		unsigned int *count, unsigned int *width, unsigned int *height)
-+		unsigned int *count, unsigned int *width, unsigned int *height,
-+		unsigned int *vpitch)
- 	__attribute__((nonnull(1)));
- 
- /*
-@@ -180,7 +181,8 @@ int kfont_get_font(struct kfont_context
-  * Return 0 on success, -1 on failure.
-  */
- int kfont_put_font(struct kfont_context *ctx, int consolefd, unsigned char *buf,
--		unsigned int count, unsigned int width, unsigned int height)
-+		unsigned int count, unsigned int width, unsigned int height,
-+		unsigned int vpitch)
- 	__attribute__((nonnull(1)));
- 
- /*
-@@ -239,7 +241,7 @@ void kfont_disactivatemap(int fd);
- #include <stdio.h>
- 
- /* Maximum font size that we try to handle */
--#define MAXFONTSIZE 65536
-+#define MAXFONTSIZE (512*64*128)
- 
- /**
-  * readpsffont reads a PSF font.
-Index: kbd-2.5.1/src/libkfont/setfont.c
-===================================================================
---- kbd-2.5.1.orig/src/libkfont/setfont.c
-+++ kbd-2.5.1/src/libkfont/setfont.c
-@@ -45,8 +45,9 @@ findpartialfont(struct kfont_context *ct
- static int erase_mode = 1;
- 
- static int
--do_loadfont(struct kfont_context *ctx, int fd, const unsigned char *inbuf,
--		unsigned int width, unsigned int height, unsigned int hwunit,
-+try_loadfont(struct kfont_context *ctx, int fd, const unsigned char *inbuf,
-+		unsigned int width, unsigned int height, unsigned int vpitch,
-+		unsigned int hwunit,
- 		unsigned int fontsize, const char *filename)
- {
- 	unsigned char *buf = NULL;
-@@ -54,13 +55,13 @@ do_loadfont(struct kfont_context *ctx, i
- 	int bad_video_erase_char = 0;
- 	int ret;
- 
--	if (height < 1 || height > 32) {
--		KFONT_ERR(ctx, _("Bad character height %d"), height);
-+	if (height < 1 || height > 64) {
-+		KFONT_ERR(ctx, _("Bad character height %d (limit is 64)"), height);
- 		return -EX_DATAERR;
- 	}
- 
--	if (width < 1 || width > 32) {
--		KFONT_ERR(ctx, _("Bad character width %d"), width);
-+	if (width < 1 || width > 128) {
-+		KFONT_ERR(ctx, _("Bad character width %d (limit is 128)"), width);
- 		return -EX_DATAERR;
- 	}
- 
-@@ -68,8 +69,8 @@ do_loadfont(struct kfont_context *ctx, i
- 		hwunit = height;
- 
- 	if ((ctx->options & (1 << kfont_double_size)) &&
--	    (height > 16 || width > 16)) {
--		KFONT_ERR(ctx, _("Cannot double %dx%d font (limit is 16x16)"), width, height);
-+	    (height > 32 || width > 64)) {
-+		KFONT_ERR(ctx, _("Cannot double %dx%d font (limit is 32x64)"), width, height);
- 		kfont_unset_option(ctx, kfont_double_size);
- 	}
- 
-@@ -78,7 +79,7 @@ do_loadfont(struct kfont_context *ctx, i
- 		unsigned int kbytewidth = (2 * width + 7) / 8;
- 		unsigned int charsize   = height * bytewidth;
- 
--		kcharsize = 32 * kbytewidth;
-+		kcharsize = vpitch * kbytewidth;
- 		buflen    = kcharsize * ((fontsize < 128) ? 128 : fontsize);
- 
- 		buf = calloc(1, buflen);
-@@ -112,7 +113,7 @@ do_loadfont(struct kfont_context *ctx, i
- 		unsigned int bytewidth = (width + 7) / 8;
- 		unsigned int charsize  = height * bytewidth;
- 
--		kcharsize = 32 * bytewidth;
-+		kcharsize = vpitch * bytewidth;
- 		buflen    = kcharsize * ((fontsize < 128) ? 128 : fontsize);
- 
- 		buf = calloc(1, buflen);
-@@ -169,7 +170,7 @@ do_loadfont(struct kfont_context *ctx, i
- 		KFONT_INFO(ctx, _("Loading %d-char %dx%d (%d) font"),
- 		       fontsize, width, height, hwunit);
- 
--	if (kfont_put_font(ctx, fd, buf, fontsize, width, hwunit) < 0) {
-+	if (kfont_put_font(ctx, fd, buf, fontsize, width, hwunit, vpitch) < 1) {
- 		ret = -EX_OSERR;
- 		goto err;
- 	}
-@@ -181,6 +182,20 @@ err:
- }
- 
- static int
-+do_loadfont(struct kfont_context *ctx, int fd, const unsigned char *inbuf,
-+		unsigned int width, unsigned int height, unsigned int hwunit,
-+		unsigned int fontsize, const char *filename)
-+{
-+	int ret;
-+
-+	if (height <= 32 && width <= 32)
-+		/* This can work with pre-6.2 kernels and its size and vpitch limitations */
-+		return try_loadfont(ctx, fd, inbuf, width, height, 32, hwunit, fontsize, filename);
-+	else
-+		return try_loadfont(ctx, fd, inbuf, width, height, height, hwunit, fontsize, filename);
-+}
-+
-+static int
- do_loadtable(struct kfont_context *ctx, int fd, struct unicode_list *uclistheads,
- 		unsigned int fontsize)
- {
-@@ -585,19 +600,19 @@ save_font(struct kfont_context *ctx, int
- /* this is the max font size the kernel is willing to handle */
- 	unsigned char buf[MAXFONTSIZE];
- 
--	unsigned int i, ct, width, height, bytewidth, charsize, kcharsize;
-+	unsigned int i, ct, width, height, bytewidth, charsize, kcharsize, vpitch;
- 	int ret;
- 
--	ct = sizeof(buf) / (32 * 32 / 8); /* max size 32x32, 8 bits/byte */
-+	ct = sizeof(buf) / (64 * 128 / 8); /* max size 64x128, 8 bits/byte */
- 
--	if (kfont_get_font(ctx, consolefd, buf, &ct, &width, &height) < 0)
-+	if (kfont_get_font(ctx, consolefd, buf, &ct, &width, &height, &vpitch) < 0)
- 		return -EX_OSERR;
- 
- 	/* save as efficiently as possible */
- 	bytewidth = (width + 7) / 8;
- 	height    = font_charheight(buf, ct, width);
- 	charsize  = height * bytewidth;
--	kcharsize = 32 * bytewidth;
-+	kcharsize = vpitch * bytewidth;
- 
- /* Do we need a psf header? */
- /* Yes if ct==512 - otherwise we cannot distinguish
-Index: kbd-2.5.1/src/showconsolefont.c
-===================================================================
---- kbd-2.5.1.orig/src/showconsolefont.c
-+++ kbd-2.5.1/src/showconsolefont.c
-@@ -205,7 +205,7 @@ int main(int argc, char **argv)
- 	if (info) {
- 		nr = rows = cols = 0;
- 
--		ret = kfont_get_font(kfont, fd, NULL, &nr, &rows, &cols);
-+		ret = kfont_get_font(kfont, fd, NULL, &nr, &rows, &cols, NULL);
- 		if (ret != 0)
- 			leave(kfont, EXIT_FAILURE);
- 
-Index: kbd-2.5.1/tests/libtswrap/ioctl.c
-===================================================================
---- kbd-2.5.1.orig/tests/libtswrap/ioctl.c
-+++ kbd-2.5.1/tests/libtswrap/ioctl.c
-@@ -93,6 +93,12 @@ static struct translate_names kd_font_op
- 	{ KD_FONT_OP_GET, "KD_FONT_OP_GET" },
- 	{ KD_FONT_OP_SET_DEFAULT, "KD_FONT_OP_SET_DEFAULT" },
- 	{ KD_FONT_OP_COPY, "KD_FONT_OP_COPY" },
-+#ifdef KD_FONT_OP_SET_TALL
-+	{ KD_FONT_OP_SET_TALL, "KD_FONT_OP_SET_TALL" },
-+#endif
-+#ifdef KD_FONT_OP_GET_TALL
-+	{ KD_FONT_OP_GET_TALL, "KD_FONT_OP_GET_TALL" },
-+#endif
- 	{ 0, NULL }
- };
- 
+thanks,
+-- 
+js
+suse labs
 
 
