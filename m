@@ -1,27 +1,35 @@
-Return-Path: <SRS0=PeI+=4Q=aquilenet.fr=samuel.thibault@bounce.ens-lyon.org>
+Return-Path: <legion@kernel.org>
 X-Spam-Checker-Version: SpamAssassin 3.4.1 (2015-04-28) on
  sa.local.altlinux.org
 X-Spam-Level: 
-X-Spam-Status: No, score=-1.9 required=5.0 tests=BAYES_00
- autolearn=unavailable autolearn_force=no version=3.4.1
-Resent-From: Samuel Thibault <samuel.thibault@aquilenet.fr>
-Resent-Date: Sun, 18 Dec 2022 01:35:05 +0100
-Resent-Message-ID: <20221218003505.2zlfov2x2vbfwdzw@begin>
-Resent-To: gregkh@linuxfoundation.org, jirislaby@kernel.org,
- kbd@lists.altlinux.org, linux-kernel@vger.kernel.org
-Message-ID: <20221218003237.350270019@ens-lyon.org>
-User-Agent: quilt/0.66
-Date: Sun, 18 Dec 2022 01:32:10 +0100
-From: Samuel Thibault <samuel.thibault@ens-lyon.org>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Jiri Slaby <jirislaby@kernel.org>, kbd@lists.altlinux.org
+X-Spam-Status: No, score=-3.4 required=5.0 tests=BAYES_00,DKIM_SIGNED,
+ DKIM_VALID,DKIM_VALID_AU,RP_MATCHES_RCVD autolearn=unavailable
+ autolearn_force=no version=3.4.1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=kernel.org;
+ s=k20201202; t=1671374383;
+ bh=nXWI4NnPj2evLqQogx54Y6YnlZ05bcN4H6W54oI+B14=;
+ h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+ b=EPelM1UBbt6zo1O+xsJFsUJe2nR96ebNUDshAgwXWubP6AUWwkHLHMazP4AXX2xU3
+ B4V+9CpL5R5k6QwfT610jNxAQ5v9ehLkDVxv5WWuNRP361vaUapKEy+B/8ONLqn1fY
+ fX/RnZguGkyy/RuirUYbUffsFvN87j5VrKR+76zj4WsGvIfwE7yPeyaLv5H0+1bvDY
+ L7B87jxn2BuBafPwRRYgTc24aby8alQ2fb0W5A98tP69BQMsMU0uW/pwFw45p/gRDa
+ pr/WLDyOe+CzFpqlfW/FxG+JWLE48RgP3ygc9omD2vWABbEn0b07nF7nlF70V1HO+s
+ 0PUogyaOkYDoQ==
+Date: Sun, 18 Dec 2022 15:39:38 +0100
+From: Alexey Gladkov <legion@kernel.org>
+To: Samuel Thibault <samuel.thibault@ens-lyon.org>
+Message-ID: <Y58mKmE9Km+NujDa@example.org>
 References: <20221218003209.503539532@ens-lyon.org>
+ <20221218003237.503424466@ens-lyon.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Cc: "linux-kernel@vger.kernel.org,
- Samuel Thibault" <samuel.thibault@ens-lyon.org>, linux-kernel@vger.kernel.org
-Subject: [kbd] [patchv2 1/3] VT: Add height parameter to con_font_get/set
-	consw operations
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20221218003237.503424466@ens-lyon.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Jiri Slaby <jirislaby@kernel.org>, linux-kernel@vger.kernel.org,
+ kbd@lists.altlinux.org
+Subject: Re: [kbd] [patchv2 3/3] VT: Bump font size limitation to 64x128
+ pixels
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
 Precedence: list
@@ -34,301 +42,138 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
  <mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Sun, 18 Dec 2022 05:23:45 -0000
+X-List-Received-Date: Sun, 18 Dec 2022 14:49:31 -0000
 
-The current con_font_get/set API currently hardcodes a 32-pixel-tall
-limitation, which only dates from the old VGA hardware which could not
-handle taller fonts than that.
+On Sun, Dec 18, 2022 at 01:32:12AM +0100, Samuel Thibault wrote:
+> This moves 32x32 font size limitation checking down to drivers, so that
+> fbcon can allow large fonts.
+> 
+> We still keep a limitation to 64x128 pixels so as to have a simple bounded
+> allocation for con_font_get and in the userland kbd tool. That glyph size
+> will however be enough to have 128x36 characters on a "16/9 8K display".
+> 
+> Signed-off-by: Samuel Thibault <samuel.thibault@ens-lyon.org>
+> 
+> ---
+> V1 -> V2: Switch con_font_get to kvmalloc/kvfree instead of kmalloc/kfree
+> 
+> Index: linux-6.0/drivers/tty/vt/vt.c
+> ===================================================================
+> --- linux-6.0.orig/drivers/tty/vt/vt.c
+> +++ linux-6.0/drivers/tty/vt/vt.c
+> @@ -4575,17 +4575,20 @@ void reset_palette(struct vc_data *vc)
+>  /*
+>   *  Font switching
+>   *
+> - *  Currently we only support fonts up to 32 pixels wide, at a maximum height
+> - *  of 32 pixels. Userspace fontdata is stored with 32 bytes (shorts/ints, 
+> - *  depending on width) reserved for each character which is kinda wasty, but 
+> - *  this is done in order to maintain compatibility with the EGA/VGA fonts. It 
+> - *  is up to the actual low-level console-driver convert data into its favorite
+> - *  format (maybe we should add a `fontoffset' field to the `display'
+> - *  structure so we won't have to convert the fontdata all the time.
+> + *  Currently we only support fonts up to 128 pixels wide, at a maximum height
+> + *  of 128 pixels. Userspace fontdata may have to be stored with 32 bytes
+> + *  (shorts/ints, depending on width) reserved for each character which is
+> + *  kinda wasty, but this is done in order to maintain compatibility with the
+> + *  EGA/VGA fonts. It is up to the actual low-level console-driver convert data
+> + *  into its favorite format (maybe we should add a `fontoffset' field to the
+> + *  `display' structure so we won't have to convert the fontdata all the time.
+>   *  /Jes
+>   */
+>  
+> -#define max_font_size 65536
+> +#define max_font_width	64
+> +#define max_font_height	128
+> +#define max_font_glyphs	512
+> +#define max_font_size	(max_font_glyphs*max_font_width*max_font_height)
 
-This change just adds a vpitch parameter to release this
-constraint. Drivers which do not support vpitch != 32 can just return
-EINVAL when it is not 32, font loading tools will revert to trying 32
-and succeed.
+As a suggestion that you can safely ignore. Maybe make max_font_glyphs a
+sysctl parameter to be able to use larger fonts ?
 
-This change makes the fbcon driver consider vpitch appropriately, thus
-making it able to load large fonts.
+I get requests from time to time in kbd that it is not possible to load a
+larger font.
 
-Signed-off-by: Samuel Thibault <samuel.thibault@ens-lyon.org>
+>  static int con_font_get(struct vc_data *vc, struct console_font_op *op)
+>  {
+> @@ -4595,7 +4598,7 @@ static int con_font_get(struct vc_data *
+>  	unsigned int vpitch = op->op == KD_FONT_OP_GET_TALL ? op->height : 32;
+>  
+>  	if (op->data) {
+> -		font.data = kmalloc(max_font_size, GFP_KERNEL);
+> +		font.data = kvmalloc(max_font_size, GFP_KERNEL);
+>  		if (!font.data)
+>  			return -ENOMEM;
+>  	} else
+> @@ -4630,7 +4633,7 @@ static int con_font_get(struct vc_data *
+>  		rc = -EFAULT;
+>  
+>  out:
+> -	kfree(font.data);
+> +	kvfree(font.data);
+>  	return rc;
+>  }
+>  
+> @@ -4645,9 +4648,10 @@ static int con_font_set(struct vc_data *
+>  		return -EINVAL;
+>  	if (!op->data)
+>  		return -EINVAL;
+> -	if (op->charcount > 512)
+> +	if (op->charcount > max_font_glyphs)
+>  		return -EINVAL;
+> -	if (op->width <= 0 || op->width > 32 || !op->height || op->height > 32)
+> +	if (op->width <= 0 || op->width > max_font_width || !op->height ||
+> +	    op->height > max_font_height)
+>  		return -EINVAL;
+>  	if (vpitch < op->height)
+>  		return -EINVAL;
+> Index: linux-6.0/drivers/usb/misc/sisusbvga/sisusb_con.c
+> ===================================================================
+> --- linux-6.0.orig/drivers/usb/misc/sisusbvga/sisusb_con.c
+> +++ linux-6.0/drivers/usb/misc/sisusbvga/sisusb_con.c
+> @@ -1203,7 +1203,7 @@ sisusbcon_font_set(struct vc_data *c, st
+>  	struct sisusb_usb_data *sisusb;
+>  	unsigned charcount = font->charcount;
+>  
+> -	if (font->width != 8 || vpitch != 32 ||
+> +	if (font->width != 8 || font->height > 32 || vpitch != 32 ||
+>  	    (charcount != 256 && charcount != 512))
+>  		return -EINVAL;
+>  
+> Index: linux-6.0/drivers/video/console/vgacon.c
+> ===================================================================
+> --- linux-6.0.orig/drivers/video/console/vgacon.c
+> +++ linux-6.0/drivers/video/console/vgacon.c
+> @@ -1037,7 +1037,7 @@ static int vgacon_font_set(struct vc_dat
+>  	if (vga_video_type < VIDEO_TYPE_EGAM)
+>  		return -EINVAL;
+>  
+> -	if (font->width != VGA_FONTWIDTH || vpitch != 32 ||
+> +	if (font->width != VGA_FONTWIDTH || font->height > 32 || vpitch != 32 ||
+>  	    (charcount != 256 && charcount != 512))
+>  		return -EINVAL;
+>  
+> Index: linux-6.0/drivers/video/fbdev/core/fbcon.c
+> ===================================================================
+> --- linux-6.0.orig/drivers/video/fbdev/core/fbcon.c
+> +++ linux-6.0/drivers/video/fbdev/core/fbcon.c
+> @@ -2279,6 +2279,8 @@ static int fbcon_get_font(struct vc_data
+>  
+>  	font->width = vc->vc_font.width;
+>  	font->height = vc->vc_font.height;
+> +	if (font->height > vpitch)
+> +		return -ENOSPC;
+>  	font->charcount = vc->vc_hi_font_mask ? 512 : 256;
+>  	if (!font->data)
+>  		return 0;
+> 
+> _______________________________________________
+> kbd mailing list
+> kbd@lists.altlinux.org
+> https://lists.altlinux.org/mailman/listinfo/kbd
+> 
 
----
-V1 -> V2: Drop (bogus) sisusb_con.c change, it is being phased out
-
-Index: linux-6.0/drivers/tty/vt/vt.c
-===================================================================
---- linux-6.0.orig/drivers/tty/vt/vt.c
-+++ linux-6.0/drivers/tty/vt/vt.c
-@@ -4604,7 +4604,7 @@ static int con_font_get(struct vc_data *
- 	if (vc->vc_mode != KD_TEXT)
- 		rc = -EINVAL;
- 	else if (vc->vc_sw->con_font_get)
--		rc = vc->vc_sw->con_font_get(vc, &font);
-+		rc = vc->vc_sw->con_font_get(vc, &font, 32);
- 	else
- 		rc = -ENOSYS;
- 	console_unlock();
-@@ -4665,7 +4665,7 @@ static int con_font_set(struct vc_data *
- 	else if (vc->vc_sw->con_font_set) {
- 		if (vc_is_sel(vc))
- 			clear_selection();
--		rc = vc->vc_sw->con_font_set(vc, &font, op->flags);
-+		rc = vc->vc_sw->con_font_set(vc, &font, 32, op->flags);
- 	} else
- 		rc = -ENOSYS;
- 	console_unlock();
-Index: linux-6.0/drivers/usb/misc/sisusbvga/sisusb_con.c
-===================================================================
---- linux-6.0.orig/drivers/usb/misc/sisusbvga/sisusb_con.c
-+++ linux-6.0/drivers/usb/misc/sisusbvga/sisusb_con.c
-@@ -1198,12 +1198,13 @@ font_op_error:
- /* Interface routine */
- static int
- sisusbcon_font_set(struct vc_data *c, struct console_font *font,
--		   unsigned int flags)
-+		   unsigned int vpitch, unsigned int flags)
- {
- 	struct sisusb_usb_data *sisusb;
- 	unsigned charcount = font->charcount;
- 
--	if (font->width != 8 || (charcount != 256 && charcount != 512))
-+	if (font->width != 8 || vpitch != 32 ||
-+	    (charcount != 256 && charcount != 512))
- 		return -EINVAL;
- 
- 	sisusb = sisusb_get_sisusb_lock_and_check(c->vc_num);
-@@ -1243,13 +1244,15 @@ sisusbcon_font_set(struct vc_data *c, st
- 
- /* Interface routine */
- static int
--sisusbcon_font_get(struct vc_data *c, struct console_font *font)
-+sisusbcon_font_get(struct vc_data *c, struct console_font *font, unsigned int vpitch)
- {
- 	struct sisusb_usb_data *sisusb;
- 
- 	sisusb = sisusb_get_sisusb_lock_and_check(c->vc_num);
- 	if (!sisusb)
- 		return -ENODEV;
-+	if (vpitch != 32)
-+		return -EINVAL;
- 
- 	/* sisusb->lock is down */
- 
-@@ -1268,7 +1271,7 @@ sisusbcon_font_get(struct vc_data *c, st
- 	}
- 
- 	/* Copy 256 chars only, like vgacon */
--	memcpy(font->data, sisusb->font_backup, 256 * 32);
-+	memcpy(font->data, sisusb->font_backup, 256 * vpitch);
- 
- 	mutex_unlock(&sisusb->lock);
- 
-Index: linux-6.0/drivers/video/console/vgacon.c
-===================================================================
---- linux-6.0.orig/drivers/video/console/vgacon.c
-+++ linux-6.0/drivers/video/console/vgacon.c
-@@ -1029,7 +1029,7 @@ static int vgacon_adjust_height(struct v
- }
- 
- static int vgacon_font_set(struct vc_data *c, struct console_font *font,
--			   unsigned int flags)
-+			   unsigned int vpitch, unsigned int flags)
- {
- 	unsigned charcount = font->charcount;
- 	int rc;
-@@ -1037,7 +1037,7 @@ static int vgacon_font_set(struct vc_dat
- 	if (vga_video_type < VIDEO_TYPE_EGAM)
- 		return -EINVAL;
- 
--	if (font->width != VGA_FONTWIDTH ||
-+	if (font->width != VGA_FONTWIDTH || vpitch != 32 ||
- 	    (charcount != 256 && charcount != 512))
- 		return -EINVAL;
- 
-@@ -1050,9 +1050,9 @@ static int vgacon_font_set(struct vc_dat
- 	return rc;
- }
- 
--static int vgacon_font_get(struct vc_data *c, struct console_font *font)
-+static int vgacon_font_get(struct vc_data *c, struct console_font *font, unsigned int vpitch)
- {
--	if (vga_video_type < VIDEO_TYPE_EGAM)
-+	if (vga_video_type < VIDEO_TYPE_EGAM || vpitch != 32)
- 		return -EINVAL;
- 
- 	font->width = VGA_FONTWIDTH;
-Index: linux-6.0/drivers/video/fbdev/core/fbcon.c
-===================================================================
---- linux-6.0.orig/drivers/video/fbdev/core/fbcon.c
-+++ linux-6.0/drivers/video/fbdev/core/fbcon.c
-@@ -2271,7 +2271,7 @@ static int fbcon_debug_leave(struct vc_d
- 	return 0;
- }
- 
--static int fbcon_get_font(struct vc_data *vc, struct console_font *font)
-+static int fbcon_get_font(struct vc_data *vc, struct console_font *font, unsigned int vpitch)
- {
- 	u8 *fontdata = vc->vc_font.data;
- 	u8 *data = font->data;
-@@ -2290,8 +2290,8 @@ static int fbcon_get_font(struct vc_data
- 
- 		for (i = 0; i < font->charcount; i++) {
- 			memcpy(data, fontdata, j);
--			memset(data + j, 0, 32 - j);
--			data += 32;
-+			memset(data + j, 0, vpitch - j);
-+			data += vpitch;
- 			fontdata += j;
- 		}
- 	} else if (font->width <= 16) {
-@@ -2301,8 +2301,8 @@ static int fbcon_get_font(struct vc_data
- 
- 		for (i = 0; i < font->charcount; i++) {
- 			memcpy(data, fontdata, j);
--			memset(data + j, 0, 64 - j);
--			data += 64;
-+			memset(data + j, 0, 2*vpitch - j);
-+			data += 2*vpitch;
- 			fontdata += j;
- 		}
- 	} else if (font->width <= 24) {
-@@ -2316,8 +2316,8 @@ static int fbcon_get_font(struct vc_data
- 				*data++ = fontdata[2];
- 				fontdata += sizeof(u32);
- 			}
--			memset(data, 0, 3 * (32 - j));
--			data += 3 * (32 - j);
-+			memset(data, 0, 3 * (vpitch - j));
-+			data += 3 * (vpitch - j);
- 		}
- 	} else {
- 		j = vc->vc_font.height * 4;
-@@ -2326,8 +2326,8 @@ static int fbcon_get_font(struct vc_data
- 
- 		for (i = 0; i < font->charcount; i++) {
- 			memcpy(data, fontdata, j);
--			memset(data + j, 0, 128 - j);
--			data += 128;
-+			memset(data + j, 0, 4 * vpitch - j);
-+			data += 4 * vpitch;
- 			fontdata += j;
- 		}
- 	}
-@@ -2461,19 +2461,12 @@ err_out:
- }
- 
- /*
-- *  User asked to set font; we are guaranteed that
-- *	a) width and height are in range 1..32
-- *	b) charcount does not exceed 512
-- *  but lets not assume that, since someone might someday want to use larger
-- *  fonts. And charcount of 512 is small for unicode support.
-- *
-- *  However, user space gives the font in 32 rows , regardless of
-- *  actual font height. So a new API is needed if support for larger fonts
-- *  is ever implemented.
-+ *  User asked to set font; we are guaranteed that charcount does not exceed 512
-+ *  but lets not assume that, since charcount of 512 is small for unicode support.
-  */
- 
- static int fbcon_set_font(struct vc_data *vc, struct console_font *font,
--			  unsigned int flags)
-+			  unsigned int vpitch, unsigned int flags)
- {
- 	struct fb_info *info = fbcon_info_from_console(vc->vc_num);
- 	unsigned charcount = font->charcount;
-@@ -2516,7 +2509,7 @@ static int fbcon_set_font(struct vc_data
- 	FNTSIZE(new_data) = size;
- 	REFCOUNT(new_data) = 0;	/* usage counter */
- 	for (i=0; i< charcount; i++) {
--		memcpy(new_data + i*h*pitch, data +  i*32*pitch, h*pitch);
-+		memcpy(new_data + i*h*pitch, data +  i*vpitch*pitch, h*pitch);
- 	}
- 
- 	/* Since linux has a nice crc32 function use it for counting font
-Index: linux-6.0/include/linux/console.h
-===================================================================
---- linux-6.0.orig/include/linux/console.h
-+++ linux-6.0/include/linux/console.h
-@@ -58,8 +58,9 @@ struct consw {
- 	int	(*con_switch)(struct vc_data *vc);
- 	int	(*con_blank)(struct vc_data *vc, int blank, int mode_switch);
- 	int	(*con_font_set)(struct vc_data *vc, struct console_font *font,
--			unsigned int flags);
--	int	(*con_font_get)(struct vc_data *vc, struct console_font *font);
-+			unsigned int vpitch, unsigned int flags);
-+	int	(*con_font_get)(struct vc_data *vc, struct console_font *font,
-+			unsigned int vpitch);
- 	int	(*con_font_default)(struct vc_data *vc,
- 			struct console_font *font, char *name);
- 	int     (*con_resize)(struct vc_data *vc, unsigned int width,
-Index: linux-6.0/drivers/video/console/newport_con.c
-===================================================================
---- linux-6.0.orig/drivers/video/console/newport_con.c
-+++ linux-6.0/drivers/video/console/newport_con.c
-@@ -497,7 +497,7 @@ static int newport_blank(struct vc_data
- 	return 1;
- }
- 
--static int newport_set_font(int unit, struct console_font *op)
-+static int newport_set_font(int unit, struct console_font *op, unsigned int vpitch)
- {
- 	int w = op->width;
- 	int h = op->height;
-@@ -507,7 +507,7 @@ static int newport_set_font(int unit, st
- 
- 	/* ladis: when I grow up, there will be a day... and more sizes will
- 	 * be supported ;-) */
--	if ((w != 8) || (h != 16)
-+	if ((w != 8) || (h != 16) || (vpitch != 32)
- 	    || (op->charcount != 256 && op->charcount != 512))
- 		return -EINVAL;
- 
-@@ -569,9 +569,10 @@ static int newport_font_default(struct v
- 	return newport_set_def_font(vc->vc_num, op);
- }
- 
--static int newport_font_set(struct vc_data *vc, struct console_font *font, unsigned flags)
-+static int newport_font_set(struct vc_data *vc, struct console_font *font,
-+			    unsigned int vpitch, unsigned int flags)
- {
--	return newport_set_font(vc->vc_num, font);
-+	return newport_set_font(vc->vc_num, font, vpitch);
- }
- 
- static bool newport_scroll(struct vc_data *vc, unsigned int t, unsigned int b,
-Index: linux-6.0/drivers/video/console/sticon.c
-===================================================================
---- linux-6.0.orig/drivers/video/console/sticon.c
-+++ linux-6.0/drivers/video/console/sticon.c
-@@ -169,7 +169,8 @@ static int sticon_set_def_font(int unit,
- 	return 0;
- }
- 
--static int sticon_set_font(struct vc_data *vc, struct console_font *op)
-+static int sticon_set_font(struct vc_data *vc, struct console_font *op,
-+			   unsigned int vpitch)
- {
- 	struct sti_struct *sti = sticon_sti;
- 	int vc_cols, vc_rows, vc_old_cols, vc_old_rows;
-@@ -181,7 +182,7 @@ static int sticon_set_font(struct vc_dat
- 	struct sti_cooked_font *cooked_font;
- 	unsigned char *data = op->data, *p;
- 
--	if ((w < 6) || (h < 6) || (w > 32) || (h > 32)
-+	if ((w < 6) || (h < 6) || (w > 32) || (h > 32) || (vpitch != 32)
- 	    || (op->charcount != 256 && op->charcount != 512))
- 		return -EINVAL;
- 	pitch = ALIGN(w, 8) / 8;
-@@ -267,9 +268,9 @@ static int sticon_font_default(struct vc
- }
- 
- static int sticon_font_set(struct vc_data *vc, struct console_font *font,
--			   unsigned int flags)
-+			   unsigned int vpitch, unsigned int flags)
- {
--	return sticon_set_font(vc, font);
-+	return sticon_set_font(vc, font, vpitch);
- }
- 
- static void sticon_init(struct vc_data *c, int init)
+-- 
+Rgrds, legion
 
 
