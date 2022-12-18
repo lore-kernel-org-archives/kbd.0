@@ -1,35 +1,26 @@
-Return-Path: <gregkh@linuxfoundation.org>
+Return-Path: <SRS0=PeI+=4Q=aquilenet.fr=samuel.thibault@bounce.ens-lyon.org>
 X-Spam-Checker-Version: SpamAssassin 3.4.1 (2015-04-28) on
  sa.local.altlinux.org
 X-Spam-Level: 
-X-Spam-Status: No, score=-2.0 required=5.0 tests=BAYES_00,DKIM_SIGNED,
- DKIM_VALID,DKIM_VALID_AU autolearn=ham autolearn_force=no version=3.4.1
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=linuxfoundation.org;
- s=korg; t=1670401281;
- bh=AHYARf/KLi6/VS3V2qrLnnBM6L3OOASJ3QfbNSJr3v4=;
- h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
- b=gZGIe60FWKXP45dBXICPi7LeOroY6MUvczqbZPpmq6lSJAK4VPWND04yyHI0Yb7Uh
- SOIfA8o9Qc6g1DtF5JGJAYNoO2o5ZiVbKk25gzRtGa7G2lVGqOo0xadjhjmxib97r/
- DnZwJSXcI12HjJPRHr0Ad/twnSiAc7SSnNbfWjhM=
-Date: Wed, 7 Dec 2022 09:21:18 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Jiri Slaby <jirislaby@kernel.org>
-Message-ID: <Y5BM/q4K2a9V6SvR@kroah.com>
-References: <20221205000739.583233140@ens-lyon.org>
- <20221205000807.751605665@ens-lyon.org>
- <27ade063-79df-dad9-0427-e16f1ddb43ef@kernel.org>
- <20221206203947.5yifmkntf4uy7lt6@begin>
- <fa5d6cbc-8f83-9e41-0513-adcb32422d2f@kernel.org>
+X-Spam-Status: No, score=-1.9 required=5.0 tests=BAYES_00
+ autolearn=unavailable autolearn_force=no version=3.4.1
+Resent-From: Samuel Thibault <samuel.thibault@aquilenet.fr>
+Resent-Date: Sun, 18 Dec 2022 01:35:05 +0100
+Resent-Message-ID: <20221218003505.gyveru47ohx37wmu@begin>
+Resent-To: gregkh@linuxfoundation.org, jirislaby@kernel.org,
+ kbd@lists.altlinux.org, linux-kernel@vger.kernel.org
+Message-ID: <20221218003237.428163676@ens-lyon.org>
+User-Agent: quilt/0.66
+Date: Sun, 18 Dec 2022 01:32:11 +0100
+From: Samuel Thibault <samuel.thibault@ens-lyon.org>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Jiri Slaby <jirislaby@kernel.org>, kbd@lists.altlinux.org
+References: <20221218003209.503539532@ens-lyon.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <fa5d6cbc-8f83-9e41-0513-adcb32422d2f@kernel.org>
-X-Mailman-Approved-At: Wed, 07 Dec 2022 14:41:37 +0300
-Cc: Samuel Thibault <samuel.thibault@ens-lyon.org>,
- linux-kernel@vger.kernel.org, kbd@lists.altlinux.org
-Subject: Re: [kbd] [patch 1/3] VT: Add height parameter to con_font_get/set
- consw operations
+Content-Type: text/plain; charset=UTF-8
+Cc: "linux-kernel@vger.kernel.org,
+ Samuel Thibault" <samuel.thibault@ens-lyon.org>, linux-kernel@vger.kernel.org
+Subject: [kbd] [patchv2 2/3] VT: Add KD_FONT_OP_SET/GET_TALL operations
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
 Precedence: list
@@ -42,29 +33,118 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
  <mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Wed, 07 Dec 2022 08:21:29 -0000
+X-List-Received-Date: Sun, 18 Dec 2022 05:23:43 -0000
 
-On Wed, Dec 07, 2022 at 08:39:18AM +0100, Jiri Slaby wrote:
-> On 06. 12. 22, 21:39, Samuel Thibault wrote:
-> > Jiri Slaby, le mar. 06 déc. 2022 07:40:30 +0100, a ecrit:
-> > > On 05. 12. 22, 1:07, Samuel Thibault wrote:
-> > > > --- linux-6.0.orig/drivers/usb/misc/sisusbvga/sisusb_con.c
-> > > > +++ linux-6.0/drivers/usb/misc/sisusbvga/sisusb_con.c
-> > > ...
-> > > > @@ -1268,7 +1271,7 @@ sisusbcon_font_get(struct vc_data *c, st
-> > > >    	}
-> > > >    	/* Copy 256 chars only, like vgacon */
-> > > > -	memcpy(font->data, sisusb->font_backup, 256 * 32);
-> > > > +	memcpy(font->data, sisusb->font_backup, 256 * height);
-> > > 
-> > > Have you tested this?
-> > 
-> > Ah, no, I had assumed that this was for a specific arch. But actually I
-> > wasn't getting it because it depends on BROKEN.
-> 
-> Hmm, for two years... I will remove the con support completely next week if
-> noone beats me to it.
+The KD_FONT_OP_SET/GET operations hardcode vpitch to be 32 pixels,
+which only dates from the old VGA hardware which as asserting this.
 
-If you do it this week we can get it into 6.2 :)
+Drivers such as fbcon however do not have such limitation, so this
+introduces KD_FONT_OP_SET/GET_TALL operations, which userland can try
+to use to avoid this limitation, thus opening the patch to >32 pixels
+font height.
+
+Signed-off-by: Samuel Thibault <samuel.thibault@ens-lyon.org>
+
+Index: linux-6.0/drivers/tty/vt/vt.c
+===================================================================
+--- linux-6.0.orig/drivers/tty/vt/vt.c
++++ linux-6.0/drivers/tty/vt/vt.c
+@@ -4592,6 +4592,7 @@ static int con_font_get(struct vc_data *
+ 	struct console_font font;
+ 	int rc = -EINVAL;
+ 	int c;
++	unsigned int vpitch = op->op == KD_FONT_OP_GET_TALL ? op->height : 32;
+ 
+ 	if (op->data) {
+ 		font.data = kmalloc(max_font_size, GFP_KERNEL);
+@@ -4604,7 +4605,7 @@ static int con_font_get(struct vc_data *
+ 	if (vc->vc_mode != KD_TEXT)
+ 		rc = -EINVAL;
+ 	else if (vc->vc_sw->con_font_get)
+-		rc = vc->vc_sw->con_font_get(vc, &font, 32);
++		rc = vc->vc_sw->con_font_get(vc, &font, vpitch);
+ 	else
+ 		rc = -ENOSYS;
+ 	console_unlock();
+@@ -4612,7 +4613,7 @@ static int con_font_get(struct vc_data *
+ 	if (rc)
+ 		goto out;
+ 
+-	c = (font.width+7)/8 * 32 * font.charcount;
++	c = (font.width+7)/8 * vpitch * font.charcount;
+ 
+ 	if (op->data && font.charcount > op->charcount)
+ 		rc = -ENOSPC;
+@@ -4638,6 +4639,7 @@ static int con_font_set(struct vc_data *
+ 	struct console_font font;
+ 	int rc = -EINVAL;
+ 	int size;
++	unsigned int vpitch = op->op == KD_FONT_OP_SET_TALL ? op->height : 32;
+ 
+ 	if (vc->vc_mode != KD_TEXT)
+ 		return -EINVAL;
+@@ -4647,7 +4649,9 @@ static int con_font_set(struct vc_data *
+ 		return -EINVAL;
+ 	if (op->width <= 0 || op->width > 32 || !op->height || op->height > 32)
+ 		return -EINVAL;
+-	size = (op->width+7)/8 * 32 * op->charcount;
++	if (vpitch < op->height)
++		return -EINVAL;
++	size = (op->width+7)/8 * vpitch * op->charcount;
+ 	if (size > max_font_size)
+ 		return -ENOSPC;
+ 
+@@ -4665,7 +4669,7 @@ static int con_font_set(struct vc_data *
+ 	else if (vc->vc_sw->con_font_set) {
+ 		if (vc_is_sel(vc))
+ 			clear_selection();
+-		rc = vc->vc_sw->con_font_set(vc, &font, 32, op->flags);
++		rc = vc->vc_sw->con_font_set(vc, &font, vpitch, op->flags);
+ 	} else
+ 		rc = -ENOSYS;
+ 	console_unlock();
+@@ -4711,8 +4715,10 @@ int con_font_op(struct vc_data *vc, stru
+ {
+ 	switch (op->op) {
+ 	case KD_FONT_OP_SET:
++	case KD_FONT_OP_SET_TALL:
+ 		return con_font_set(vc, op);
+ 	case KD_FONT_OP_GET:
++	case KD_FONT_OP_GET_TALL:
+ 		return con_font_get(vc, op);
+ 	case KD_FONT_OP_SET_DEFAULT:
+ 		return con_font_default(vc, op);
+Index: linux-6.0/include/uapi/linux/kd.h
+===================================================================
+--- linux-6.0.orig/include/uapi/linux/kd.h
++++ linux-6.0/include/uapi/linux/kd.h
+@@ -161,19 +161,25 @@ struct console_font_op {
+ 	unsigned int flags;	/* KD_FONT_FLAG_* */
+ 	unsigned int width, height;	/* font size */
+ 	unsigned int charcount;
+-	unsigned char __user *data;	/* font data with height fixed to 32 */
++	unsigned char __user *data;	/* font data with vpitch fixed to 32 for
++					 * KD_FONT_OP_SET/GET
++					 */
+ };
+ 
+ struct console_font {
+ 	unsigned int width, height;	/* font size */
+ 	unsigned int charcount;
+-	unsigned char *data;	/* font data with height fixed to 32 */
++	unsigned char *data;	/* font data with vpitch fixed to 32 for
++				 * KD_FONT_OP_SET/GET
++				 */
+ };
+ 
+ #define KD_FONT_OP_SET		0	/* Set font */
+ #define KD_FONT_OP_GET		1	/* Get font */
+ #define KD_FONT_OP_SET_DEFAULT	2	/* Set font to default, data points to name / NULL */
+ #define KD_FONT_OP_COPY		3	/* Obsolete, do not use */
++#define KD_FONT_OP_SET_TALL	4	/* Set font with vpitch = height */
++#define KD_FONT_OP_GET_TALL	5	/* Get font with vpitch = height */
+ 
+ #define KD_FONT_FLAG_DONT_RECALC 	1	/* Don't recalculate hw charcell size [compat] */
+ 
 
 
