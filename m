@@ -6,45 +6,41 @@ X-Spam-Status: No, score=-2.0 required=5.0 tests=BAYES_00,DKIM_SIGNED,
  DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FROM autolearn=ham autolearn_force=no
  version=3.4.1
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20221208; t=1687355544; x=1689947544;
- h=in-reply-to:content-disposition:mime-version:references:message-id
- :subject:to:from:date:from:to:cc:subject:date:message-id:reply-to;
- bh=fSY5YiGM1k4SeS+JfFEyBrzwJ2A9beTq146rrkoIUtU=;
- b=NzQDfUhgxzFjClJGKUXCGHxmOLxXSd/P5lM49Nv2By2L4y61cdYxofntt9l5XAb8si
- jU3yG4iCRj2LJmuqyBDm34OGLkABlQU/eidQQaXMRPZZT/qRzfUpL7HisoNQPPIZc+p2
- v/bUUsfyYFdshLtI3Gr9q1tGJa0VQ0qCJZS/i/LaWQGo+P6jWTRPjqD5Qxl3M/8h8b+7
- FMHi4rEQtCIQMVX6kwI6RtxHImxXLE8e2W8t6T2TWKzH3edBYVZosCAsal1EwKpc23Fd
- mx9mCHAIOPSMttEGqh5BT8Skifij3DrcYr6zw1CJQt4trEEdejKwtQf945WvkNm+PbYQ
- j4QQ==
+ d=gmail.com; s=20221208; t=1687948419; x=1690540419;
+ h=content-disposition:mime-version:message-id:subject:to:from:date
+ :from:to:cc:subject:date:message-id:reply-to;
+ bh=wHoQkIjzPmWaNfHMQmK5KKKr9yU6y1efIb2TAWD+85g=;
+ b=RErYKwLpM7K1hmZeUCIGyr23nNJHk1xLXGkdYUQPdMUL8m9Tin91htfaH9P+aFBDXn
+ 0onXLynKPxqIm28v21aAEuZS53UNpYY/BS1ZvMDHeAD41Xn1jvOzeBlyxPjhdBwsEEXr
+ aA5ECbDYOAsSXMrFefCkWB/oserRnKMY9hk0gKk5DXxEuSRSOznykLtck++X9hcmu3Gd
+ ATe2veJnYeBChIkWfpkhmtHuubW7E1LQ/gq0r+7yrv89Gmxn0TyWheSoNC6UjE91pWMG
+ JBn+/peMtO8aqMqO77cY2JffEYZKjO0YZkblssSPsUjw/3e4592GXdPG3fxs0cBBOdCb
+ wZFA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20221208; t=1687355544; x=1689947544;
- h=in-reply-to:content-disposition:mime-version:references:message-id
- :subject:to:from:date:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to;
- bh=fSY5YiGM1k4SeS+JfFEyBrzwJ2A9beTq146rrkoIUtU=;
- b=bUeRQlQOl01EMr3uhyW7TrYtEARqhxZAR+deGVYzt3GwhRiFnq6z3b6xjlwIC4mkjP
- FhfWp2MGDsXqV5JeFgnaxcN5xCvum2WC4LVawYqVlLHmmfN3Y6lL+ds8KkyFKJjEr5Vu
- X9fuJBIY+pXj2u0NGbfWs+zBFdtD/2XLJi7NVQyq0cRYoAz+DgjWarlx2SbGMKk1J0Eh
- gscbl3ctM3eRLsr3HUU3KfpHKMn7V+1e5P/mNGJpK5kc9TEWwJaj95nrdKumQe7E4QR8
- NFtfbESVAw/gsjWjAt2x7+46HgSm6Fd8TYRMZ3owGVwXMG8zWBI2sFaNTHQPeRWpPEio
- qyhQ==
-X-Gm-Message-State: AC+VfDxTw9L2cNbyf67PSrWKTlZjo7g/OGwHO2rWLL7vqkQZbIY7+lak
- uIoItWXI/vvAjpOsKkco87voLBfastQ=
-X-Google-Smtp-Source: ACHHUZ6JLmsj+o182F9n5Q3bC2aH4YYp3f32M2g+Pn3o3FCejqL+BvUi0oj3VzKJktD8qxMJl7eg1A==
-X-Received: by 2002:adf:ee88:0:b0:30e:55ae:c69d with SMTP id
- b8-20020adfee88000000b0030e55aec69dmr9134217wro.45.1687355544322; 
- Wed, 21 Jun 2023 06:52:24 -0700 (PDT)
-Date: Wed, 21 Jun 2023 15:52:19 +0200
+ d=1e100.net; s=20221208; t=1687948419; x=1690540419;
+ h=content-disposition:mime-version:message-id:subject:to:from:date
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
+ bh=wHoQkIjzPmWaNfHMQmK5KKKr9yU6y1efIb2TAWD+85g=;
+ b=eyq6YNJvEAsw5Q3LeZfGyUICDxao/PUpYMsdcpUdqmXNWi2ULzu/aZizS5Aa2o9AGl
+ 53op6IQMbjsZvWMYv86yyZM1MRpRaVu+b/jI6Cl8WY1mVtJBtnLoN30syx94qbvSgIzt
+ qZ1CbFpYIlWsyLLGUmeJ09UBSIN07bBDJm7eygLdDtfVJvvNe+pLcpJKr5/hhAOew4b4
+ yavwhppaHUvR7r+JJIAA3tVAaCvr7oHjsoRI2vajGJtzDNLZR/w5D+vDh7kxoK66Q/yP
+ BmJvFrfnVdEV8jfgzi1GrTvXBllHjrSAzO9sLYECu6evcl3jPh0g/TgsUsCQAcdCma/i
+ ourQ==
+X-Gm-Message-State: AC+VfDxqj9x3E1rWLY4XnZ7nBfxSwUyYGu6t2vvN9eTqXE4lLdKP8t1+
+ bEbBGcyzYh+uSOB/q1WlKy5ztLhpvT4=
+X-Google-Smtp-Source: ACHHUZ4ungWNc3ujFIfyMhJWpdjTnnrsZ8aPZ1Q0NPkNoNhz5LK48Vp+KGVxZrWIilhyiVTz9TcdIQ==
+X-Received: by 2002:a17:907:169e:b0:991:d9cb:247d with SMTP id
+ hc30-20020a170907169e00b00991d9cb247dmr7565722ejc.57.1687948419520; 
+ Wed, 28 Jun 2023 03:33:39 -0700 (PDT)
+Date: Wed, 28 Jun 2023 12:33:33 +0200
 From: Alexey Gladkov <gladkov.alexey@gmail.com>
 To: Linux console tools development discussion <kbd@lists.altlinux.org>
-Message-ID: <ZJMAkx18nXsMCEUF@example.org>
-References: <NYLm92H--7-9@tuta.io>
+Message-ID: <ZJwMfSmdL7BMNODE@example.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <NYLm92H--7-9@tuta.io>
-Subject: Re: [kbd] OpenRC - scrambled early boot messages on console with
- kbd-2.6.0
+Subject: [kbd] [ANNOUNCE] kbd-2.6.1
 X-BeenThere: kbd@lists.altlinux.org
 X-Mailman-Version: 2.1.12
 Precedence: list
@@ -57,21 +53,35 @@ List-Post: <mailto:kbd@lists.altlinux.org>
 List-Help: <mailto:kbd-request@lists.altlinux.org?subject=help>
 List-Subscribe: <https://lists.altlinux.org/mailman/listinfo/kbd>,
  <mailto:kbd-request@lists.altlinux.org?subject=subscribe>
-X-List-Received-Date: Wed, 21 Jun 2023 13:52:27 -0000
+X-List-Received-Date: Wed, 28 Jun 2023 10:33:42 -0000
 
-On Tue, Jun 20, 2023 at 05:10:56AM +0200, stratus@tuta.io wrote:
-> Further details here:
-> https://forum.artixlinux.org/index.php/topic,5585.msg35174
-> 
-> It seems to originate from this commit:
-> https://github.com/legionus/kbd/commit/179c45f191b2d1db934ff7f9ea0df202411a78c1
+kbd 2.6.1 Release Notes
+-------------------------
 
-Indeed, this is very similar to the problem that I have already reported:
+The kbd-2.6.1 is available at
 
-https://github.com/legionus/kbd/issues/94
+https://mirrors.edge.kernel.org/pub/linux/utils/kbd/kbd-2.6.1.tar.gz
+https://mirrors.edge.kernel.org/pub/linux/utils/kbd/kbd-2.6.1.tar.xz
+https://mirrors.edge.kernel.org/pub/linux/utils/kbd/kbd-2.6.1.tar.sign
 
-As far as I understand, when adding support for tall fonts, a regression
-was made in saving the font to a file.
+
+Changes
+-------
+
+libkfont:
+* Fix font saving from linux kernel if KD_FONT_OP_GET_TALL is available.
+* Respect font height when writing psf2 header.
+
+keymaps:
+* Create new 'mac-fr' layout for contemporary French Macs.
+
+
+Git repository
+--------------
+
+git://git.kernel.org/pub/scm/linux/kernel/git/legion/kbd.git
+
+Feedback and bug reports, as always, are welcomed.
 
 -- 
 Rgrds, legion
