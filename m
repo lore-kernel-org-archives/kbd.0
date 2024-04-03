@@ -1,46 +1,46 @@
-Received: from mail-lf1-f47.google.com (mail-lf1-f47.google.com [209.85.167.47])
+Received: from mail-lf1-f46.google.com (mail-lf1-f46.google.com [209.85.167.46])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AFD546425
-	for <kbd@lists.linux.dev>; Wed,  3 Apr 2024 05:05:17 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=209.85.167.47
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73F573FE37
+	for <kbd@lists.linux.dev>; Wed,  3 Apr 2024 05:27:58 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=209.85.167.46
 ARC-Seal:i=1; a=rsa-sha256; d=subspace.kernel.org; s=arc-20240116;
-	t=1712120721; cv=none; b=TqXf98bwhquyhAgGe3XE2jDZC2bRuYGN/G416LTQk8FB0nqOX5pm9Yo4Ns1iJh6ZEa7l8RZvy/Za9t+iITEq7m1OY/XBT5Ew58d/91H9nCXw9fF9apbigAmVuv1bAz4Q9YuMXTCJK4g85pE9yoIiCeS0PCbFQ1uwXKPcooG+7QA=
+	t=1712122080; cv=none; b=FOANp0PkQJd6PmfmVIqo8d+yQOVbuj/Z5kGCcXtdbml169Bzg3KnZT1CQdFxVRb06+QgFvD9YqFxl5XsVyprN4OEJYg6MUmjQN7bLc27uxuVLoOhY9C65JRKkgo74KoXTE1VpDgZSFDyTA9ZykvLtPmnvU6++BSMU+U7SKbpsrY=
 ARC-Message-Signature:i=1; a=rsa-sha256; d=subspace.kernel.org;
-	s=arc-20240116; t=1712120721; c=relaxed/simple;
-	bh=aHUR5HJDnC3O9uH33glNcmXzhfDjVK7VHTG5hNICwys=;
+	s=arc-20240116; t=1712122080; c=relaxed/simple;
+	bh=nQ1AADJtSUrelDGKIEVmDJob3+HQS5CIkO5KdKa2Y6w=;
 	h=Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type; b=oy13QG6j6xknA1U4LLrxu8KvwrFB9eLzMwxLO5yOeb94wsqmBVSZXYiaTzqGfI+N3VwrhMk1yyvG8pK8p7ClLEG2b8G9AsMrTlBlSaVEV6frFv7Sk/ih8YGo9Urj+9AqBDveaAdA3f2Kow7vRAwcGuec9q84jMVOgOhvPZhBO3Y=
-ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=kernel.org; spf=pass smtp.mailfrom=gmail.com; arc=none smtp.client-ip=209.85.167.47
+	 In-Reply-To:Content-Type; b=T7JdEtXcLZJBYXjInPFiLnyBiFZCYZd/rpDc7edkhZhe9SalEI0uAHEkWEEyybMng78kuOgk18Uk177P8pDcgPZkjwkB/nuJ9FxDOjr8mSf/k4izLrp9mPGZYnNYCjeB4O0D3dy9ceWF/yirxcsBUpneJNUwBjzuVSf8DdsKSQU=
+ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=kernel.org; spf=pass smtp.mailfrom=gmail.com; arc=none smtp.client-ip=209.85.167.46
 Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=kernel.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-lf1-f47.google.com with SMTP id 2adb3069b0e04-5157af37806so6532257e87.0
-        for <kbd@lists.linux.dev>; Tue, 02 Apr 2024 22:05:17 -0700 (PDT)
+Received: by mail-lf1-f46.google.com with SMTP id 2adb3069b0e04-516bf5a145aso162467e87.1
+        for <kbd@lists.linux.dev>; Tue, 02 Apr 2024 22:27:58 -0700 (PDT)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20230601; t=1712120716; x=1712725516;
+        d=1e100.net; s=20230601; t=1712122077; x=1712726877;
         h=content-transfer-encoding:in-reply-to:autocrypt:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to;
-        bh=YEvcw3g9+Gve6vcNPPTuwFs6cAwm1uzLANZwSCj4W5Q=;
-        b=dZIzd9asD3BzlHJGHk3ED9jbXBZT/3RiHWKrsgHPdCx2nETKV9Wcbb6tClhrVf2r9d
-         V9w5rIHw5VYVrSxWKqwInQehyndrBznj1Rh6prh2Fk9BKfVtmA4o+Ccb4VDSlrprQsQ3
-         nsdKN2WwecN5jmh5P00GRUL3ppN4tuo3/yC/Xy2RKBrGnqi55481TDBvbSiWZ/q9t2Vp
-         J8S+oq211l6eUof0BXSyGmczRwzgh628vOqdv9koYLuZ14tVxXkg3ncMbh1YKmFVBGUo
-         9qtwkb0Rab5aKRfFw1gM36z82JfZZ8Drol8k2YPFzOCrg68lWmSW4b94XEM6JFqCN6vb
-         UBVw==
-X-Forwarded-Encrypted: i=1; AJvYcCV6cs8PLkzmquq7gNSVpmMGnzqN2/Uudo5ZrSNVaPDeJ72X/g5nTWa0El7YmfaHMZW3SUteyzQ67D844FFhp0faGG8e
-X-Gm-Message-State: AOJu0YzwCQZ6EfHQMcDWlOvMFDytE5lhuSfAuxqbPfs4FRkN52d9Ke4Z
-	Ec6UtDyp3lMW/9PX4lpadt0Dtq26x6PVjw1a4vmPlaR7EEh+/TwK
-X-Google-Smtp-Source: AGHT+IFJB4icCKS9Vxed+4kXEBNoxd194M09DKqKEAXd5k0IM8YQkZGTfhenihGFk2Rtul/T3XXceg==
-X-Received: by 2002:a2e:9896:0:b0:2d7:9d4:f31c with SMTP id b22-20020a2e9896000000b002d709d4f31cmr8346706ljj.15.1712120715944;
-        Tue, 02 Apr 2024 22:05:15 -0700 (PDT)
+        bh=3e61jTEyzLr/0dQ2X4DGlvWfgoJOocw130xaEPJzMOg=;
+        b=vy5Fsa8W675bwKW/xKndY11az9ilDHGWMoP5FW2RRDp1NfFmYrJNObiJvm0nVrAiBw
+         JjqebItleIcb1e9WsejETaZ3jnDShXKUROEYvkXkHM0G+9txBukB2/cRRSMdc6+593T4
+         gFxmyf5CQMIuCQSfxXK1k4YfpMPLvpGFO+w23Hrg0WopN2yPml3zQT++KezOKfxcMvfX
+         dZ/0eonO/TCHsB4vLQCmE61xGjZcbEzYMueuK2cukdQotsG6Bb/+SuA3xlX0Yr5SIJ2M
+         F7J9RQEOUnfhxObxX6rxkeQQdT5p3yxbqnjefFqWk2pQa78GLSXhQ+F6Fnnc0z5hTRvP
+         d6YA==
+X-Forwarded-Encrypted: i=1; AJvYcCUtD657BAx8RRQtSnu9YQZF/kyoyE2NGh0Y+8UOw1dy699sUHpPXT2MaIE+GfiyuLKtPN673ebcpbWfs+B7rPNS+j1G
+X-Gm-Message-State: AOJu0YwRdJWQ6uRRqWiwILrhEXFxnAkmmILkFdJBWfLwPwKZVMh4P8lT
+	RDGgXkzxOyIxgEzZjOfvrTHfaQcIg6drewYr0vaeh9TQ4UI1L4Td
+X-Google-Smtp-Source: AGHT+IErwZY+85fAkT8g4r68ExVUmiUc+8PVg7MkDKyZQ5FBQE/f1myNVL3Vw902yQKzsTH9GdsjCA==
+X-Received: by 2002:a05:6512:acc:b0:515:9ae1:9a6e with SMTP id n12-20020a0565120acc00b005159ae19a6emr10439127lfu.67.1712122076369;
+        Tue, 02 Apr 2024 22:27:56 -0700 (PDT)
 Received: from ?IPV6:2a0b:e7c0:0:107::aaaa:69? ([2a0b:e7c0:0:107::aaaa:69])
-        by smtp.gmail.com with ESMTPSA id v14-20020a05600c470e00b00415f496b9b7sm4598776wmo.39.2024.04.02.22.05.15
+        by smtp.gmail.com with ESMTPSA id l6-20020a05600c4f0600b0041469869d11sm23278276wmq.47.2024.04.02.22.27.55
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 02 Apr 2024 22:05:15 -0700 (PDT)
-Message-ID: <211f3c45-7064-475b-b9e1-f6adbbba8879@kernel.org>
-Date: Wed, 3 Apr 2024 07:05:14 +0200
+        Tue, 02 Apr 2024 22:27:56 -0700 (PDT)
+Message-ID: <6bb4f4fb-573c-4f63-967c-2cb08514fc91@kernel.org>
+Date: Wed, 3 Apr 2024 07:27:55 +0200
 Precedence: bulk
 X-Mailing-List: kbd@lists.linux.dev
 List-Id: <kbd.lists.linux.dev>
@@ -48,15 +48,17 @@ List-Subscribe: <mailto:kbd+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:kbd+unsubscribe@lists.linux.dev>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 2/3] VT: Add KDFONTINFO ioctl
-To: Alexey Gladkov <legion@kernel.org>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: LKML <linux-kernel@vger.kernel.org>, kbd@lists.linux.dev,
+Subject: Re: [RESEND PATCH v3 1/2] VT: Add KDFONTINFO ioctl
+To: Alexey Gladkov <legion@kernel.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ LKML <linux-kernel@vger.kernel.org>, kbd@lists.linux.dev,
  linux-api@vger.kernel.org, linux-fbdev@vger.kernel.org,
  linux-serial@vger.kernel.org, Helge Deller <deller@gmx.de>
-References: <74ca50e0-61b1-4d4c-85dd-a5d920548c04@kernel.org>
- <cover.1712080158.git.legion@kernel.org>
- <7cd32f988a147d7617742c9e074c753de0c6bc1f.1712080158.git.legion@kernel.org>
+References: <cover.1710252966.git.legion@kernel.org>
+ <cover.1712053848.git.legion@kernel.org>
+ <ed056326540f04b72c97a276fbcc316e1b2f6371.1712053848.git.legion@kernel.org>
+ <74ca50e0-61b1-4d4c-85dd-a5d920548c04@kernel.org>
+ <ZgwF72yHH_0-A4FW@example.org>
 Content-Language: en-US
 From: Jiri Slaby <jirislaby@kernel.org>
 Autocrypt: addr=jirislaby@kernel.org; keydata=
@@ -101,49 +103,37 @@ Autocrypt: addr=jirislaby@kernel.org; keydata=
  f/bIWIr0cqQmqQ33FgRhrG1+Xml6UXyJ2jExmlO8JljuOGeXYh6ZkIEyzqzffzBLXZCujlYQ
  DFXpyMNVJ2ZwPmX2mWEoYuaBU0JN7wM+/zWgOf2zRwhEuD3A2cO2PxoiIfyUEfB9SSmffaK/
  S4xXoB6wvGENZ85Hg37C7WDNdaAt6Xh2uQIly5grkgvWppkNy4ZHxE+jeNsU7tg=
-In-Reply-To: <7cd32f988a147d7617742c9e074c753de0c6bc1f.1712080158.git.legion@kernel.org>
+In-Reply-To: <ZgwF72yHH_0-A4FW@example.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-First, there was no need to send this v4 so quickly. Provided we have 
-not settled in v3... This makes the review process painful.
-
-And then:
-
-On 02. 04. 24, 19:50, Alexey Gladkov wrote:
-> Each driver has its own restrictions on font size. There is currently no
-> way to understand what the requirements are. The new ioctl allows
-> userspace to get the minimum and maximum font size values.
-> 
-> Acked-by: Helge Deller <deller@gmx.de>
-> Signed-off-by: Alexey Gladkov <legion@kernel.org>
+On 02. 04. 24, 15:19, Alexey Gladkov wrote:
+>>> --- a/include/uapi/linux/kd.h
+>>> +++ b/include/uapi/linux/kd.h
 ...
-> --- a/drivers/tty/vt/vt_ioctl.c
-> +++ b/drivers/tty/vt/vt_ioctl.c
-> @@ -479,6 +479,17 @@ static int vt_k_ioctl(struct tty_struct *tty, unsigned int cmd,
->   		break;
->   	}
->   
-> +	case KDFONTINFO: {
-> +		struct console_font_info fnt_info;
-> +
-> +		ret = con_font_info(vc, &fnt_info);
-> +		if (ret)
-> +			return ret;
-> +		if (copy_to_user(up, &fnt_info, sizeof(fnt_info)))
+>>> +struct console_font_info {
+>>> +	unsigned int min_width, min_height;	/* minimal font size */
+>>> +	unsigned int max_width, max_height;	/* maximum font size */
+>>> +	unsigned int flags;			/* KD_FONT_INFO_FLAG_* */
+>>
+>> This does not look like a well-defined™ and extendable uapi structure.
+>> While it won't change anything here, still use fixed-length __u32.
+>>
+>> And you should perhaps add some reserved fields. Do not repeat the same
+>> mistakes as your predecessors with the current kd uapi.
+> 
+> I thought about it, but I thought it would be overengineering.
 
-sizeof, I already commented.
+It would not. UAPI structs are set in stone once released.
 
-Now you leak info to userspace unless everyone sets everything in 
-fnt_info. IOW, do memset() above.
+And in this case, it's likely you would want to know more info about 
+fonts in the future.
 
-> +			return -EFAULT;
-> +		break;
-> +	}
-> +
->   	default:
->   		return -ENOIOCTLCMD;
->   	}
+> Can you suggest how best to do this?
+
+Given you have flags in there already (to state that the structure 
+contains more), just add an array of u32 reserved[] space. 3 or 5, I 
+would say (to align the struct to 64bit).
 
 thanks,
 -- 
