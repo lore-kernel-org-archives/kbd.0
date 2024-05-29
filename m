@@ -1,79 +1,137 @@
-Received: from smtp.kernel.org (aws-us-west-2-korg-mail-1.web.codeaurora.org [10.30.226.201])
-	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+Received: from mail-lj1-f169.google.com (mail-lj1-f169.google.com [209.85.208.169])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D9C751034
-	for <kbd@lists.linux.dev>; Mon, 20 May 2024 10:44:27 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=10.30.226.201
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 832D216727E
+	for <kbd@lists.linux.dev>; Wed, 29 May 2024 07:29:27 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=209.85.208.169
 ARC-Seal:i=1; a=rsa-sha256; d=subspace.kernel.org; s=arc-20240116;
-	t=1716201867; cv=none; b=moEvZmePPYtD3rg11UaTpcC56WY2+lsoafD0LxjRezh4ocvT6qr6pMIkwSMBu+IdphQIUG7jKJ9vci0mRz3nOMKCrJ6gydw1GALzpggm8fPZYm7Oo2nbDtmhZfyik6H0vW8yKDmmOOKPgjSgPZK9Q8NahtkJwjCTdfhZ9d2I0Zs=
+	t=1716967769; cv=none; b=ZFh2Bj2uKsMIzU+VNAbO6XmVS7glWKR2esNA++lfKXxMitRytjQ7DarvnMR4NlcneE+2SohmkaPWQY7XFejkD98tp1EHYCNVgo4+3HjPkqj2lnSQmaYN/yyhGl0YDx24H3BSh0ymi6q3N98Mklf9wHbWouqsZ/vTcKwH2jP/ZVA=
 ARC-Message-Signature:i=1; a=rsa-sha256; d=subspace.kernel.org;
-	s=arc-20240116; t=1716201867; c=relaxed/simple;
-	bh=vZ8Ji9fY2HbUMQnsHkIL0gO4z+h2cbKs67dt/NMgWdc=;
-	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To; b=Gc1od5bCDcmOk7cH36XNvsTeijRhyn6pNTQRK2mU+RkNXbitvNaVJ7USaEM1xcljAPFxomkgXnvN6Xv6Ol4SnibTz3IbhWcKLI7QUWpgCslgS7lfxl0pHYis3MHJ5fiXBtDrgrEgJuEhZRMj0rvjzEiZN4nmutLXW3wp299fzrA=
-ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.b=Z3VIy6vA; arc=none smtp.client-ip=10.30.226.201
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.b="Z3VIy6vA"
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 537B4C2BD11;
-	Mon, 20 May 2024 10:44:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=kernel.org;
-	s=k20201202; t=1716201867;
-	bh=vZ8Ji9fY2HbUMQnsHkIL0gO4z+h2cbKs67dt/NMgWdc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=Z3VIy6vAYxl4cc3rH8fYmBtjljviWmMVP6iEtYJt7kd6nt1uT7M1z+e5jRQW9m6/b
-	 fAxOzJJM1UacVWNJSxhqqnKyk9kll6IzQKAuSl6KTgSdhQGDotDVCNgrtY//vcaUxn
-	 G51MzmeVnQVPu5K4llS2ralGsCzLMTmlFUc6hwPGqFm3GjDztmx+sz3pr2bAQt0NnY
-	 im11WjUeU4boUvTw+Qnlyf9/euTK5xBIEzFYbNvK8+VVJhs/RwTAsN5FHyvifXNFWo
-	 ljsuD9B+/mJlBVuyVrWVb2UlGePxYZ+i9QL/Zr8lUaLLtIgRrDueBO65oK0HIFy54d
-	 6no7/YxQb7d5A==
-Date: Mon, 20 May 2024 12:44:23 +0200
-From: Alexey Gladkov <legion@kernel.org>
-To: Sertonix <sertonix@posteo.net>
-Cc: kbd@lists.linux.dev
-Subject: Re: [PATCH] libkeymap: fix double kbdfile open
-Message-ID: <ZksphzcynTp7uRuo@example.org>
-References: <D1C9X3HEC5WA.2YWGMZIFMJS77@posteo.net>
+	s=arc-20240116; t=1716967769; c=relaxed/simple;
+	bh=WIOCUhK39/UAXtMryFTKAaKRKRwz2on5iHGlR4EA8/I=;
+	h=Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type; b=ZnnmU9YuwgI/IWjvxcxtPUL7RQKiCrdA9uyhJVuW+w/YhijwlcOStyKr4gzTIlNywhUa4q96hRnVaIsqNoEFvgKn6p17KCBAIZjfGILVVtoB+eow0UWMhaB7Hsl59taNZ1CwCJPMaQuxFBtLer5GiqERf07SAh/DbGAw3OJGvAM=
+ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=kernel.org; spf=pass smtp.mailfrom=gmail.com; arc=none smtp.client-ip=209.85.208.169
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=kernel.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-lj1-f169.google.com with SMTP id 38308e7fff4ca-2e9684e0288so21951941fa.1
+        for <kbd@lists.linux.dev>; Wed, 29 May 2024 00:29:27 -0700 (PDT)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20230601; t=1716967766; x=1717572566;
+        h=content-transfer-encoding:in-reply-to:autocrypt:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to;
+        bh=4LVtxrKov8/0ih2xFiV/RAkMoecZBEr2njLAHNHI7QE=;
+        b=dqmG5n5WL+g2VK0iCaMVRQsHz/8qcQ9IcZOql5hiJ8lbhq8xTXxLGcWyenGTGzJe/w
+         iiB6oXupyfMp6LD3RgT6rgTeBBrDgDg3W2i61C1JkB6IORhpUzXailAqYzaWssdWoKah
+         IuK+agrZ+dwaDKpSfRRpMoxtoGxia3jF9770s09WlUR1vzofT7oRYhFfmqHiLzC8prLj
+         PDkztytm/SYywle+lH3rlL/5RrLUcPqZRfBj43vR1CBZ+i8CTa7Z9jGHvAmIbNRsKZwb
+         Bpdl8oFS4FXrn9NpIAqHNay5nd7dfKQv0AbY+6IViUI8YrgiTk6vBzGjCGZcq9Cre/gI
+         jxdg==
+X-Forwarded-Encrypted: i=1; AJvYcCVnpQAPDAmtHA6ugx45vHPwXlz8LxugSb8JtO/Vbpu+St3Iiuf72+NhfQezXoDkK22FxhpYCmFrj/3Bqn3pCinJPoMK
+X-Gm-Message-State: AOJu0Yw3QzuIzyZTx+xUqV5hjEWrLfS6jh4QUsHXikzQUQ4c864vfXuc
+	O0xlHXe9Sl2aZfZrFhHVfIePlpUgA9RLOyIiz7T+ka8B6qMMKQMW
+X-Google-Smtp-Source: AGHT+IEnwTOHIp3cj7rUeadinrjoeSKjgMV0rKAoChzp5xrhtA1d7uEfCNsHcai1emwQGYQJZYpdrg==
+X-Received: by 2002:a2e:954e:0:b0:2e9:77ec:58eb with SMTP id 38308e7fff4ca-2e977ec599amr68239081fa.17.1716967765321;
+        Wed, 29 May 2024 00:29:25 -0700 (PDT)
+Received: from ?IPV6:2a0b:e7c0:0:107::aaaa:69? ([2a0b:e7c0:0:107::aaaa:69])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-421089ae976sm169446685e9.38.2024.05.29.00.29.24
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 29 May 2024 00:29:24 -0700 (PDT)
+Message-ID: <0da9785e-ba44-4718-9d08-4e96c1ba7ab2@kernel.org>
+Date: Wed, 29 May 2024 09:29:23 +0200
 Precedence: bulk
 X-Mailing-List: kbd@lists.linux.dev
 List-Id: <kbd.lists.linux.dev>
 List-Subscribe: <mailto:kbd+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:kbd+unsubscribe@lists.linux.dev>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <D1C9X3HEC5WA.2YWGMZIFMJS77@posteo.net>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 1/3] VT: Use macros to define ioctls
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Alexey Gladkov <legion@kernel.org>
+Cc: LKML <linux-kernel@vger.kernel.org>, kbd@lists.linux.dev,
+ linux-api@vger.kernel.org, linux-fbdev@vger.kernel.org,
+ linux-serial@vger.kernel.org, Al Viro <viro@zeniv.linux.org.uk>,
+ Arnd Bergmann <arnd@kernel.org>
+References: <cover.1712080158.git.legion@kernel.org>
+ <cover.1713375378.git.legion@kernel.org>
+ <e4229fe2933a003341e338b558ab1ea8b63a51f6.1713375378.git.legion@kernel.org>
+ <2024041836-most-ablaze-f417@gregkh>
+Content-Language: en-US
+From: Jiri Slaby <jirislaby@kernel.org>
+Autocrypt: addr=jirislaby@kernel.org; keydata=
+ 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
+In-Reply-To: <2024041836-most-ablaze-f417@gregkh>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Fri, May 17, 2024 at 10:30:11PM +0000, Sertonix wrote:
+On 18. 04. 24, 8:18, Greg Kroah-Hartman wrote:
+> On Wed, Apr 17, 2024 at 07:37:35PM +0200, Alexey Gladkov wrote:
+>> All other headers use _IOC() macros to describe ioctls for a long time
+>> now. This header is stuck in the last century.
+>>
+>> Simply use the _IO() macro. No other changes.
+>>
+>> Signed-off-by: Alexey Gladkov <legion@kernel.org>
+>> ---
+>>   include/uapi/linux/kd.h | 96 +++++++++++++++++++++--------------------
+>>   1 file changed, 49 insertions(+), 47 deletions(-)
 > 
-> 976867c3a84 (Rewrite libkbdfile library) changed kbdfile_find to error
-> when the file descriptor was already opened. Make sure kbdfile_find
-> isn't called again when kbdfile is found in include_dirpath1.
+> This is a nice cleanup, thanks for doing it, I'll just take this one
+> change now if you don't object.
 
-Applied. Thanks!
+Unfortunately, _IOC_NONE is 1 on some archs as noted by Arnd, and this 
+commit changed the kd ioctl values in there which broke stuff as noted 
+by Al.
 
-> Signed-off-by: Sertonix <sertonix@posteo.net>
-> ---
->  src/libkeymap/analyze.l | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/src/libkeymap/analyze.l b/src/libkeymap/analyze.l
-> index 9c4c747..dd94206 100644
-> --- a/src/libkeymap/analyze.l
-> +++ b/src/libkeymap/analyze.l
-> @@ -177,7 +177,7 @@ find_standard_incl_file(struct lk_ctx *ctx, char *s, struct kbdfile *fp)
->  	i--;
->  	pathname = kbdfile_get_pathname(ctx->stack[i]);
->  
-> -	if (kbdfile_find(s, include_dirpath1, include_suffixes, fp)) {
-> +	if (rc = kbdfile_find(s, include_dirpath1, include_suffixes, fp)) {
->  		if ((rc = find_incl_file_near_fn(ctx, s, pathname, fp)) == -1)
->  			return rc;
->  	}
-> -- 
-> 2.45.1
-> 
-> 
+We either:
+* use _IOC(0, X, Y) in here, instead of _IO(X, Y), or
+* define KDIOC(X) as _IOC(0, KD_IOCTL_BASE, X), or
+* revert the commit which landed to -rc1 already.
 
+thanks,
 -- 
-Rgrds, legion
+js
 
