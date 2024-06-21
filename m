@@ -1,138 +1,392 @@
-Received: from zeniv.linux.org.uk (zeniv.linux.org.uk [62.89.141.173])
+Received: from mout-p-103.mailbox.org (mout-p-103.mailbox.org [80.241.56.161])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC6607317C;
-	Wed, 29 May 2024 08:44:46 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=62.89.141.173
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFF16208C4
+	for <kbd@lists.linux.dev>; Fri, 21 Jun 2024 21:41:46 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=80.241.56.161
 ARC-Seal:i=1; a=rsa-sha256; d=subspace.kernel.org; s=arc-20240116;
-	t=1716972289; cv=none; b=nXQnVxGUuXxwKby4yimlN4XW2K88dUAgkJKndW8t+W42owqdolVX+Ok2F3qbS4/jRyljR6CAYRH1QGVNyP6mnONrOtJkId+7w9urvc+6hI1CCqkLmWerdHDMAd5zKnEs5f1BuWioYiZdJcqDKi0IT8N/1tXnmZJXn/5cuR1od70=
+	t=1719006109; cv=none; b=Kn49+V2nDG2qj1xNFga55p2S5yvAuGKsAci9bNRZ1DNibf4YI0MoROkkaYjvWWWZ3d7aDgJv+5Ay4UOG+eOz2os8NnBjx1LLgh9+KWkuI5zF3FB5bF14eaAFYQOFNTkgsTsMIDkNJVTHwE70+WkCmIRRgJtAuMi2zKxi7JbWfmw=
 ARC-Message-Signature:i=1; a=rsa-sha256; d=subspace.kernel.org;
-	s=arc-20240116; t=1716972289; c=relaxed/simple;
-	bh=p40R5rFJGFDAQSsnFPDn0qgqt17MKj0Zb5AYtUv3X2M=;
-	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To; b=DJ9R/8u4vrAKCkol6IP9TgcHDD2oP9QuzmMf6LmRZXMIk9BcMi+5nOd8bkXC/Bah+dsGT572oQ446dkKNczD0jB0+52RqXJS77ZkO5QnCGWf4iht4iDV1hAtGAlGwx93XUusIfM6ojJImKITCRgrV4N5seZohXfRtCH6NZHlQkA=
-ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zeniv.linux.org.uk; spf=none smtp.mailfrom=ftp.linux.org.uk; dkim=pass (2048-bit key) header.d=linux.org.uk header.i=@linux.org.uk header.b=wM/l0B3G; arc=none smtp.client-ip=62.89.141.173
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zeniv.linux.org.uk
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=ftp.linux.org.uk
+	s=arc-20240116; t=1719006109; c=relaxed/simple;
+	bh=RnTD5kFrkOZFVXiYXE+VkjRl14WjbrZ4qcnW2xjkdlQ=;
+	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version; b=XeuiagVYcFFiDOSbfG+wMwIAJPTzC8gVRzjpkvT/2Edo8uky678y4qLeDAZ/8SkI/zPhcJqoH5hyY1KVodcXgS2xNVrq1DTLL5oupedq7rA/Vwe1kLzZXn18JKiJcvaJaXLviy2G7wjyETvG2d0iGx9guCIHPH90xQBGPdhHETo=
+ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=bulatov.me; spf=pass smtp.mailfrom=bulatov.me; dkim=pass (2048-bit key) header.d=bulatov.me header.i=@bulatov.me header.b=pe7N+CcG; arc=none smtp.client-ip=80.241.56.161
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=bulatov.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bulatov.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linux.org.uk header.i=@linux.org.uk header.b="wM/l0B3G"
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=linux.org.uk; s=zeniv-20220401; h=Sender:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=62oeTUGKeiIeJZhLIw+3DjXFUnHZq5HaX9rMmbYUNjs=; b=wM/l0B3Gqohrf4/WBPLwOHYBPV
-	VVtxZBJd5JpArAHR1T1gdmXT+hHz+Aa4CbDrZyrSL2Gp8EbU5k1Wc125/r20L3kyEBTIrtjEhCoNf
-	KregjsT3qPc+EWoPFsgfq0YSRiPb3GODpxRa+AmIo6PZwSsgmCinvgOJck+M4i1jp9dWV+FDD6A2V
-	qIpOjrgiPidNsI0X/kOtIJV72uAxlOpbc2o9S6eNEneMTWGsPBIFHq+AJVxYGZW0R4HJbnjRCcz6N
-	iLM88fO8OhKwCM2mxkAizwE3e3xJ+7nM5AeLl11g2PYH1gk5rnz+7BG1otskeBZo1MscciwMOoz98
-	UeKfmVLQ==;
-Received: from viro by zeniv.linux.org.uk with local (Exim 4.96 #2 (Red Hat Linux))
-	id 1sCEvL-002Ic4-0r;
-	Wed, 29 May 2024 08:44:43 +0000
-Date: Wed, 29 May 2024 09:44:43 +0100
-From: Al Viro <viro@zeniv.linux.org.uk>
-To: Jiri Slaby <jirislaby@kernel.org>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Alexey Gladkov <legion@kernel.org>,
-	LKML <linux-kernel@vger.kernel.org>, kbd@lists.linux.dev,
-	linux-api@vger.kernel.org, linux-fbdev@vger.kernel.org,
-	linux-serial@vger.kernel.org, Arnd Bergmann <arnd@kernel.org>
-Subject: Re: [PATCH v5 1/3] VT: Use macros to define ioctls
-Message-ID: <20240529084443.GO2118490@ZenIV>
-References: <cover.1712080158.git.legion@kernel.org>
- <cover.1713375378.git.legion@kernel.org>
- <e4229fe2933a003341e338b558ab1ea8b63a51f6.1713375378.git.legion@kernel.org>
- <2024041836-most-ablaze-f417@gregkh>
- <0da9785e-ba44-4718-9d08-4e96c1ba7ab2@kernel.org>
+	dkim=pass (2048-bit key) header.d=bulatov.me header.i=@bulatov.me header.b="pe7N+CcG"
+Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-103.mailbox.org (Postfix) with ESMTPS id 4W5W5g100Zz9sWZ;
+	Fri, 21 Jun 2024 23:41:43 +0200 (CEST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bulatov.me; s=MBO0001;
+	t=1719006103;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=pJ5RPDlWJJPxSn8S3MhOFDdD6TAR4WCEoxBzxf5RRYE=;
+	b=pe7N+CcG9h5AZmlwPSKHrk7+E8PZPm2qSBnChvtZY/UKxx8BMQN+c0INu/TYX88xAhfYen
+	0gao1n3sBf3Eqm/QE6y+HXKwTlnx4ONBzrJPiWa7nBLvMv5gReAXK2ixBa44/SA/fiToWP
+	r+QGwIWdc3BogtuleUosWzdf5X8Qjitr/Nxs7mb7us3ubvA8WHD/eUpbolM03/qBBy7pW9
+	sSFQAAmUmyhR4mAls6fzII/s/cp12zG1QiO1WbSuzpzATahglSoVHQ8Y6ewI6Ek1IJr+VZ
+	Ta9XFY5/fLhpBCWNls21+/D+5b1NAKlASga7EnBBKe74oyqdoU6wSQdP64kTgw==
+From: Oleg Bulatov <oleg@bulatov.me>
+To: kbd@lists.linux.dev
+Cc: Oleg Bulatov <oleg@bulatov.me>
+Subject: [PATCH] libkeymap: dump action codes for keycode 0
+Date: Fri, 21 Jun 2024 23:41:09 +0200
+Message-ID: <20240621214116.209379-1-oleg@bulatov.me>
 Precedence: bulk
 X-Mailing-List: kbd@lists.linux.dev
 List-Id: <kbd.lists.linux.dev>
 List-Subscribe: <mailto:kbd+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:kbd+unsubscribe@lists.linux.dev>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <0da9785e-ba44-4718-9d08-4e96c1ba7ab2@kernel.org>
-Sender: Al Viro <viro@ftp.linux.org.uk>
+Content-Transfer-Encoding: quoted-printable
+X-Rspamd-Queue-Id: 4W5W5g100Zz9sWZ
 
-On Wed, May 29, 2024 at 09:29:23AM +0200, Jiri Slaby wrote:
-> On 18. 04. 24, 8:18, Greg Kroah-Hartman wrote:
-> > On Wed, Apr 17, 2024 at 07:37:35PM +0200, Alexey Gladkov wrote:
-> > > All other headers use _IOC() macros to describe ioctls for a long time
-> > > now. This header is stuck in the last century.
-> > > 
-> > > Simply use the _IO() macro. No other changes.
-> > > 
-> > > Signed-off-by: Alexey Gladkov <legion@kernel.org>
-> > > ---
-> > >   include/uapi/linux/kd.h | 96 +++++++++++++++++++++--------------------
-> > >   1 file changed, 49 insertions(+), 47 deletions(-)
-> > 
-> > This is a nice cleanup, thanks for doing it, I'll just take this one
-> > change now if you don't object.
-> 
-> Unfortunately, _IOC_NONE is 1 on some archs as noted by Arnd, and this
-> commit changed the kd ioctl values in there which broke stuff as noted by
-> Al.
-> 
-> We either:
-> * use _IOC(0, X, Y) in here, instead of _IO(X, Y), or
-> * define KDIOC(X) as _IOC(0, KD_IOCTL_BASE, X), or
-> * revert the commit which landed to -rc1 already.
+Keymaps in mac/* use keycode 0. For example, mac-qwerty-layout has the
+following definition:
 
-Revert, IMO.  If nothing else, _IO... macros are there to
-	* document the copyin/copyout direction
-	* make sure that argument size mismatches between the kernel
-and userland get caught
+    keycode 0 =3D a
 
-Turning 16bit hex constants into that won't serve any purpose other
-than preventing such patches in the future; adding a comment would
-deal with that just fine.
+Therefore, dumpkeys should print definitions starting from 0, not 1.
 
-BTW, the original odd choice for _IOC_NONE appears to have been motivated
-by avoiding conflicts with legacy ioctl numbers: in CSRG repo there's
-this:
-commit 02cbc6a653b48bb4ec6052cbe6b3979530011c46
-Author: Sam Leffler <sam@ucbvax.Berkeley.EDU>
-Date:   Mon Aug 2 02:22:17 1982 -0800
+Signed-off-by: Oleg Bulatov <oleg@bulatov.me>
+---
+ src/libkeymap/dump.c                          |  4 +--
+ .../dumpkeys-fulltable/mac-qwerty-layout.map  | 28 +++++++++++++++++++
+ .../dumpkeys-fulltable/ruwin_cplk-UTF-8.map   |  1 +
+ tests/libkeymap.at                            |  9 ++++++
+ 4 files changed, 40 insertions(+), 2 deletions(-)
+ create mode 100644 tests/data/dumpkeys-fulltable/mac-qwerty-layout.map
 
-    new ioctl's
+diff --git a/src/libkeymap/dump.c b/src/libkeymap/dump.c
+index 4dee51b..499cafd 100644
+--- a/src/libkeymap/dump.c
++++ b/src/libkeymap/dump.c
+@@ -429,7 +429,7 @@ void lk_dump_keys(struct lk_ctx *ctx, FILE *fd, lk_tabl=
+e_shape table, char numer
+ 		if (!(j !=3D ja && lk_map_exists(ctx, j) && lk_map_exists(ctx, ja)))
+ 			continue;
+=20
+-		for (i =3D 1; i < NR_KEYS; i++) {
++		for (i =3D 0; i < NR_KEYS; i++) {
+ 			int buf0, buf1, type;
+=20
+ 			buf0 =3D lk_get_key(ctx, j, i);
+@@ -455,7 +455,7 @@ void lk_dump_keys(struct lk_ctx *ctx, FILE *fd, lk_tabl=
+e_shape table, char numer
+ not_alt_is_meta:
+ no_shorthands:
+=20
+-	for (i =3D 1; i < NR_KEYS; i++) {
++	for (i =3D 0; i < NR_KEYS; i++) {
+ 		all_holes =3D 1;
+=20
+ 		for (j =3D 0; j < keymapnr; j++) {
+diff --git a/tests/data/dumpkeys-fulltable/mac-qwerty-layout.map b/tests/da=
+ta/dumpkeys-fulltable/mac-qwerty-layout.map
+new file mode 100644
+index 0000000..8313b0c
+--- /dev/null
++++ b/tests/data/dumpkeys-fulltable/mac-qwerty-layout.map
+@@ -0,0 +1,28 @@
++keymaps 0
++alt_is_meta
++keycode   0 =3D a=20=20=20=20=20=20=20=20=20=20=20=20=20=20=20
++keycode   1 =3D s=20=20=20=20=20=20=20=20=20=20=20=20=20=20=20
++keycode   2 =3D d=20=20=20=20=20=20=20=20=20=20=20=20=20=20=20
++keycode   3 =3D f=20=20=20=20=20=20=20=20=20=20=20=20=20=20=20
++keycode   4 =3D h=20=20=20=20=20=20=20=20=20=20=20=20=20=20=20
++keycode   5 =3D g=20=20=20=20=20=20=20=20=20=20=20=20=20=20=20
++keycode   6 =3D z=20=20=20=20=20=20=20=20=20=20=20=20=20=20=20
++keycode   7 =3D x=20=20=20=20=20=20=20=20=20=20=20=20=20=20=20
++keycode   8 =3D c=20=20=20=20=20=20=20=20=20=20=20=20=20=20=20
++keycode   9 =3D v=20=20=20=20=20=20=20=20=20=20=20=20=20=20=20
++keycode  11 =3D b=20=20=20=20=20=20=20=20=20=20=20=20=20=20=20
++keycode  12 =3D q=20=20=20=20=20=20=20=20=20=20=20=20=20=20=20
++keycode  13 =3D w=20=20=20=20=20=20=20=20=20=20=20=20=20=20=20
++keycode  14 =3D e=20=20=20=20=20=20=20=20=20=20=20=20=20=20=20
++keycode  15 =3D r=20=20=20=20=20=20=20=20=20=20=20=20=20=20=20
++keycode  16 =3D y=20=20=20=20=20=20=20=20=20=20=20=20=20=20=20
++keycode  17 =3D t=20=20=20=20=20=20=20=20=20=20=20=20=20=20=20
++keycode  31 =3D o=20=20=20=20=20=20=20=20=20=20=20=20=20=20=20
++keycode  32 =3D u=20=20=20=20=20=20=20=20=20=20=20=20=20=20=20
++keycode  34 =3D i=20=20=20=20=20=20=20=20=20=20=20=20=20=20=20
++keycode  35 =3D p=20=20=20=20=20=20=20=20=20=20=20=20=20=20=20
++keycode  37 =3D l=20=20=20=20=20=20=20=20=20=20=20=20=20=20=20
++keycode  38 =3D j=20=20=20=20=20=20=20=20=20=20=20=20=20=20=20
++keycode  40 =3D k=20=20=20=20=20=20=20=20=20=20=20=20=20=20=20
++keycode  45 =3D n=20=20=20=20=20=20=20=20=20=20=20=20=20=20=20
++keycode  46 =3D m=20=20=20=20=20=20=20=20=20=20=20=20=20=20=20
+diff --git a/tests/data/dumpkeys-fulltable/ruwin_cplk-UTF-8.map b/tests/dat=
+a/dumpkeys-fulltable/ruwin_cplk-UTF-8.map
+index 80c6672..625b76a 100644
+--- a/tests/data/dumpkeys-fulltable/ruwin_cplk-UTF-8.map
++++ b/tests/data/dumpkeys-fulltable/ruwin_cplk-UTF-8.map
+@@ -1,4 +1,5 @@
+ keymaps 0-255
++keycode   0 =3D 0x0200           0x0200           0x0200           0x0200 =
+          0x0200           0x0200           0x0200           0x0200        =
+   0x0200           0x0200           0x0200           0x0200           0x02=
+00           0x0200           0x0200           0x0200           0x0200     =
+      0x0200           0x0200           0x0200           0x0200           0=
+x0200           0x0200           0x0200           0x0200           0x0200  =
+         0x0200           0x0200           0x0200           0x0200         =
+  0x0200           0x0200           0x0200           0x0200           0x020=
+0           0x0200           0x0200           0x0200           0x0200      =
+     0x0200           0x0200           0x0200           0x0200           0x=
+0200           0x0200           0x0200           0x0200           0x0200   =
+        0x0200           0x0200           0x0200           0x0200          =
+ 0x0200           0x0200           0x0200           0x0200           0x0200=
+           0x0200           0x0200           0x0200           0x0200       =
+    0x0200           0x0200           0x0200           0x0200           0x0=
+200           0x0200           0x0200           0x0200           0x0200    =
+       0x0200           0x0200           0x0200           0x0200           =
+0x0200           0x0200           0x0200           0x0200           0x0200 =
+          0x0200           0x0200           0x0200           0x0200        =
+   0x0200           0x0200           0x0200           0x0200           0x02=
+00           0x0200           0x0200           0x0200           0x0200     =
+      0x0200           0x0200           0x0200           0x0200           0=
+x0200           0x0200           0x0200           0x0200           0x0200  =
+         0x0200           0x0200           0x0200           0x0200         =
+  0x0200           0x0200           0x0200           0x0200           0x020=
+0           0x0200           0x0200           0x0200           0x0200      =
+     0x0200           0x0200           0x0200           0x0200           0x=
+0200           0x0200           0x0200           0x0200           0x0200   =
+        0x0200           0x0200           0x0200           0x0200          =
+ 0x0200           0x0200           0x0200           0x0200           0x0200=
+           0x0200           0x0200           0x0200           0x0200       =
+    0x0200           0x0200           0x0200           0x0200           0x0=
+200           0x0200           0x0200           0x0200           0x0200    =
+       0x0200           0x0200           0x0200           0x0200           =
+0x0200           0x0200           0x0200           0x0200           0x0200 =
+          0x0200           0x0200           0x0200           0x0200        =
+   0x0200           0x0200           0x0200           0x0200           0x02=
+00           0x0200           0x0200           0x0200           0x0200     =
+      0x0200           0x0200           0x0200           0x0200           0=
+x0200           0x0200           0x0200           0x0200           0x0200  =
+         0x0200           0x0200           0x0200           0x0200         =
+  0x0200           0x0200           0x0200           0x0200           0x020=
+0           0x0200           0x0200           0x0200           0x0200      =
+     0x0200           0x0200           0x0200           0x0200           0x=
+0200           0x0200           0x0200           0x0200           0x0200   =
+        0x0200           0x0200           0x0200           0x0200          =
+ 0x0200           0x0200           0x0200           0x0200           0x0200=
+           0x0200           0x0200           0x0200           0x0200       =
+    0x0200           0x0200           0x0200           0x0200           0x0=
+200           0x0200           0x0200           0x0200           0x0200    =
+       0x0200           0x0200           0x0200           0x0200           =
+0x0200           0x0200           0x0200           0x0200           0x0200 =
+          0x0200           0x0200           0x0200           0x0200        =
+   0x0200           0x0200           0x0200           0x0200           0x02=
+00           0x0200           0x0200           0x0200           0x0200     =
+      0x0200           0x0200           0x0200           0x0200           0=
+x0200           0x0200           0x0200           0x0200           0x0200  =
+         0x0200           0x0200           0x0200           0x0200         =
+  0x0200=20=20=20=20=20=20=20=20=20=20
+ keycode   1 =3D 0x001b           0x001b           0x001b           0x001b =
+          0x0200           0x0200           0x0200           0x0200        =
+   0x081b           0x0200           0x081b           0x0200           0x02=
+00           0x0200           0x0200           0x0200           0x0200     =
+      0x0200           0x0200           0x0200           0x0200           0=
+x0200           0x0200           0x0200           0x0200           0x0200  =
+         0x0200           0x0200           0x0200           0x0200         =
+  0x0200           0x0200           0x0200           0x0200           0x020=
+0           0x0200           0x0200           0x0200           0x0200      =
+     0x0200           0x0200           0x0200           0x0200           0x=
+0200           0x0200           0x0200           0x0200           0x0200   =
+        0x0200           0x0200           0x0200           0x0200          =
+ 0x0200           0x0200           0x0200           0x0200           0x0200=
+           0x0200           0x0200           0x0200           0x0200       =
+    0x0200           0x0200           0x0200           0x0200           0x0=
+200           0x0200           0x0200           0x0200           0x0200    =
+       0x0200           0x0200           0x0200           0x0200           =
+0x0200           0x0200           0x0200           0x0200           0x0200 =
+          0x0200           0x0200           0x0200           0x0200        =
+   0x0200           0x0200           0x0200           0x0200           0x02=
+00           0x0200           0x0200           0x0200           0x0200     =
+      0x0200           0x0200           0x0200           0x0200           0=
+x0200           0x0200           0x0200           0x0200           0x0200  =
+         0x0200           0x0200           0x0200           0x0200         =
+  0x0200           0x0200           0x0200           0x0200           0x020=
+0           0x0200           0x0200           0x0200           0x0200      =
+     0x0200           0x0200           0x0200           0x0200           0x=
+0200           0x0200           0x0200           0x0200           0x0200   =
+        0x0200           0x0200           0x0200           0x0200          =
+ 0x0200           0x0200           0x0200           0x0200           0x0200=
+           0x0200           0x0200           0x0200           0x0200       =
+    0x0200           0x0200           0x0200           0x0200           0x0=
+200           0x0200           0x0200           0x0200           0x0200    =
+       0x0200           0x0200           0x0200           0x0200           =
+0x0200           0x0200           0x0200           0x0200           0x0200 =
+          0x0200           0x0200           0x0200           0x0200        =
+   0x0200           0x0200           0x0200           0x0200           0x02=
+00           0x0200           0x0200           0x0200           0x0200     =
+      0x0200           0x0200           0x0200           0x0200           0=
+x0200           0x0200           0x0200           0x0200           0x0200  =
+         0x0200           0x0200           0x0200           0x0200         =
+  0x0200           0x0200           0x0200           0x0200           0x020=
+0           0x0200           0x0200           0x0200           0x0200      =
+     0x0200           0x0200           0x0200           0x0200           0x=
+0200           0x0200           0x0200           0x0200           0x0200   =
+        0x0200           0x0200           0x0200           0x0200          =
+ 0x0200           0x0200           0x0200           0x0200           0x0200=
+           0x0200           0x0200           0x0200           0x0200       =
+    0x0200           0x0200           0x0200           0x0200           0x0=
+200           0x0200           0x0200           0x0200           0x0200    =
+       0x0200           0x0200           0x0200           0x0200           =
+0x0200           0x0200           0x0200           0x0200           0x0200 =
+          0x0200           0x0200           0x0200           0x0200        =
+   0x0200           0x0200           0x0200           0x0200           0x02=
+00           0x0200           0x0200           0x0200           0x0200     =
+      0x0200           0x0200           0x0200           0x0200           0=
+x0200           0x0200           0x0200           0x0200           0x0200  =
+         0x0200           0x0200           0x0200           0x0200         =
+  0x0200=20=20=20=20=20=20=20=20=20=20
+ keycode   2 =3D 0x0031           0x0021           0x0031           0x0021 =
+          0x0200           0x0200           0x0200           0x0200        =
+   0x0831           0x0821           0x0831           0x0821           0x02=
+00           0x0200           0x0200           0x0200           0x0200     =
+      0x0200           0x0200           0x0200           0x0200           0=
+x0200           0x0200           0x0200           0x0200           0x0200  =
+         0x0200           0x0200           0x0200           0x0200         =
+  0x0200           0x0200           0x0200           0x0200           0x020=
+0           0x0200           0x0200           0x0200           0x0200      =
+     0x0200           0x0200           0x0200           0x0200           0x=
+0200           0x0200           0x0200           0x0200           0x0200   =
+        0x0200           0x0200           0x0200           0x0200          =
+ 0x0200           0x0200           0x0200           0x0200           0x0200=
+           0x0200           0x0200           0x0200           0x0200       =
+    0x0200           0x0200           0x0200           0x0200           0x0=
+200           0x0200           0x0200           0x0200           0x0200    =
+       0x0200           0x0200           0x0200           0x0200           =
+0x0200           0x0200           0x0200           0x0200           0x0200 =
+          0x0200           0x0200           0x0200           0x0200        =
+   0x0200           0x0200           0x0200           0x0200           0x02=
+00           0x0200           0x0200           0x0200           0x0200     =
+      0x0200           0x0200           0x0200           0x0200           0=
+x0200           0x0200           0x0200           0x0200           0x0200  =
+         0x0200           0x0200           0x0200           0x0200         =
+  0x0200           0x0200           0x0200           0x0200           0x020=
+0           0x0200           0x0200           0x0200           0x0200      =
+     0x0200           0x0200           0x0200           0x0200           0x=
+0200           0x0200           0x0200           0x0200           0x0200   =
+        0x0200           0x0200           0x0200           0x0200          =
+ 0x0200           0x0200           0x0200           0x0200           0x0200=
+           0x0200           0x0200           0x0200           0x0200       =
+    0x0200           0x0200           0x0200           0x0200           0x0=
+200           0x0200           0x0200           0x0200           0x0200    =
+       0x0200           0x0200           0x0200           0x0200           =
+0x0200           0x0200           0x0200           0x0200           0x0200 =
+          0x0200           0x0200           0x0200           0x0200        =
+   0x0200           0x0200           0x0200           0x0200           0x02=
+00           0x0200           0x0200           0x0200           0x0200     =
+      0x0200           0x0200           0x0200           0x0200           0=
+x0200           0x0200           0x0200           0x0200           0x0200  =
+         0x0200           0x0200           0x0200           0x0200         =
+  0x0200           0x0200           0x0200           0x0200           0x020=
+0           0x0200           0x0200           0x0200           0x0200      =
+     0x0200           0x0200           0x0200           0x0200           0x=
+0200           0x0200           0x0200           0x0200           0x0200   =
+        0x0200           0x0200           0x0200           0x0200          =
+ 0x0200           0x0200           0x0200           0x0200           0x0200=
+           0x0200           0x0200           0x0200           0x0200       =
+    0x0200           0x0200           0x0200           0x0200           0x0=
+200           0x0200           0x0200           0x0200           0x0200    =
+       0x0200           0x0200           0x0200           0x0200           =
+0x0200           0x0200           0x0200           0x0200           0x0200 =
+          0x0200           0x0200           0x0200           0x0200        =
+   0x0200           0x0200           0x0200           0x0200           0x02=
+00           0x0200           0x0200           0x0200           0x0200     =
+      0x0200           0x0200           0x0200           0x0200           0=
+x0200           0x0200           0x0200           0x0200           0x0200  =
+         0x0200           0x0200           0x0200           0x0200         =
+  0x0200=20=20=20=20=20=20=20=20=20=20
+ keycode   3 =3D 0x0032           0x0040           0x0032           0x0022 =
+          0x0000           0x0200           0x0000           0x0200        =
+   0x0832           0x0840           0x0832           0x0840           0x02=
+00           0x0200           0x0200           0x0200           0x0200     =
+      0x0200           0x0200           0x0200           0x0200           0=
+x0200           0x0200           0x0200           0x0200           0x0200  =
+         0x0200           0x0200           0x0200           0x0200         =
+  0x0200           0x0200           0x0200           0x0200           0x020=
+0           0x0200           0x0200           0x0200           0x0200      =
+     0x0200           0x0200           0x0200           0x0200           0x=
+0200           0x0200           0x0200           0x0200           0x0200   =
+        0x0200           0x0200           0x0200           0x0200          =
+ 0x0200           0x0200           0x0200           0x0200           0x0200=
+           0x0200           0x0200           0x0200           0x0200       =
+    0x0200           0x0200           0x0200           0x0200           0x0=
+200           0x0200           0x0200           0x0200           0x0200    =
+       0x0200           0x0200           0x0200           0x0200           =
+0x0200           0x0200           0x0200           0x0200           0x0200 =
+          0x0200           0x0200           0x0200           0x0200        =
+   0x0200           0x0200           0x0200           0x0200           0x02=
+00           0x0200           0x0200           0x0200           0x0200     =
+      0x0200           0x0200           0x0200           0x0200           0=
+x0200           0x0200           0x0200           0x0200           0x0200  =
+         0x0200           0x0200           0x0200           0x0200         =
+  0x0200           0x0200           0x0200           0x0200           0x020=
+0           0x0200           0x0200           0x0200           0x0200      =
+     0x0200           0x0200           0x0200           0x0200           0x=
+0200           0x0200           0x0200           0x0200           0x0200   =
+        0x0200           0x0200           0x0200           0x0200          =
+ 0x0200           0x0200           0x0200           0x0200           0x0200=
+           0x0200           0x0200           0x0200           0x0200       =
+    0x0200           0x0200           0x0200           0x0200           0x0=
+200           0x0200           0x0200           0x0200           0x0200    =
+       0x0200           0x0200           0x0200           0x0200           =
+0x0200           0x0200           0x0200           0x0200           0x0200 =
+          0x0200           0x0200           0x0200           0x0200        =
+   0x0200           0x0200           0x0200           0x0200           0x02=
+00           0x0200           0x0200           0x0200           0x0200     =
+      0x0200           0x0200           0x0200           0x0200           0=
+x0200           0x0200           0x0200           0x0200           0x0200  =
+         0x0200           0x0200           0x0200           0x0200         =
+  0x0200           0x0200           0x0200           0x0200           0x020=
+0           0x0200           0x0200           0x0200           0x0200      =
+     0x0200           0x0200           0x0200           0x0200           0x=
+0200           0x0200           0x0200           0x0200           0x0200   =
+        0x0200           0x0200           0x0200           0x0200          =
+ 0x0200           0x0200           0x0200           0x0200           0x0200=
+           0x0200           0x0200           0x0200           0x0200       =
+    0x0200           0x0200           0x0200           0x0200           0x0=
+200           0x0200           0x0200           0x0200           0x0200    =
+       0x0200           0x0200           0x0200           0x0200           =
+0x0200           0x0200           0x0200           0x0200           0x0200 =
+          0x0200           0x0200           0x0200           0x0200        =
+   0x0200           0x0200           0x0200           0x0200           0x02=
+00           0x0200           0x0200           0x0200           0x0200     =
+      0x0200           0x0200           0x0200           0x0200           0=
+x0200           0x0200           0x0200           0x0200           0x0200  =
+         0x0200           0x0200           0x0200           0x0200         =
+  0x0200=20=20=20=20=20=20=20=20=20=20
+diff --git a/tests/libkeymap.at b/tests/libkeymap.at
+index 929d1cc..a7f8ccc 100644
+--- a/tests/libkeymap.at
++++ b/tests/libkeymap.at
+@@ -147,6 +147,15 @@ AT_CHECK([$abs_builddir/helpers/libkeymap-dumpkeys $ab=
+s_srcdir/data/dumpkeys-ful
+ 	[0], [expout])
+ AT_CLEANUP
+=20
++AT_SETUP([test 25 (keycode 0)])
++AT_KEYWORDS([libkeymap unittest])
++cp -f -- \
++	"$abs_srcdir/data/dumpkeys-fulltable/mac-qwerty-layout.map" \
++	expout
++AT_CHECK([$abs_builddir/helpers/libkeymap-dumpkeys $abs_srcdir/data/dumpke=
+ys-fulltable/mac-qwerty-layout.map DEFAULT FALSE],
++	[0], [expout])
++AT_CLEANUP
++
+ AT_SETUP([binary keymap (us.map)])
+ AT_KEYWORDS([libkeymap unittest])
+ AT_SKIP_IF([ test "$(arch)" !=3D "x86_64" ])
+--=20
+2.44.2
 
-...
-
-+/*
-+ * Ioctl's have the command encoded in the lower word,
-+ * and the size of any in or out parameters in the upper
-+ * word.  The high 2 bits of the upper word are used
-+ * to encode the in/out status of the parameter; for now
-+ * we restrict parameters to at most 128 bytes.
-+ */
-+#define        IOCPARM_MASK    0x7f            /* parameters must be < 128 bytes */
-+#define        IOC_VOID        0x20000000      /* no parameters */
-+#define        IOC_OUT         0x40000000      /* copy out parameters */
-+#define        IOC_IN          0x80000000      /* copy in parameters */
-+#define        IOC_INOUT       (IOC_IN|IOC_OUT)
-+/* the 0x20000000 is so we can distinguish new ioctl's from old */
-+#define        _IO(x,y)        (IOC_VOID|('x'<<8)|y)
-+#define        _IOR(x,y,t)     (IOC_OUT|((sizeof(t)&IOCPARM_MASK)<<16)|('x'<<8)|y)
-+#define        _IOW(x,y,t)     (IOC_IN|((sizeof(t)&IOCPARM_MASK)<<16)|('x'<<8)|y)
-+/* this should be _IORW, but stdio got there first */
-+#define        _IOWR(x,y,t)    (IOC_INOUT|((sizeof(t)&IOCPARM_MASK)<<16)|('x'<<8)|y)
-
-FWIW, the upper limit on parameter size went up from 128 bytes to 8Kb in
-
-commit 856ed9ecd2795280feed42baf3889ac7c7f9a26d
-Author: Mike Karels <karels@ucbvax.Berkeley.EDU>
-Date:   Thu Feb 19 22:16:28 1987 -0800
-
-    larger ioctl's (for disklabels)
-
-Wonder what got us (in sparc port?) to lift it from 8Kb to 16Kb...
-In our historical tree that has happened in
-commit 1c29224f169362b671a4bef4cd864464ef810d42
-Author: Pete Zaitcev <zaitcev@redhat.com>
-Date:   Sun Mar 2 08:45:12 2003 -0800
-
-    [SPARC32/64]: Expand ioctl size field in backwards-compatible way.
-
-No explanations there...
