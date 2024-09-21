@@ -1,398 +1,213 @@
-Received: from smtp.kernel.org (aws-us-west-2-korg-mail-1.web.codeaurora.org [10.30.226.201])
+Received: from out-182.mta1.migadu.com (out-182.mta1.migadu.com [95.215.58.182])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 688373307B
-	for <kbd@lists.linux.dev>; Sat, 29 Jun 2024 10:24:40 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=10.30.226.201
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51DE15381E
+	for <kbd@lists.linux.dev>; Sat, 21 Sep 2024 13:48:00 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=95.215.58.182
 ARC-Seal:i=1; a=rsa-sha256; d=subspace.kernel.org; s=arc-20240116;
-	t=1719656680; cv=none; b=VAM9PT/ntl/YDxU0Ir85N3fRnO17znrZ6g8JQM4AhjaR7wpx3oGh4f/e5jgQPTaKdCU0ZCzbaiSZjTNADIal/6VgA+il/uRNYfMaVGKEuVizGrLDmc02qy+CAjMlElG5dYfDDbafH7F/Ti/eMb5a3oskt1jff0ZwnL05pSdTBrg=
+	t=1726926485; cv=none; b=czJPKliEf19hnfpKVD76P35e84F5vmLszE8PorIV7l1GmxgjIhjZ8lBqAv/p4u0cB3VFLVAGYEuUFVnojjp41WyIBGzKZgUK9EAjRUajrwjwaj68cGhSMDWT+3Ijif8E8poqTk22shmZAi+1CfJ1Il5tbrplNiwlEpOAZ7dhrtA=
 ARC-Message-Signature:i=1; a=rsa-sha256; d=subspace.kernel.org;
-	s=arc-20240116; t=1719656680; c=relaxed/simple;
-	bh=OapE7sg65WMiSu49NyLirbHlOt1IbYD+5ireh8Xu5TY=;
-	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To; b=RpgxqxDslaWBCHM+HIQ4odUAt5juKU8gsYNOabAFKZI54w3F0lP+xEnzymzXOncp4hNTHhhzhiFRbfVr3MGgdoaXQztLd/kXnTWD8ovCORDjWBA3h/7UWts6CPzKJa76TcgTbrGHaSXEl1jNes/GQgbxPi7mX2BQ0YzQZwf7Zi8=
-ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.b=tXG5i/Wz; arc=none smtp.client-ip=10.30.226.201
+	s=arc-20240116; t=1726926485; c=relaxed/simple;
+	bh=iexoGc5abTTx0qRp6Kn4jS0xjYtMQI55XGnwP13NmWY=;
+	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version; b=BN9Dc8Xqe1VSngMK3MTB/KtRbKz+oCLR/n9KQpsYivczXwSNIm9zdp1wvTHHwkvJ58xuwV89YXDVpn/sNUDoPNjWSyppnqkLzl/s08MrxNPRanDd87XNjR1cRiRSAVW/7a+5H5v0Tdj5Nx9OML98OBUGs7q/7BIUSJayhHG7KcU=
+ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=candrew.net; spf=pass smtp.mailfrom=candrew.net; dkim=pass (2048-bit key) header.d=candrew.net header.i=@candrew.net header.b=dPfD+H6P; arc=none smtp.client-ip=95.215.58.182
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=candrew.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=candrew.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.b="tXG5i/Wz"
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3307CC2BBFC;
-	Sat, 29 Jun 2024 10:24:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=kernel.org;
-	s=k20201202; t=1719656679;
-	bh=OapE7sg65WMiSu49NyLirbHlOt1IbYD+5ireh8Xu5TY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=tXG5i/WzIdOk266l0eo49U384ty9vF0UPc7gXy+ixX4CWpBgunmxWotqQyOBlRevL
-	 WPDVBXmSuiS2tLLuurXPhbjN9kRhUh0JsgjsJJENfqNxBkewCPc9WYJtWz3r8ys7+8
-	 px2miuaXe4/8+pS9uAyLChJkqdXu8N2IBZpiGmaOqEgFW4E0fn4qowVEND7I9WYFNh
-	 BzUDjGLfaJXlSR86QP6dBv6ESmtZlZoD+sLBK3/T6kFovrf3/zd7mrJ+Ff4QArInEs
-	 HRMM0nXT3y5fdvan5CenyCU8y/pB/mR7CGkoomIpG4x5gzLgSI8PDchJou1+C9aVVk
-	 XH1ZP3tpNpBSg==
-Date: Sat, 29 Jun 2024 12:24:35 +0200
-From: Alexey Gladkov <legion@kernel.org>
-To: Oleg Bulatov <oleg@bulatov.me>
-Cc: kbd@lists.linux.dev
-Subject: Re: [PATCH] libkeymap: dump action codes for keycode 0
-Message-ID: <Zn_g49StTyazOBvh@example.org>
-References: <20240621214116.209379-1-oleg@bulatov.me>
+	dkim=pass (2048-bit key) header.d=candrew.net header.i=@candrew.net header.b="dPfD+H6P"
+X-Report-Abuse: Please report any abuse attempt to abuse@migadu.com and include these headers.
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=candrew.net; s=key1;
+	t=1726926478;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=vnwIdBUg2nekZuTquradC8YZrOZFrYwhfPKD4BVErIM=;
+	b=dPfD+H6PEoCYKtfyhnJlY9imCvNc8pqZ1rjxO/bBWhLyP4ZusC+ByFFZy6xWnwayausqPW
+	zVb11FhtCSKPBYGrDpfIqi9UwkvX38Lg8+iUHBc9qCe3ElEKnDb8mvvJr1wePL3Z+7xCW8
+	C2tFoZUc+P01CVe6onBH8SK7GM9YBxdxnU3R3Da59d52bodOZzFetSFu5coQg40UCbFspQ
+	hQ6b+82ZYAW3EVyRSmDk1X4GOjGZYnpU0FYPTZHn1hZJ6w1ow1JgaPa2dnNdFIwzNejMYo
+	SdtozTyIYRMfL3t8KsRkFQ616lNF5ikgW1UiJAhEDB10zWcJ82d6Rlz0j646ww==
+From: Callum Andrew <contact@candrew.net>
+To: kbd@lists.linux.dev
+Cc: Callum Andrew <contact@candrew.net>
+Subject: [PATCH] Update Colemak-DH keymaps to keep CapsLock unchanged
+Date: Sat, 21 Sep 2024 23:47:13 +1000
+Message-ID: <20240921134731.13022-1-contact@candrew.net>
 Precedence: bulk
 X-Mailing-List: kbd@lists.linux.dev
 List-Id: <kbd.lists.linux.dev>
 List-Subscribe: <mailto:kbd+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:kbd+unsubscribe@lists.linux.dev>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <20240621214116.209379-1-oleg@bulatov.me>
+Content-Transfer-Encoding: 8bit
+X-Migadu-Flow: FLOW_OUT
 
-On Fri, Jun 21, 2024 at 11:41:09PM +0200, Oleg Bulatov wrote:
-> Keymaps in mac/* use keycode 0. For example, mac-qwerty-layout has the
-> following definition:
->=20
->     keycode 0 =3D a
->=20
-> Therefore, dumpkeys should print definitions starting from 0, not 1.
->=20
-> Signed-off-by: Oleg Bulatov <oleg@bulatov.me>
+Keep CapsLock key as CapsLock by default.
+This is the default behaviour in the Colemak-DH specification
+(https://colemakmods.github.io/mod-dh/keyboards.html)
+and the Colemak-DH author has given the OK to the same change in XKB
+(https://gitlab.freedesktop.org/xkeyboard-config/xkeyboard-config/-/merge_requests/756#note_2578777)
+---
+ data/keymaps/i386/colemak/mod-dh-ansi-us-awing.map     | 4 ++--
+ data/keymaps/i386/colemak/mod-dh-ansi-us-fatz-wide.map | 4 ++--
+ data/keymaps/i386/colemak/mod-dh-ansi-us-fatz.map      | 4 ++--
+ data/keymaps/i386/colemak/mod-dh-ansi-us-wide.map      | 4 ++--
+ data/keymaps/i386/colemak/mod-dh-ansi-us.map           | 4 ++--
+ data/keymaps/i386/colemak/mod-dh-iso-uk-wide.map       | 4 ++--
+ data/keymaps/i386/colemak/mod-dh-iso-uk.map            | 2 +-
+ data/keymaps/i386/colemak/mod-dh-iso-us-wide.map       | 4 ++--
+ data/keymaps/i386/colemak/mod-dh-iso-us.map            | 4 ++--
+ data/keymaps/i386/colemak/mod-dh-matrix-us.map         | 4 ++--
+ 10 files changed, 19 insertions(+), 19 deletions(-)
 
-Applied. Thanks!
-
-> ---
->  src/libkeymap/dump.c                          |  4 +--
->  .../dumpkeys-fulltable/mac-qwerty-layout.map  | 28 +++++++++++++++++++
->  .../dumpkeys-fulltable/ruwin_cplk-UTF-8.map   |  1 +
->  tests/libkeymap.at                            |  9 ++++++
->  4 files changed, 40 insertions(+), 2 deletions(-)
->  create mode 100644 tests/data/dumpkeys-fulltable/mac-qwerty-layout.map
->=20
-> diff --git a/src/libkeymap/dump.c b/src/libkeymap/dump.c
-> index 4dee51b..499cafd 100644
-> --- a/src/libkeymap/dump.c
-> +++ b/src/libkeymap/dump.c
-> @@ -429,7 +429,7 @@ void lk_dump_keys(struct lk_ctx *ctx, FILE *fd, lk_ta=
-ble_shape table, char numer
->  		if (!(j !=3D ja && lk_map_exists(ctx, j) && lk_map_exists(ctx, ja)))
->  			continue;
-> =20
-> -		for (i =3D 1; i < NR_KEYS; i++) {
-> +		for (i =3D 0; i < NR_KEYS; i++) {
->  			int buf0, buf1, type;
-> =20
->  			buf0 =3D lk_get_key(ctx, j, i);
-> @@ -455,7 +455,7 @@ void lk_dump_keys(struct lk_ctx *ctx, FILE *fd, lk_ta=
-ble_shape table, char numer
->  not_alt_is_meta:
->  no_shorthands:
-> =20
-> -	for (i =3D 1; i < NR_KEYS; i++) {
-> +	for (i =3D 0; i < NR_KEYS; i++) {
->  		all_holes =3D 1;
-> =20
->  		for (j =3D 0; j < keymapnr; j++) {
-> diff --git a/tests/data/dumpkeys-fulltable/mac-qwerty-layout.map b/tests/=
-data/dumpkeys-fulltable/mac-qwerty-layout.map
-> new file mode 100644
-> index 0000000..8313b0c
-> --- /dev/null
-> +++ b/tests/data/dumpkeys-fulltable/mac-qwerty-layout.map
-> @@ -0,0 +1,28 @@
-> +keymaps 0
-> +alt_is_meta
-> +keycode   0 =3D a              =20
-> +keycode   1 =3D s              =20
-> +keycode   2 =3D d              =20
-> +keycode   3 =3D f              =20
-> +keycode   4 =3D h              =20
-> +keycode   5 =3D g              =20
-> +keycode   6 =3D z              =20
-> +keycode   7 =3D x              =20
-> +keycode   8 =3D c              =20
-> +keycode   9 =3D v              =20
-> +keycode  11 =3D b              =20
-> +keycode  12 =3D q              =20
-> +keycode  13 =3D w              =20
-> +keycode  14 =3D e              =20
-> +keycode  15 =3D r              =20
-> +keycode  16 =3D y              =20
-> +keycode  17 =3D t              =20
-> +keycode  31 =3D o              =20
-> +keycode  32 =3D u              =20
-> +keycode  34 =3D i              =20
-> +keycode  35 =3D p              =20
-> +keycode  37 =3D l              =20
-> +keycode  38 =3D j              =20
-> +keycode  40 =3D k              =20
-> +keycode  45 =3D n              =20
-> +keycode  46 =3D m              =20
-> diff --git a/tests/data/dumpkeys-fulltable/ruwin_cplk-UTF-8.map b/tests/d=
-ata/dumpkeys-fulltable/ruwin_cplk-UTF-8.map
-> index 80c6672..625b76a 100644
-> --- a/tests/data/dumpkeys-fulltable/ruwin_cplk-UTF-8.map
-> +++ b/tests/data/dumpkeys-fulltable/ruwin_cplk-UTF-8.map
-> @@ -1,4 +1,5 @@
->  keymaps 0-255
-> +keycode   0 =3D 0x0200           0x0200           0x0200           0x020=
-0           0x0200           0x0200           0x0200           0x0200      =
-     0x0200           0x0200           0x0200           0x0200           0x=
-0200           0x0200           0x0200           0x0200           0x0200   =
-        0x0200           0x0200           0x0200           0x0200          =
- 0x0200           0x0200           0x0200           0x0200           0x0200=
-           0x0200           0x0200           0x0200           0x0200       =
-    0x0200           0x0200           0x0200           0x0200           0x0=
-200           0x0200           0x0200           0x0200           0x0200    =
-       0x0200           0x0200           0x0200           0x0200           =
-0x0200           0x0200           0x0200           0x0200           0x0200 =
-          0x0200           0x0200           0x0200           0x0200        =
-   0x0200           0x0200           0x0200           0x0200           0x02=
-00           0x0200           0x0200           0x0200           0x0200     =
-      0x0200           0x0200           0x0200           0x0200           0=
-x0200           0x0200           0x0200           0x0200           0x0200  =
-         0x0200           0x0200           0x0200           0x0200         =
-  0x0200           0x0200           0x0200           0x0200           0x020=
-0           0x0200           0x0200           0x0200           0x0200      =
-     0x0200           0x0200           0x0200           0x0200           0x=
-0200           0x0200           0x0200           0x0200           0x0200   =
-        0x0200           0x0200           0x0200           0x0200          =
- 0x0200           0x0200           0x0200           0x0200           0x0200=
-           0x0200           0x0200           0x0200           0x0200       =
-    0x0200           0x0200           0x0200           0x0200           0x0=
-200           0x0200           0x0200           0x0200           0x0200    =
-       0x0200           0x0200           0x0200           0x0200           =
-0x0200           0x0200           0x0200           0x0200           0x0200 =
-          0x0200           0x0200           0x0200           0x0200        =
-   0x0200           0x0200           0x0200           0x0200           0x02=
-00           0x0200           0x0200           0x0200           0x0200     =
-      0x0200           0x0200           0x0200           0x0200           0=
-x0200           0x0200           0x0200           0x0200           0x0200  =
-         0x0200           0x0200           0x0200           0x0200         =
-  0x0200           0x0200           0x0200           0x0200           0x020=
-0           0x0200           0x0200           0x0200           0x0200      =
-     0x0200           0x0200           0x0200           0x0200           0x=
-0200           0x0200           0x0200           0x0200           0x0200   =
-        0x0200           0x0200           0x0200           0x0200          =
- 0x0200           0x0200           0x0200           0x0200           0x0200=
-           0x0200           0x0200           0x0200           0x0200       =
-    0x0200           0x0200           0x0200           0x0200           0x0=
-200           0x0200           0x0200           0x0200           0x0200    =
-       0x0200           0x0200           0x0200           0x0200           =
-0x0200           0x0200           0x0200           0x0200           0x0200 =
-          0x0200           0x0200           0x0200           0x0200        =
-   0x0200           0x0200           0x0200           0x0200           0x02=
-00           0x0200           0x0200           0x0200           0x0200     =
-      0x0200           0x0200           0x0200           0x0200           0=
-x0200           0x0200           0x0200           0x0200           0x0200  =
-         0x0200           0x0200           0x0200           0x0200         =
-  0x0200           0x0200           0x0200           0x0200           0x020=
-0           0x0200           0x0200           0x0200           0x0200      =
-     0x0200           0x0200           0x0200           0x0200           0x=
-0200           0x0200           0x0200           0x0200           0x0200   =
-        0x0200           0x0200           0x0200           0x0200          =
- 0x0200           0x0200           0x0200           0x0200           0x0200=
-           0x0200           0x0200           0x0200           0x0200       =
-    0x0200         =20
->  keycode   1 =3D 0x001b           0x001b           0x001b           0x001=
-b           0x0200           0x0200           0x0200           0x0200      =
-     0x081b           0x0200           0x081b           0x0200           0x=
-0200           0x0200           0x0200           0x0200           0x0200   =
-        0x0200           0x0200           0x0200           0x0200          =
- 0x0200           0x0200           0x0200           0x0200           0x0200=
-           0x0200           0x0200           0x0200           0x0200       =
-    0x0200           0x0200           0x0200           0x0200           0x0=
-200           0x0200           0x0200           0x0200           0x0200    =
-       0x0200           0x0200           0x0200           0x0200           =
-0x0200           0x0200           0x0200           0x0200           0x0200 =
-          0x0200           0x0200           0x0200           0x0200        =
-   0x0200           0x0200           0x0200           0x0200           0x02=
-00           0x0200           0x0200           0x0200           0x0200     =
-      0x0200           0x0200           0x0200           0x0200           0=
-x0200           0x0200           0x0200           0x0200           0x0200  =
-         0x0200           0x0200           0x0200           0x0200         =
-  0x0200           0x0200           0x0200           0x0200           0x020=
-0           0x0200           0x0200           0x0200           0x0200      =
-     0x0200           0x0200           0x0200           0x0200           0x=
-0200           0x0200           0x0200           0x0200           0x0200   =
-        0x0200           0x0200           0x0200           0x0200          =
- 0x0200           0x0200           0x0200           0x0200           0x0200=
-           0x0200           0x0200           0x0200           0x0200       =
-    0x0200           0x0200           0x0200           0x0200           0x0=
-200           0x0200           0x0200           0x0200           0x0200    =
-       0x0200           0x0200           0x0200           0x0200           =
-0x0200           0x0200           0x0200           0x0200           0x0200 =
-          0x0200           0x0200           0x0200           0x0200        =
-   0x0200           0x0200           0x0200           0x0200           0x02=
-00           0x0200           0x0200           0x0200           0x0200     =
-      0x0200           0x0200           0x0200           0x0200           0=
-x0200           0x0200           0x0200           0x0200           0x0200  =
-         0x0200           0x0200           0x0200           0x0200         =
-  0x0200           0x0200           0x0200           0x0200           0x020=
-0           0x0200           0x0200           0x0200           0x0200      =
-     0x0200           0x0200           0x0200           0x0200           0x=
-0200           0x0200           0x0200           0x0200           0x0200   =
-        0x0200           0x0200           0x0200           0x0200          =
- 0x0200           0x0200           0x0200           0x0200           0x0200=
-           0x0200           0x0200           0x0200           0x0200       =
-    0x0200           0x0200           0x0200           0x0200           0x0=
-200           0x0200           0x0200           0x0200           0x0200    =
-       0x0200           0x0200           0x0200           0x0200           =
-0x0200           0x0200           0x0200           0x0200           0x0200 =
-          0x0200           0x0200           0x0200           0x0200        =
-   0x0200           0x0200           0x0200           0x0200           0x02=
-00           0x0200           0x0200           0x0200           0x0200     =
-      0x0200           0x0200           0x0200           0x0200           0=
-x0200           0x0200           0x0200           0x0200           0x0200  =
-         0x0200           0x0200           0x0200           0x0200         =
-  0x0200           0x0200           0x0200           0x0200           0x020=
-0           0x0200           0x0200           0x0200           0x0200      =
-     0x0200           0x0200           0x0200           0x0200           0x=
-0200           0x0200           0x0200           0x0200           0x0200   =
-        0x0200           0x0200           0x0200           0x0200          =
- 0x0200           0x0200           0x0200           0x0200           0x0200=
-           0x0200           0x0200           0x0200           0x0200       =
-    0x0200         =20
->  keycode   2 =3D 0x0031           0x0021           0x0031           0x002=
-1           0x0200           0x0200           0x0200           0x0200      =
-     0x0831           0x0821           0x0831           0x0821           0x=
-0200           0x0200           0x0200           0x0200           0x0200   =
-        0x0200           0x0200           0x0200           0x0200          =
- 0x0200           0x0200           0x0200           0x0200           0x0200=
-           0x0200           0x0200           0x0200           0x0200       =
-    0x0200           0x0200           0x0200           0x0200           0x0=
-200           0x0200           0x0200           0x0200           0x0200    =
-       0x0200           0x0200           0x0200           0x0200           =
-0x0200           0x0200           0x0200           0x0200           0x0200 =
-          0x0200           0x0200           0x0200           0x0200        =
-   0x0200           0x0200           0x0200           0x0200           0x02=
-00           0x0200           0x0200           0x0200           0x0200     =
-      0x0200           0x0200           0x0200           0x0200           0=
-x0200           0x0200           0x0200           0x0200           0x0200  =
-         0x0200           0x0200           0x0200           0x0200         =
-  0x0200           0x0200           0x0200           0x0200           0x020=
-0           0x0200           0x0200           0x0200           0x0200      =
-     0x0200           0x0200           0x0200           0x0200           0x=
-0200           0x0200           0x0200           0x0200           0x0200   =
-        0x0200           0x0200           0x0200           0x0200          =
- 0x0200           0x0200           0x0200           0x0200           0x0200=
-           0x0200           0x0200           0x0200           0x0200       =
-    0x0200           0x0200           0x0200           0x0200           0x0=
-200           0x0200           0x0200           0x0200           0x0200    =
-       0x0200           0x0200           0x0200           0x0200           =
-0x0200           0x0200           0x0200           0x0200           0x0200 =
-          0x0200           0x0200           0x0200           0x0200        =
-   0x0200           0x0200           0x0200           0x0200           0x02=
-00           0x0200           0x0200           0x0200           0x0200     =
-      0x0200           0x0200           0x0200           0x0200           0=
-x0200           0x0200           0x0200           0x0200           0x0200  =
-         0x0200           0x0200           0x0200           0x0200         =
-  0x0200           0x0200           0x0200           0x0200           0x020=
-0           0x0200           0x0200           0x0200           0x0200      =
-     0x0200           0x0200           0x0200           0x0200           0x=
-0200           0x0200           0x0200           0x0200           0x0200   =
-        0x0200           0x0200           0x0200           0x0200          =
- 0x0200           0x0200           0x0200           0x0200           0x0200=
-           0x0200           0x0200           0x0200           0x0200       =
-    0x0200           0x0200           0x0200           0x0200           0x0=
-200           0x0200           0x0200           0x0200           0x0200    =
-       0x0200           0x0200           0x0200           0x0200           =
-0x0200           0x0200           0x0200           0x0200           0x0200 =
-          0x0200           0x0200           0x0200           0x0200        =
-   0x0200           0x0200           0x0200           0x0200           0x02=
-00           0x0200           0x0200           0x0200           0x0200     =
-      0x0200           0x0200           0x0200           0x0200           0=
-x0200           0x0200           0x0200           0x0200           0x0200  =
-         0x0200           0x0200           0x0200           0x0200         =
-  0x0200           0x0200           0x0200           0x0200           0x020=
-0           0x0200           0x0200           0x0200           0x0200      =
-     0x0200           0x0200           0x0200           0x0200           0x=
-0200           0x0200           0x0200           0x0200           0x0200   =
-        0x0200           0x0200           0x0200           0x0200          =
- 0x0200           0x0200           0x0200           0x0200           0x0200=
-           0x0200           0x0200           0x0200           0x0200       =
-    0x0200         =20
->  keycode   3 =3D 0x0032           0x0040           0x0032           0x002=
-2           0x0000           0x0200           0x0000           0x0200      =
-     0x0832           0x0840           0x0832           0x0840           0x=
-0200           0x0200           0x0200           0x0200           0x0200   =
-        0x0200           0x0200           0x0200           0x0200          =
- 0x0200           0x0200           0x0200           0x0200           0x0200=
-           0x0200           0x0200           0x0200           0x0200       =
-    0x0200           0x0200           0x0200           0x0200           0x0=
-200           0x0200           0x0200           0x0200           0x0200    =
-       0x0200           0x0200           0x0200           0x0200           =
-0x0200           0x0200           0x0200           0x0200           0x0200 =
-          0x0200           0x0200           0x0200           0x0200        =
-   0x0200           0x0200           0x0200           0x0200           0x02=
-00           0x0200           0x0200           0x0200           0x0200     =
-      0x0200           0x0200           0x0200           0x0200           0=
-x0200           0x0200           0x0200           0x0200           0x0200  =
-         0x0200           0x0200           0x0200           0x0200         =
-  0x0200           0x0200           0x0200           0x0200           0x020=
-0           0x0200           0x0200           0x0200           0x0200      =
-     0x0200           0x0200           0x0200           0x0200           0x=
-0200           0x0200           0x0200           0x0200           0x0200   =
-        0x0200           0x0200           0x0200           0x0200          =
- 0x0200           0x0200           0x0200           0x0200           0x0200=
-           0x0200           0x0200           0x0200           0x0200       =
-    0x0200           0x0200           0x0200           0x0200           0x0=
-200           0x0200           0x0200           0x0200           0x0200    =
-       0x0200           0x0200           0x0200           0x0200           =
-0x0200           0x0200           0x0200           0x0200           0x0200 =
-          0x0200           0x0200           0x0200           0x0200        =
-   0x0200           0x0200           0x0200           0x0200           0x02=
-00           0x0200           0x0200           0x0200           0x0200     =
-      0x0200           0x0200           0x0200           0x0200           0=
-x0200           0x0200           0x0200           0x0200           0x0200  =
-         0x0200           0x0200           0x0200           0x0200         =
-  0x0200           0x0200           0x0200           0x0200           0x020=
-0           0x0200           0x0200           0x0200           0x0200      =
-     0x0200           0x0200           0x0200           0x0200           0x=
-0200           0x0200           0x0200           0x0200           0x0200   =
-        0x0200           0x0200           0x0200           0x0200          =
- 0x0200           0x0200           0x0200           0x0200           0x0200=
-           0x0200           0x0200           0x0200           0x0200       =
-    0x0200           0x0200           0x0200           0x0200           0x0=
-200           0x0200           0x0200           0x0200           0x0200    =
-       0x0200           0x0200           0x0200           0x0200           =
-0x0200           0x0200           0x0200           0x0200           0x0200 =
-          0x0200           0x0200           0x0200           0x0200        =
-   0x0200           0x0200           0x0200           0x0200           0x02=
-00           0x0200           0x0200           0x0200           0x0200     =
-      0x0200           0x0200           0x0200           0x0200           0=
-x0200           0x0200           0x0200           0x0200           0x0200  =
-         0x0200           0x0200           0x0200           0x0200         =
-  0x0200           0x0200           0x0200           0x0200           0x020=
-0           0x0200           0x0200           0x0200           0x0200      =
-     0x0200           0x0200           0x0200           0x0200           0x=
-0200           0x0200           0x0200           0x0200           0x0200   =
-        0x0200           0x0200           0x0200           0x0200          =
- 0x0200           0x0200           0x0200           0x0200           0x0200=
-           0x0200           0x0200           0x0200           0x0200       =
-    0x0200         =20
-> diff --git a/tests/libkeymap.at b/tests/libkeymap.at
-> index 929d1cc..a7f8ccc 100644
-> --- a/tests/libkeymap.at
-> +++ b/tests/libkeymap.at
-> @@ -147,6 +147,15 @@ AT_CHECK([$abs_builddir/helpers/libkeymap-dumpkeys $=
-abs_srcdir/data/dumpkeys-ful
->  	[0], [expout])
->  AT_CLEANUP
-> =20
-> +AT_SETUP([test 25 (keycode 0)])
-> +AT_KEYWORDS([libkeymap unittest])
-> +cp -f -- \
-> +	"$abs_srcdir/data/dumpkeys-fulltable/mac-qwerty-layout.map" \
-> +	expout
-> +AT_CHECK([$abs_builddir/helpers/libkeymap-dumpkeys $abs_srcdir/data/dump=
-keys-fulltable/mac-qwerty-layout.map DEFAULT FALSE],
-> +	[0], [expout])
-> +AT_CLEANUP
-> +
->  AT_SETUP([binary keymap (us.map)])
->  AT_KEYWORDS([libkeymap unittest])
->  AT_SKIP_IF([ test "$(arch)" !=3D "x86_64" ])
-> --=20
-> 2.44.2
->=20
->=20
-
---=20
-Rgrds, legion
+diff --git a/data/keymaps/i386/colemak/mod-dh-ansi-us-awing.map b/data/keymaps/i386/colemak/mod-dh-ansi-us-awing.map
+index 8c895e8..9374927 100644
+--- a/data/keymaps/i386/colemak/mod-dh-ansi-us-awing.map
++++ b/data/keymaps/i386/colemak/mod-dh-ansi-us-awing.map
+@@ -63,8 +63,8 @@ keycode  53  =  period        greater      asciitilde       asciitilde
+ 
+ keycode  57  =  space         space        space            nobreakspace   nul
+ 
+-! Remove this line if you want caps lock unmodified
+-keycode  58 =    BackSpace     BackSpace        BackSpace         BackSpace
++! Uncomment to set CapsLock key to Backspace
++! keycode  58 =    BackSpace     BackSpace        BackSpace         BackSpace
+ 
+ keycode   1 = Escape
+ keycode  14 = Delete
+diff --git a/data/keymaps/i386/colemak/mod-dh-ansi-us-fatz-wide.map b/data/keymaps/i386/colemak/mod-dh-ansi-us-fatz-wide.map
+index b9aa128..d77bde0 100644
+--- a/data/keymaps/i386/colemak/mod-dh-ansi-us-fatz-wide.map
++++ b/data/keymaps/i386/colemak/mod-dh-ansi-us-fatz-wide.map
+@@ -65,8 +65,8 @@ keycode  53  =  period        greater      asciitilde       asciitilde
+ keycode  56  =  Shift
+ keycode  57  =  space         space        space            nobreakspace   nul
+ 
+-! Remove this line if you want caps lock unmodified
+-keycode  58 =    BackSpace     BackSpace        BackSpace         BackSpace
++! Uncomment to set CapsLock key to Backspace
++! keycode  58 =    BackSpace     BackSpace        BackSpace         BackSpace
+ 
+ keycode   1 = Escape
+ keycode  14 = Delete
+diff --git a/data/keymaps/i386/colemak/mod-dh-ansi-us-fatz.map b/data/keymaps/i386/colemak/mod-dh-ansi-us-fatz.map
+index 5b42d0c..fe60a64 100644
+--- a/data/keymaps/i386/colemak/mod-dh-ansi-us-fatz.map
++++ b/data/keymaps/i386/colemak/mod-dh-ansi-us-fatz.map
+@@ -65,8 +65,8 @@ keycode  53  =  slash         question     questiondown     asciitilde     Delet
+ keycode  56  =  Shift
+ keycode  57  =  space         space        space            nobreakspace   nul
+ 
+-! Remove this line if you want caps lock unmodified
+-keycode  58 =    BackSpace     BackSpace        BackSpace         BackSpace
++! Uncomment to set CapsLock key to Backspace
++! keycode  58 =    BackSpace     BackSpace        BackSpace         BackSpace
+ 
+ keycode   1 = Escape
+ keycode  14 = Delete
+diff --git a/data/keymaps/i386/colemak/mod-dh-ansi-us-wide.map b/data/keymaps/i386/colemak/mod-dh-ansi-us-wide.map
+index c09692d..34cd97a 100644
+--- a/data/keymaps/i386/colemak/mod-dh-ansi-us-wide.map
++++ b/data/keymaps/i386/colemak/mod-dh-ansi-us-wide.map
+@@ -63,8 +63,8 @@ keycode  53  =  period        greater      asciitilde       asciitilde
+ 
+ keycode  57  =  space         space        space            nobreakspace   nul
+ 
+-! Remove this line if you want caps lock unmodified
+-keycode  58 =    BackSpace     BackSpace        BackSpace         BackSpace
++! Uncomment to set CapsLock key to Backspace
++! keycode  58 =    BackSpace     BackSpace        BackSpace         BackSpace
+ 
+ keycode   1 = Escape
+ keycode  14 = Delete
+diff --git a/data/keymaps/i386/colemak/mod-dh-ansi-us.map b/data/keymaps/i386/colemak/mod-dh-ansi-us.map
+index ee2a8f8..e31440e 100644
+--- a/data/keymaps/i386/colemak/mod-dh-ansi-us.map
++++ b/data/keymaps/i386/colemak/mod-dh-ansi-us.map
+@@ -63,8 +63,8 @@ keycode  53  =  slash         question     questiondown     asciitilde     Delet
+ 
+ keycode  57  =  space         space        space            nobreakspace   nul
+ 
+-! Remove this line if you want caps lock unmodified
+-keycode  58 =    BackSpace     BackSpace        BackSpace         BackSpace
++! Uncomment to set CapsLock key to Backspace
++! keycode  58 =    BackSpace     BackSpace        BackSpace         BackSpace
+ 
+ keycode   1 = Escape
+ keycode  14 = Delete
+diff --git a/data/keymaps/i386/colemak/mod-dh-iso-uk-wide.map b/data/keymaps/i386/colemak/mod-dh-iso-uk-wide.map
+index 6209d84..c3879e6 100644
+--- a/data/keymaps/i386/colemak/mod-dh-iso-uk-wide.map
++++ b/data/keymaps/i386/colemak/mod-dh-iso-uk-wide.map
+@@ -63,8 +63,8 @@ keycode  53  =  period        greater      asciitilde       asciitilde
+ 
+ keycode  57  =  space         space        space            nobreakspace   nul
+ 
+-! Remove this line if you want caps lock unmodified
+-keycode  58 =    BackSpace     BackSpace        BackSpace         BackSpace
++! Uncomment to set CapsLock key to Backspace
++! keycode  58 =    BackSpace     BackSpace        BackSpace         BackSpace
+ 
+ keycode   1 = Escape
+ keycode  14 = Delete
+diff --git a/data/keymaps/i386/colemak/mod-dh-iso-uk.map b/data/keymaps/i386/colemak/mod-dh-iso-uk.map
+index 71779db..314428b 100644
+--- a/data/keymaps/i386/colemak/mod-dh-iso-uk.map
++++ b/data/keymaps/i386/colemak/mod-dh-iso-uk.map
+@@ -63,7 +63,7 @@ keycode  53  =  slash         question     questiondown     asciitilde     Delet
+ 
+ keycode  57  =  space         space        space            nobreakspace   nul
+ 
+-! Remove this line if you want caps lock unmodified
++! Uncomment to set CapsLock key to Backspace
+ keycode  58 =    BackSpace     BackSpace        BackSpace         BackSpace
+ 
+ keycode   1 = Escape
+diff --git a/data/keymaps/i386/colemak/mod-dh-iso-us-wide.map b/data/keymaps/i386/colemak/mod-dh-iso-us-wide.map
+index 998e779..1bf157b 100644
+--- a/data/keymaps/i386/colemak/mod-dh-iso-us-wide.map
++++ b/data/keymaps/i386/colemak/mod-dh-iso-us-wide.map
+@@ -63,8 +63,8 @@ keycode  53  =  period        greater      asciitilde       asciitilde
+ 
+ keycode  57  =  space         space        space            nobreakspace   nul
+ 
+-! Remove this line if you want caps lock unmodified
+-keycode  58 =    BackSpace     BackSpace        BackSpace         BackSpace
++! Uncomment to set CapsLock key to Backspace
++! keycode  58 =    BackSpace     BackSpace        BackSpace         BackSpace
+ 
+ keycode   1 = Escape
+ keycode  14 = Delete
+diff --git a/data/keymaps/i386/colemak/mod-dh-iso-us.map b/data/keymaps/i386/colemak/mod-dh-iso-us.map
+index 0e55dee..353ab63 100644
+--- a/data/keymaps/i386/colemak/mod-dh-iso-us.map
++++ b/data/keymaps/i386/colemak/mod-dh-iso-us.map
+@@ -63,8 +63,8 @@ keycode  53  =  slash         question     questiondown     asciitilde     Delet
+ 
+ keycode  57  =  space         space        space            nobreakspace   nul
+ 
+-! Remove this line if you want caps lock unmodified
+-keycode  58 =    BackSpace     BackSpace        BackSpace         BackSpace
++! Uncomment to set CapsLock key to Backspace
++! keycode  58 =    BackSpace     BackSpace        BackSpace         BackSpace
+ 
+ keycode   1 = Escape
+ keycode  14 = Delete
+diff --git a/data/keymaps/i386/colemak/mod-dh-matrix-us.map b/data/keymaps/i386/colemak/mod-dh-matrix-us.map
+index c80d825..2bd94a5 100644
+--- a/data/keymaps/i386/colemak/mod-dh-matrix-us.map
++++ b/data/keymaps/i386/colemak/mod-dh-matrix-us.map
+@@ -63,8 +63,8 @@ keycode  53  =  slash         question     questiondown     asciitilde     Delet
+ 
+ keycode  57  =  space         space        space            nobreakspace   nul
+ 
+-! Remove this line if you want caps lock unmodified
+-keycode  58 =    BackSpace     BackSpace        BackSpace         BackSpace
++! Uncomment to set CapsLock key to Backspace
++! keycode  58 =    BackSpace     BackSpace        BackSpace         BackSpace
+ 
+ keycode   1 = Escape
+ keycode  14 = Delete
+-- 
+2.45.2
 
