@@ -1,38 +1,38 @@
-Received: from out-188.mta0.migadu.com (out-188.mta0.migadu.com [91.218.175.188])
+Received: from out-182.mta0.migadu.com (out-182.mta0.migadu.com [91.218.175.182])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFA8B188703
-	for <kbd@lists.linux.dev>; Fri, 27 Sep 2024 23:07:47 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=91.218.175.188
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1734FC19
+	for <kbd@lists.linux.dev>; Sat, 28 Sep 2024 01:29:52 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=91.218.175.182
 ARC-Seal:i=1; a=rsa-sha256; d=subspace.kernel.org; s=arc-20240116;
-	t=1727478472; cv=none; b=noot/IGmSbb0vglFLyoWmrQWsZvEHZmyFVLM12DG5xsNK9YlGSRuYZmO+rlNNGYnw7O4cmk//BpoOFXBFqCu2bpyx95o1yv06ZlYFs81SIz41y/ccN+VyIeF42NUCVM7m/pev1c+GIJVfXmUGNjxnZJTg3YGXbRhcH3xtxMYuzA=
+	t=1727486997; cv=none; b=FHukKdCkxvQUw+h2kZtAsy3yjFOom8+sCRF/OwQ8S1fnWWzUl0IdPU3aD49+6crUZ0L+MDwHynGLnH3XtXK21B8V8SyzPT4UDfBRMmpwXOr/7IeSJO34X7FcLFG0TC0VdZAlpx/peini5MAMJtZUk7apvHHmhPI43i6Rvd9Kyg4=
 ARC-Message-Signature:i=1; a=rsa-sha256; d=subspace.kernel.org;
-	s=arc-20240116; t=1727478472; c=relaxed/simple;
-	bh=apnrmAvqR8Q4wG5aHdSpwK1ZbEKPmFiKaVO0EJTRLig=;
-	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version; b=Nsw96lyKup7hMc19whawVPWAVO69YMXPWw417vUEBiov3xs7bVcawwdMNKBtYu5/h8dV3lZL3F9+nePeDCOP8ouj/BV0hFR8Lt+cRJikn+FjqyRJPm7Ze2BVKaEl9nzU1BgyVgCV/sGzZ4iUPp90e8MZjA5Y5PiX4D7SthyADE8=
-ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=candrew.net; spf=pass smtp.mailfrom=candrew.net; dkim=pass (2048-bit key) header.d=candrew.net header.i=@candrew.net header.b=AtV5ZxjM; arc=none smtp.client-ip=91.218.175.188
+	s=arc-20240116; t=1727486997; c=relaxed/simple;
+	bh=W8xR5iG89NPzmFCLP5t9wWi9GTIXOOqgvDEENeGSeJ0=;
+	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version; b=ixihK7XN72v4wK6Rsbm8oNVlEwqN91XCk0exIIg5maVd7t3Bc+YnKm4u+UJN19mVtyrRFImc3w3hmpCJS/NvmAXfYv86sfgw0e6q0y0zsn3YWCEgbY1/6n+ikmTdGul/DMBu9XHxfFdtxjl92CjIkX2PPNq+5IMvyeg8b1xikjY=
+ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=candrew.net; spf=pass smtp.mailfrom=candrew.net; dkim=pass (2048-bit key) header.d=candrew.net header.i=@candrew.net header.b=Z3YJF0nT; arc=none smtp.client-ip=91.218.175.182
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=candrew.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=candrew.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=candrew.net header.i=@candrew.net header.b="AtV5ZxjM"
+	dkim=pass (2048-bit key) header.d=candrew.net header.i=@candrew.net header.b="Z3YJF0nT"
 X-Report-Abuse: Please report any abuse attempt to abuse@migadu.com and include these headers.
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=candrew.net; s=key1;
-	t=1727478464;
+	t=1727486989;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding;
-	bh=9kpLxs3TChbRFdf4k3NxOEA0QEmaoGVcLCzlqnLMguU=;
-	b=AtV5ZxjM7x/D16hvX+7nF9mv1EqvwCt6pPl9GGUJjkLEmvU0vTKP0t7RWuP+TU++XnfifG
-	MZM4TtMn2030IsK5sqj6NAfBvOFA3IYLcV5fLeLT6V6DNVbVDaEhs13VUcLoSAlZw8nBTa
-	333662wcRQjxIyVyHHO96/xcUTGHQ7roZUo2629r2N5BunpRSnh147dzKRAJEymGfKWz5s
-	LM2uFkCQ0LouVKEoWv3yI19RaJV+k+xq9yO0nk92lo8FRGz7PPNg85IhsnuePXBS67lYcI
-	0H0Uy4AadyEOHY+VArt2Ka/F/3EAYIaYgkl2u7pjRV4zxepDHN8CqFao1PdXOA==
+	bh=ObcfJ/wnALfn9Kx0FU/p5ahx85C4y6xxJNRQEQ1UNGU=;
+	b=Z3YJF0nTngVKsU9w51fFLntDQ3PxMFPlD/0gq/+Xj6DO1EIcZN5oaTGXdTVTqmEPSIAXKI
+	d4YoKje6z+KIW4cgYS7xzqedSCJLTy/0tudXSwbN3McoG5buS8dOK6v3S6gGyH5uiitmOk
+	TOa+vnOApLi9TZx78tCUutCMaqfQKx2fun6fG0u7eN3keZY0zvrAfrIozzQpRHK4yHgc7G
+	JSCfL35y4oSYPvnIlMfvSWkxdZVqVpNca1eTLUDUMN8BDZSEOhS+RfM983UpW+yJNZPLmg
+	oAEJi6K4mcSAddY8Ukdr94VY52H36H0xdk4oH5XjjDamtOIyAofzfP/Q2igjJg==
 From: Callum Andrew <contact@candrew.net>
 To: kbd@lists.linux.dev
 Cc: Callum Andrew <contact@candrew.net>
-Subject: [PATCH] Update Colemak-DH keymaps with upstream changes
-Date: Sat, 28 Sep 2024 09:06:42 +1000
-Message-ID: <20240927230712.8364-1-contact@candrew.net>
+Subject: [PATCH v2] Update Colemak-DH keymaps with upstream changes
+Date: Sat, 28 Sep 2024 11:29:34 +1000
+Message-ID: <20240928012936.22351-1-contact@candrew.net>
 Precedence: bulk
 X-Mailing-List: kbd@lists.linux.dev
 List-Id: <kbd.lists.linux.dev>
@@ -45,6 +45,8 @@ X-Migadu-Flow: FLOW_OUT
 - Make Wide Mod mappings consistent with specification
 - Rename from mod-dh (the name of the project) to colemak-dh (the name
   of the layout)
+
+Signed-off-by: Callum Andrew <contact@candrew.net>
 ---
  ...-dh-ansi-us-awing.map => colemak-dh-ansi-us-awing.map} | 0
  ...-us-fatz-wide.map => colemak-dh-ansi-us-fatz-wide.map} | 4 ++--
