@@ -1,96 +1,73 @@
-Received: from smtp.kernel.org (aws-us-west-2-korg-mail-1.web.codeaurora.org [10.30.226.201])
+Received: from out-176.mta1.migadu.com (out-176.mta1.migadu.com [95.215.58.176])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F1F714A96
-	for <kbd@lists.linux.dev>; Sat, 28 Sep 2024 08:48:07 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=10.30.226.201
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 464AC14F119
+	for <kbd@lists.linux.dev>; Sat, 28 Sep 2024 09:47:11 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=95.215.58.176
 ARC-Seal:i=1; a=rsa-sha256; d=subspace.kernel.org; s=arc-20240116;
-	t=1727513288; cv=none; b=Oz/6ISY4NraK+SvRg1YvSKD13IfpRymjYvhXOHQxFrAZH8c5zR18NRBJZCsSdlmTWU4AO6+BeLiQWhvdx6XQj05o0WOkOzODwo1e1YuQOtGZAxZg1g3bFk91ZFhzudF3oAhsQKCIQaY51yqYAwRJ5sewUOwoZshCYZfR/PL5LWw=
+	t=1727516836; cv=none; b=Ofx6ZjdXIdj17zIhXx0tt5ePsA+XvebCp9uKCFisiSN3xTfhPXvLV6b0qnxXB9Px5AAzAUNIVdCeffRkDo9nwUW2rjotf8swHuFyhnvAYBkouB5g+O/55LjGEBYEX7DLqxDW51065VUvPOzBfOPm89bXf4bTZyPIvdO2eyd9MiA=
 ARC-Message-Signature:i=1; a=rsa-sha256; d=subspace.kernel.org;
-	s=arc-20240116; t=1727513288; c=relaxed/simple;
-	bh=sXIgUiZDy0ZFxDCXCC/FGl5QKkhSTEbaILTWcCx4PvY=;
-	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To; b=Z2NF40teGv2et3Kore5zpCg6fdsX0P+fjrS3hT2LT8FEKSUmJerna0mFvWkZLfzL8Cn/0R4TfONymFOn+4+MB2L1Mp5aW0uoLy14ymgQK8knWn6Qs3S0pcnl+Hy5TNKjSojMnOcFz49SEpvRNBCXLiI2uiw2lxwlGqtglR26mc0=
-ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.b=EV6Dhop7; arc=none smtp.client-ip=10.30.226.201
+	s=arc-20240116; t=1727516836; c=relaxed/simple;
+	bh=+tb6V0BwGAYfqkIif21VgVU2HVmu4YjoStU0Se8Djr0=;
+	h=Mime-Version:Content-Type:Date:Message-Id:Cc:Subject:From:To:
+	 References:In-Reply-To; b=bfnL8WgTuHFLXmyGUm51oQxAKMpzQjRcR0vtb08iAoa1rLLUp4wNXq3vpSUW9C5sPfMCX3vRwULkCM0vScRqD1m5ysdydIsTP9sYRTlwN4L8T5AhCpRc/aM3HMxyaM5T2ET+8AnECtdGocwGOiEX8sUdejE6BXWpOf6CIiqrpHI=
+ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=candrew.net; spf=pass smtp.mailfrom=candrew.net; dkim=pass (2048-bit key) header.d=candrew.net header.i=@candrew.net header.b=eS/chNE9; arc=none smtp.client-ip=95.215.58.176
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=candrew.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=candrew.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.b="EV6Dhop7"
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2566AC4CEC3;
-	Sat, 28 Sep 2024 08:48:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=kernel.org;
-	s=k20201202; t=1727513287;
-	bh=sXIgUiZDy0ZFxDCXCC/FGl5QKkhSTEbaILTWcCx4PvY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=EV6Dhop7TMzaTv0DDArg6ss5fzSlX3qDUmWkAsCaAMtihBZHO6geqnihxVE1vo3xw
-	 YSw7G3XitCkbdwgRaxUADAwgWtOHXUEWYSyVbvtgs5LAeNIzuPK8e8Q1/45Z2e7SaN
-	 U2Saa/Jzus4M8iursJUijGEqBfRmL0VDWy35IZ1xUGecGmUjHXNyupsPEYBXMyc9JJ
-	 A3Eo9PqBRqIYaULO+ktAIwQVgbpUzG8OUrIDQoLGv6d/M1sOCgRNytqgLDRwLZAWyt
-	 YR0x5u40IFy1kexO1pESmP5ptPwP8ZxrbP+7vLgQjm6MBdKrBZo36foTqTSInBFK4E
-	 Q61R6RljQQ/ew==
-Date: Sat, 28 Sep 2024 10:48:03 +0200
-From: Alexey Gladkov <legion@kernel.org>
-To: Callum Andrew <contact@candrew.net>
-Cc: kbd@lists.linux.dev
-Subject: Re: [PATCH v2] Update Colemak-DH keymaps with upstream changes
-Message-ID: <ZvfCwyirwkfoQ4Nq@example.org>
-References: <20240928012936.22351-1-contact@candrew.net>
+	dkim=pass (2048-bit key) header.d=candrew.net header.i=@candrew.net header.b="eS/chNE9"
 Precedence: bulk
 X-Mailing-List: kbd@lists.linux.dev
 List-Id: <kbd.lists.linux.dev>
 List-Subscribe: <mailto:kbd+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:kbd+unsubscribe@lists.linux.dev>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20240928012936.22351-1-contact@candrew.net>
+Mime-Version: 1.0
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=candrew.net; s=key1;
+	t=1727516830;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=fH8sDJzADBBwjBWsqVy/KyRVk52IHW7Dxn3lKw4JIQs=;
+	b=eS/chNE9BjPkqTKJKHF0rNkIGderd+1YRWws9ugwq4F78SywRu/Zs1hIleAhinWPfB4u5W
+	JHIYWEECvB6q+12efohhVUzxKtwjmejmdYKdMcL7KvL9QZFZP7MWCpL9IL6mNngo+feUVd
+	bfhbrJV9+QC/CC+g/5BkKIgRw/9a6XYNYLNqQcTFD+3n8+WcyKTiPhTnqP7jReLgURFKFf
+	xXKF+HUSYKi0mL9yucw+QV1Y43DjA2QTbJL047+FnNUn2pYaQjoy8cpo9kNBqgtHNkT9tW
+	BTZ/DIp/oZ2KUv2s/gcm7EJgUke0RNwsmuXSBiC7+MdaI7TZ+6X2V1MNt573DA==
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Sat, 28 Sep 2024 19:47:00 +1000
+Message-Id: <D4HTLRD8WE0J.3F4NL63SH1IM1@candrew.net>
+Cc: <kbd@lists.linux.dev>
+Subject: Re: [PATCH v2] Update Colemak-DH keymaps with upstream changes
+X-Report-Abuse: Please report any abuse attempt to abuse@migadu.com and include these headers.
+From: "Callum Andrew" <contact@candrew.net>
+To: "Alexey Gladkov" <legion@kernel.org>
+References: <20240928012936.22351-1-contact@candrew.net>
+ <ZvfCwyirwkfoQ4Nq@example.org>
+In-Reply-To: <ZvfCwyirwkfoQ4Nq@example.org>
+X-Migadu-Flow: FLOW_OUT
 
-On Sat, Sep 28, 2024 at 11:29:34AM +1000, Callum Andrew wrote:
-> - Make Wide Mod mappings consistent with specification
+On Sat Sep 28, 2024 at 6:48 PM AEST, Alexey Gladkov wrote:
+> Don't mix file modifications and file renaming.
 
-Don't mix file modifications and file renaming.
+Sorry about that, I'll submit a revised patch with just the keymap changes.
 
-> - Rename from mod-dh (the name of the project) to colemak-dh (the name
->   of the layout)
+> This renaming looks useless to me. The "colemak" is already present in
+> the path. You can always do that:
+>
+>   loadkeys colemak/mod-dh-ansi-us
+>
+> in the same way as
+>
+>   loadkeys qwerty/cz
+>
+> This is how keymaps search has been working for a very long time.
+> Duplicating the architecture, keymaps family, and everything else (in mos=
+t
+> cases) but the language is bad practice.
 
-This renaming looks useless to me. The "colemak" is already present in
-the path. You can always do that:
+Yeah, that does make more sense.
 
-  loadkeys colemak/mod-dh-ansi-us
-
-in the same way as
-
-  loadkeys qwerty/cz
-
-This is how keymaps search has been working for a very long time.
-Duplicating the architecture, keymaps family, and everything else (in most
-cases) but the language is bad practice.
-
-I can understand why the author of colemak keymaps named them that in his
-standalone project. But in kbd such naming does not seem correct to me.
-
-> Signed-off-by: Callum Andrew <contact@candrew.net>
-> ---
->  ...-dh-ansi-us-awing.map => colemak-dh-ansi-us-awing.map} | 0
->  ...-us-fatz-wide.map => colemak-dh-ansi-us-fatz-wide.map} | 4 ++--
->  ...od-dh-ansi-us-fatz.map => colemak-dh-ansi-us-fatz.map} | 0
->  ...od-dh-ansi-us-wide.map => colemak-dh-ansi-us-wide.map} | 4 ++--
->  .../{mod-dh-ansi-us.map => colemak-dh-ansi-us.map}        | 0
->  ...{mod-dh-iso-uk-wide.map => colemak-dh-iso-uk-wide.map} | 8 ++++----
->  .../colemak/{mod-dh-iso-uk.map => colemak-dh-iso-uk.map}  | 0
->  ...{mod-dh-iso-us-wide.map => colemak-dh-iso-us-wide.map} | 8 ++++----
->  .../colemak/{mod-dh-iso-us.map => colemak-dh-iso-us.map}  | 0
->  .../{mod-dh-matrix-us.map => colemak-dh-matrix-us.map}    | 0
->  10 files changed, 12 insertions(+), 12 deletions(-)
->  rename data/keymaps/i386/colemak/{mod-dh-ansi-us-awing.map => colemak-dh-ansi-us-awing.map} (100%)
->  rename data/keymaps/i386/colemak/{mod-dh-ansi-us-fatz-wide.map => colemak-dh-ansi-us-fatz-wide.map} (97%)
->  rename data/keymaps/i386/colemak/{mod-dh-ansi-us-fatz.map => colemak-dh-ansi-us-fatz.map} (100%)
->  rename data/keymaps/i386/colemak/{mod-dh-ansi-us-wide.map => colemak-dh-ansi-us-wide.map} (97%)
->  rename data/keymaps/i386/colemak/{mod-dh-ansi-us.map => colemak-dh-ansi-us.map} (100%)
->  rename data/keymaps/i386/colemak/{mod-dh-iso-uk-wide.map => colemak-dh-iso-uk-wide.map} (94%)
->  rename data/keymaps/i386/colemak/{mod-dh-iso-uk.map => colemak-dh-iso-uk.map} (100%)
->  rename data/keymaps/i386/colemak/{mod-dh-iso-us-wide.map => colemak-dh-iso-us-wide.map} (94%)
->  rename data/keymaps/i386/colemak/{mod-dh-iso-us.map => colemak-dh-iso-us.map} (100%)
->  rename data/keymaps/i386/colemak/{mod-dh-matrix-us.map => colemak-dh-matrix-us.map} (100%)
-
--- 
-Rgrds, legion
-
+Regards,
+Callum :)
