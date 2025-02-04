@@ -1,108 +1,100 @@
-Received: from mout-p-101.mailbox.org (mout-p-101.mailbox.org [80.241.56.151])
+Received: from smtp.kernel.org (aws-us-west-2-korg-mail-1.web.codeaurora.org [10.30.226.201])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD92425A65C
-	for <kbd@lists.linux.dev>; Mon,  3 Feb 2025 17:51:49 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=80.241.56.151
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8468820FABF
+	for <kbd@lists.linux.dev>; Tue,  4 Feb 2025 13:13:37 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=10.30.226.201
 ARC-Seal:i=1; a=rsa-sha256; d=subspace.kernel.org; s=arc-20240116;
-	t=1738605113; cv=none; b=upGb43n6bL3MNZCKIf8Vv5NbHakVOAHbNkRmIfwa7L5Q4uWqDltrJ3FDOCYBSRAQWL5qvIcvn3LIFzmS9HmB1GgQq/PB9PZaVhecPOs8mUenYs4jqKdcveNjXAACtn4EAfMUkSPXl8cuQfLhCsidsobMcUsIq4RparNsEdy/g8c=
+	t=1738674817; cv=none; b=gYrjmY4e7BIZIgeDQMNadF5DXcJYVVLEAjotaJtAoIRtLu+rwc7C/HD3qzXCt0GYazMIGoz7dUL5swKstao4ZaK4FLRX64Pc5t41A4xs2ZrQGK+fZYQeeyCbDwabqW1kc0Us21UeippoMYGSKVml5U7OWzRHsBp64+8xUABpEZ8=
 ARC-Message-Signature:i=1; a=rsa-sha256; d=subspace.kernel.org;
-	s=arc-20240116; t=1738605113; c=relaxed/simple;
-	bh=Kky6te6MFCYjo6Q4DAdALgczMDCZLEAXRU0CzbuIhH0=;
-	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version; b=GuyJeIOGJPGxw+2SRhc8gA2Q5uPipZlzcAOMPJYUZw6OnSTxIsRNv/GZZXlc8CkHp8PS1eP/rhy3t9ikW75AXhrYh/s9Mva3jqZwL9mjPgkF7/vASmElaCb8knO+gX/yISid7JESWXpOp2RHVM8pWciNCUJ56tgUc+JYZZbo7VQ=
-ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org; spf=pass smtp.mailfrom=mailbox.org; dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.b=XQ9deCI4; dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.b=vLVMvGY4; arc=none smtp.client-ip=80.241.56.151
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
+	s=arc-20240116; t=1738674817; c=relaxed/simple;
+	bh=hvvJpb5Y9NI4FW8wTF8eRVKPQKHGSiOz/7dhkmadFAg=;
+	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To; b=J4vaAGM2xR7x6cG+BQ0ow7W217vzCtfCq1NxdJUNzJCwPWxkxrii7ZX6oPxxqYU1V6xHv4CVm4FXZ63ttNp1o2hsgIjp7Xn/c9X//lU2j35reTq7c4wnSaU1ywZ+RSnCvCjBF15w7ZEs5EE3MEuPEjVEFBmRr460G4I1Xx7zWjI=
+ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.b=LnJwgb4c; arc=none smtp.client-ip=10.30.226.201
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.b="XQ9deCI4";
-	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.b="vLVMvGY4"
-Received: from smtp202.mailbox.org (smtp202.mailbox.org [10.196.197.202])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4YmvFV2kjFz9sq4
-	for <kbd@lists.linux.dev>; Mon,  3 Feb 2025 18:51:42 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1738605102;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=bFHETExw4GR8CbEZKDp8kV3lJXYoYg4oWGTPUmH3yyc=;
-	b=XQ9deCI4fx8OS4zN1xxwQoXTSJ3bTSygPfaMwvxvn+QJ8VXM1kBOXu7idLo73C01mznW6F
-	6+YrdSiijJc9A2wPgxW5byvvOcXtrnbQyWKWTNsrSEEOF+zX25oypV6efQ80X3bB8IxZqG
-	ri1imTaDTuZKm71AbfJQi2b/ZMhCcqWpPftG5I5PK7vFezL4ErKDUM4BU7ubEMdAj1UeDg
-	KKrAsugS0zefg3FPojQeDXJ9R47mWGuYjw0xKFLeg+G7GQZ4zyOzNOBO70zbcW4S2paWny
-	NhOfiN9bjkMhNNFRFJRJ/7Lq2KLa097dZt3shsu7DklacSkQ9ws1HU6jvlnTzg==
-From: shrik3@mailbox.org
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1738605099;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=bFHETExw4GR8CbEZKDp8kV3lJXYoYg4oWGTPUmH3yyc=;
-	b=vLVMvGY47l3W4QmA+2rzVayqQ4EEsFK2NKXV/MtyOmJQnCx+uYqGsYr6xyXPxGUDx5GT3u
-	Oa2O7N00fbIYPWjRLb1IjvuAvZij2lM1xsyYUbnbR+Z+1QaBReSufV/4qrCCDWMQnAIp0/
-	MPO0X9UWC+8mM7G/WGg1h+HttPxX5aDbN/h7sfgiAd3zYmXl7GiuATbFDC6RHLTGUxc8Yk
-	n+h5bjjQjS7nU2GT2QdMLkFRnKy7n1AkG5bwXzFUsWcQq1ryI4sBOWzbqcIFEiQ8p6hzAJ
-	X8Z4Cj8/YPumjKtRKN5SV43oaGlCgMBRaPdTwCNkluQapdLaBQcpk/DzjyKxAA==
-To: kbd@lists.linux.dev
-Cc: Tianhao Wang <shrik3@mailbox.org>
-Subject: [PATCH] kbd_mode: support Disabled mode (K_OFF)
-Date: Mon,  3 Feb 2025 18:47:31 +0100
-Message-ID: <20250203175118.30479-1-shrik3@mailbox.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.b="LnJwgb4c"
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 39D9BC4CEDF;
+	Tue,  4 Feb 2025 13:13:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=kernel.org;
+	s=k20201202; t=1738674816;
+	bh=hvvJpb5Y9NI4FW8wTF8eRVKPQKHGSiOz/7dhkmadFAg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=LnJwgb4cZHeMHeoxjcNaD9OsR5h99LLDp7+rCI7Y/AfClnOGkJVayeml/PWf/nw/t
+	 slbsY8p06M03FP0Zsm80WCcKex7ycWFD9T8p4GxCHs/T1bacasjXsezOToCIgOdUEi
+	 HtXQrlvxptY/WafD8EjdtSshgGTdxGBbdHo4q3v+J7jVqcMPydj/x17h4E0cvxjcje
+	 miylaW3I8QnY+qRqGWdJLfb3EDeUMhJJde4hSaL0EOJKgEM3qYBN5i09pJvHcg//EA
+	 GrnlVKu7cTWR1v2+CfmywAzG0ayOhmuAw3t+zb73vVy2RMELtrnrOXaSB6RHpHYz7l
+	 GPI5VFRxz5K+Q==
+Date: Tue, 4 Feb 2025 14:13:28 +0100
+From: Alexey Gladkov <legion@kernel.org>
+To: shrik3@mailbox.org
+Cc: kbd@lists.linux.dev
+Subject: Re: [PATCH] kbd_mode: support Disabled mode (K_OFF)
+Message-ID: <Z6ISeGjJiDgQUEE3@example.org>
+References: <20250203175118.30479-1-shrik3@mailbox.org>
 Precedence: bulk
 X-Mailing-List: kbd@lists.linux.dev
 List-Id: <kbd.lists.linux.dev>
 List-Subscribe: <mailto:kbd+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:kbd+unsubscribe@lists.linux.dev>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-MBO-RS-ID: e2c2f407b4094d098f2
-X-MBO-RS-META: y3rbp9bg4ggioenn6kns5ggansupubfn
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20250203175118.30479-1-shrik3@mailbox.org>
 
-From: Tianhao Wang <shrik3@mailbox.org>
+On Mon, Feb 03, 2025 at 06:47:31PM +0100, shrik3@mailbox.org wrote:
+> From: Tianhao Wang <shrik3@mailbox.org>
+> 
+> Since linux 2.6.39 KDGKBMODE could have K_OFF (0x04), the Disabled mode.
+> This may be set by e.g. Xorg that doesn't read /dev/tty
+> 
+> Reference: https://lore.kernel.org/all/AANLkTikZe1EuvNQHceNUdKFpmmeAbQG8H+34AG9fw43u@mail.gmail.com/
+> 
+> Signed-off-by: Tianhao Wang <shrik3@mailbox.org>
 
-Since linux 2.6.39 KDGKBMODE could have K_OFF (0x04), the Disabled mode.
-This may be set by e.g. Xorg that doesn't read /dev/tty
+Applied. Thanks.
 
-Reference: https://lore.kernel.org/all/AANLkTikZe1EuvNQHceNUdKFpmmeAbQG8H+34AG9fw43u@mail.gmail.com/
+> ---
+>  src/kbd_mode.c | 10 ++++++++++
+>  1 file changed, 10 insertions(+)
+> 
+> diff --git a/src/kbd_mode.c b/src/kbd_mode.c
+> index 9a4aff3..f37c321 100644
+> --- a/src/kbd_mode.c
+> +++ b/src/kbd_mode.c
+> @@ -16,9 +16,14 @@
+>  #include <sysexits.h>
+>  #include <sys/ioctl.h>
+>  #include <linux/kd.h>
+> +#include <linux/version.h>
+>  
+>  #include "libcommon.h"
+>  
+> +#if LINUX_VERSION_CODE >= KERNEL_VERSION(2, 6, 39)
+> +#define HAS_K_OFF
+> +#endif
+> +
+>  static void KBD_ATTR_NORETURN
+>  usage(int rc, const struct kbd_help *options)
+>  {
+> @@ -48,6 +53,11 @@ fprint_mode(FILE *stream, int  mode)
+>  		case K_UNICODE:
+>  			fprintf(stream, _("The keyboard is in Unicode (UTF-8) mode"));
+>  			break;
+> +#ifdef HAS_K_OFF
+> +		case K_OFF:
+> +			fprintf(stream, _("The keyboard is in Disabled mode, perhaps you are using a graphical environment?"));
+> +			break;
+> +#endif
+>  		default:
+>  			fprintf(stream, _("The keyboard is in some unknown mode"));
+>  	}
+> -- 
+> 2.48.1
+> 
+> 
 
-Signed-off-by: Tianhao Wang <shrik3@mailbox.org>
----
- src/kbd_mode.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
-
-diff --git a/src/kbd_mode.c b/src/kbd_mode.c
-index 9a4aff3..f37c321 100644
---- a/src/kbd_mode.c
-+++ b/src/kbd_mode.c
-@@ -16,9 +16,14 @@
- #include <sysexits.h>
- #include <sys/ioctl.h>
- #include <linux/kd.h>
-+#include <linux/version.h>
- 
- #include "libcommon.h"
- 
-+#if LINUX_VERSION_CODE >= KERNEL_VERSION(2, 6, 39)
-+#define HAS_K_OFF
-+#endif
-+
- static void KBD_ATTR_NORETURN
- usage(int rc, const struct kbd_help *options)
- {
-@@ -48,6 +53,11 @@ fprint_mode(FILE *stream, int  mode)
- 		case K_UNICODE:
- 			fprintf(stream, _("The keyboard is in Unicode (UTF-8) mode"));
- 			break;
-+#ifdef HAS_K_OFF
-+		case K_OFF:
-+			fprintf(stream, _("The keyboard is in Disabled mode, perhaps you are using a graphical environment?"));
-+			break;
-+#endif
- 		default:
- 			fprintf(stream, _("The keyboard is in some unknown mode"));
- 	}
 -- 
-2.48.1
+Rgrds, legion
 
