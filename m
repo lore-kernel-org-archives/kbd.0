@@ -1,69 +1,69 @@
-Received: from mail-lj1-f175.google.com (mail-lj1-f175.google.com [209.85.208.175])
+Received: from mail-lf1-f44.google.com (mail-lf1-f44.google.com [209.85.167.44])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C7CD405F7
-	for <kbd@lists.linux.dev>; Sat, 14 Feb 2026 17:28:29 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=209.85.208.175
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E94C6405F7
+	for <kbd@lists.linux.dev>; Sat, 14 Feb 2026 17:28:31 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=209.85.167.44
 ARC-Seal:i=1; a=rsa-sha256; d=subspace.kernel.org; s=arc-20240116;
-	t=1771090110; cv=none; b=pw5XSkrEQLSJ4czncWzxa2Xg1npGjinBgg4tS5XdL5PHHabamjhwVyq12Ys05Nkcyej1XEcQq04UJbDUKoHu81udZ7CPpcj3qTgzL5owd3hN5k7XweCOD/E2ULsK+RxDmZ/iVg8Yd6uJEalR+Q8s27nBzVSF5zzDwIB+RhzS99Q=
+	t=1771090113; cv=none; b=U9CzB5MTh/k+qyFDAlz2ZaNSYVVT9+l62vsw5a/GTG0daNX2Pgsy1s0XfMFmX6Qxk2DdVRSPNnOObVCety1puszWmSMTsw2Twc3J+x5Yfjucb48ujxQgsMtyGiFuqGuYgpHeo5Ro5OAKaQt1vPQEyzhJb1yee9//FFgMl9MqTm0=
 ARC-Message-Signature:i=1; a=rsa-sha256; d=subspace.kernel.org;
-	s=arc-20240116; t=1771090110; c=relaxed/simple;
-	bh=xk3IGBmQmrvemWNi+OhUE6oqMxOs5a9S9MseNxBl6Kc=;
+	s=arc-20240116; t=1771090113; c=relaxed/simple;
+	bh=s2HY3lbYz5+IdBewoj/F3qBE1GfNkW0ly+rGh86ACnk=;
 	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version; b=qcN9jqGgfiMKAxkGWdW3jT5Goxdt0UV8hbCTcpAeH0vIRuiKFiuRgruFlq5Pv8AdO/IP5GwmkNnDmGDW9hhDquMbP2XV2+TkK39mdCC8iNMXmLewKnssE365JjY6dZdHk0uxNjG9XT+mOuy7aos3YNuFcUq/oTLVNTuLTiLy58o=
-ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com; spf=pass smtp.mailfrom=gmail.com; dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.b=cPKEu24W; arc=none smtp.client-ip=209.85.208.175
+	 MIME-Version; b=NFO9Ij3rxcyH6kCMY+KQyHCdo8d02TW1Y3LorlDZcTUPxkBZvfjG8K7qQ2dgO2OuUsI3mmFH4r5xHr9/pBNs2O5ZiuAQvqUTZteHEpGRglWwxMKLM0v8Vm/0KczFkhUArYLOnP43gEl8GsUlGg2zJ+MCfc0N73evUm7h5PlSzqA=
+ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com; spf=pass smtp.mailfrom=gmail.com; dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.b=MbXsywXp; arc=none smtp.client-ip=209.85.167.44
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.b="cPKEu24W"
-Received: by mail-lj1-f175.google.com with SMTP id 38308e7fff4ca-38708180241so14035781fa.1
-        for <kbd@lists.linux.dev>; Sat, 14 Feb 2026 09:28:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.b="MbXsywXp"
+Received: by mail-lf1-f44.google.com with SMTP id 2adb3069b0e04-59e65b8e268so1770085e87.2
+        for <kbd@lists.linux.dev>; Sat, 14 Feb 2026 09:28:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20230601; t=1771090107; x=1771694907; darn=lists.linux.dev;
+        d=gmail.com; s=20230601; t=1771090110; x=1771694910; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to;
-        bh=rNv1NOiy9svfZ8rP5P3NQu+jAF3HQv+2AE9LEi3b+t4=;
-        b=cPKEu24WUhEqnm3o1f6NW1yi6xE5Rt+fK7IFI4tGPxAX0hbNEhS+x5YVKfTgb0y9ty
-         ap+J8XJlrWEpwvDjOjBJI0WgnPA8HcN7GISug8ah2KdcnpgcvBJ/Nhld1Sa1cE34UUEB
-         m7m3YJGR7hsvlE2BXPDfbw88m98BIzF/dycIffGM/6hwozWU4bhljIqMhnyHxa9wtOck
-         D7/SO/2W8WRYFdjBiztwVsX3+S62I6jKZOIpLulA9VmWHZwAaSGGGHVw0ma1z2jXsNQk
-         cxDvE4EP9xen7FRbefI+wkCJJPIhQRzqH9rzD1W9ViPbY307Wk8vPbs+cDFf/5Fg89KG
-         ZX/Q==
+        bh=DO3IX/HWRdtPtRAhZdvSW0AKlu3Af+sm5O8Dg4Mw8Q4=;
+        b=MbXsywXpwkVcTRW1xTrXzYdoDTH/a/3Nqp8jvyyAkNzr4sTOIzoY0HG+MjPZNBh4KM
+         by6NZ5qzI4X0iiUUcvGIeYmPetJsEc1Ezbg6P/KEq5HVBQ9zZHQdtDY2iNfuLyCfDevV
+         mjpGcpn/NW6sDJDIopfH3DdBU3VFNmxcLGIsM5/Cz7RcHMwXP7ql0axQ4pBhjBLOW4BJ
+         e/o8cOeyxq8jyxJi8rmPp6wKpQ5YE9fg64v+TTUXmfvCFystODE/J/HIR8R0Lm1CTKlD
+         5OaMLJ0ZmV01R9Wv4OEvuN0HtIHmTxszioP6Iz+oQ9G2OMsWQGZJ/bGqh0zZKRP97vyt
+         r1ag==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20230601; t=1771090107; x=1771694907;
+        d=1e100.net; s=20230601; t=1771090110; x=1771694910;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to;
-        bh=rNv1NOiy9svfZ8rP5P3NQu+jAF3HQv+2AE9LEi3b+t4=;
-        b=WvoU9hvDPcRq5L61nqj/nCMcNmqfi1wgPy44cpNFPRty+s9QhHHVcBM3mTtAKxaosn
-         c4naNiSIoxuoYGoTRoO5g48F8z/m2LujoIU4mqWzkANynvMdMaom+QsBADCUETv0s5PO
-         5gGI5ctYrr61u0fUNgaZ6K2bDsksriCwGBlE9o8Krprao1lmfdrsLqOAxgPc/PYfvXao
-         sLIv700oMEtCfG8wUsdyMtm8ZtvLgcvtrF6Kzwap7Ps1+zEjPMPjzVny39tuN3nf32lG
-         Gn95xYpSHOfNkXdkro42tpGPyRlnwruRDOZIJKuLHalUa9MDMK6vgBa1FO8bZkSZAlp6
-         LI+w==
-X-Gm-Message-State: AOJu0YyUeebwnbNcDJf2Y0f2/RuspaSARUToTJxMWFRtm/x/fUyZxNsW
-	Q1g7hfGl5XLZSCtZK7nyrZoFC7rufEjSNaTbKZSc9Js0PJyhHELC9skFWyzV+dQR
-X-Gm-Gg: AZuq6aK9VDvriM8dRvUjiMnzzZUmbCSdbixIa+fgf1VhpWTehLz948rw4YCrrBec7my
-	pbap8OuFJOSc1aGbh9RvjOpmg2QWj4dvUivjwZkq+i+5SZS02kLrw7izgT7xft2J87LRezFyW5p
-	51xVyJV6b1v+GmfTEfmkogTwmZwx/amqztvu/OsPgH1XuEX1R58q+OCIMk55TVixohR+1PX4c1P
-	kYiMziv5NeyqZMIzg+GpTpLzcE1DDtB+hC5UrwkB/DMJZwyUzbc9Mx1EtmG6J/AlVRamjafI2lK
-	n0FkdfMotKdJaVckpdECijUB1Vw1jKK2W+jPx9UZhUCf/JxhL4aBNBpNy8RAaaqo7VazzX4uivn
-	iHyr29mGacfGL1J/0QPkZRZM3h1PMKgSkdalJ2TnOoy1T2ggq81pgCl7E7lVM4jbDK79oQq5vrL
-	039TvaA/vbnZ7CtYXGcLTLdHnFwq13YOB7UZbArD4f2dwQ2KEVGFqy7A==
-X-Received: by 2002:a05:6512:24c1:b0:59f:6c3b:6d35 with SMTP id 2adb3069b0e04-59f6c3b6f0cmr991116e87.45.1771090106886;
-        Sat, 14 Feb 2026 09:28:26 -0800 (PST)
+        bh=DO3IX/HWRdtPtRAhZdvSW0AKlu3Af+sm5O8Dg4Mw8Q4=;
+        b=IyJDmdI7edUMNtKQp+vR4qS702tnItvzw7S5/y8K72nfgzGhf6EiCrTSFCRna2sEdA
+         AObFgumz8Qp8FwsaLb++RiMDEaqvjm5n/ZEEk2WOuWsQSH6YSBH3l8qQWH2iHNkaYnKv
+         fT4ctPgndilDgbY3syLpPKJH8rZr+7M3l1fSOYicf38EyhnT6X8osTK1ZzDJauFGejkp
+         PdyI0T6Hz7MrjTv8BHDqcGjfT3GKaVpTQN/Cqpc9DVbtgAgSp7Fj0/+9H+CDCMyJrGpw
+         laKwaL+3dJGJcngPWyB5rVMJOonBi0KhNISQRsteh50MT9CpsLu8+29b8bBc0mpV8z6n
+         A4Rw==
+X-Gm-Message-State: AOJu0YzUKMflpw6dA/LzugJrlXgSxHNfC0Lgc2yBL7jMYbRh/N5wtNCH
+	x44DBmgM4KaAanuEq83MrBZkHOUk0wUhNmPcYMSpF4eS4R6/ecWpsyDI1p0dJJZc
+X-Gm-Gg: AZuq6aLE4M/68dAPGHkEQSwE0Bvp8D865w3oMKg4zrEa/jguhC+h3wVaCh6W/e7r5yb
+	WrLg0Jpk9lC+KxABxeQJjL5Ooeph7+CTE/oN24/JOpXiqrR4j+AiVyWvu+Q3u30yRXbzlhZYysv
+	9dr8yOBfFMn+UneV64rDkcslvecTZM7wtA/iAJgzspXddari1S16HI5VW6eAidNARfl1zGBrnd9
+	Fc8caZuzdywzJkFM/DRu5LQjSDbEufPNgOTiITjpbXPSZE6vwIsxi07WDDM5kvlQ1fwSXsjJkj0
+	k7i5zJnZdf1VpOEZ5GT/5VUoJPRJbaAhFv5Q5xgOML79/xi02oHZnlVPtc7ygDjO3Wip40wzGx1
+	jPlgMCFtGcjbYgfBYVXRRl+PB26LN0c2yjYHYJDcd8JSjjPdPEubm6DbP+ReilvfkaNuYWtIx1k
+	hjXrwDL4EIITyWI1W/fpJMCK+2cQ85lnQOIXIVZ/0NshT5a5/E2nWlKA==
+X-Received: by 2002:a05:6512:31c1:b0:59e:478:6423 with SMTP id 2adb3069b0e04-59ef97ff31emr1869934e87.21.1771090109738;
+        Sat, 14 Feb 2026 09:28:29 -0800 (PST)
 Received: from archlinux ([37.77.111.214])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-59e5f568737sm2254522e87.21.2026.02.14.09.28.25
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-59e5f568737sm2254522e87.21.2026.02.14.09.28.27
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 14 Feb 2026 09:28:25 -0800 (PST)
+        Sat, 14 Feb 2026 09:28:29 -0800 (PST)
 From: Krdyan Areg <areg.krdian@gmail.com>
 To: kbd@lists.linux.dev
 Cc: gladkov.alexey@gmail.com,
 	Krdyan Areg <areg.krdian@gmail.com>
-Subject: [PATCH 2/4] kbdfile: remove redundant NULL check in findfile_by_fullname
-Date: Sat, 14 Feb 2026 20:27:31 +0300
-Message-ID: <20260214172813.1075064-2-areg.krdian@gmail.com>
+Subject: [PATCH 3/4] libkeymap: add NULL check in kt_latin symbol lookup
+Date: Sat, 14 Feb 2026 20:27:32 +0300
+Message-ID: <20260214172813.1075064-3-areg.krdian@gmail.com>
 X-Mailer: git-send-email 2.52.0
 In-Reply-To: <20260214172813.1075064-1-areg.krdian@gmail.com>
 References: <20260214172813.1075064-1-areg.krdian@gmail.com>
@@ -75,27 +75,29 @@ List-Unsubscribe: <mailto:kbd+unsubscribe@lists.linux.dev>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The loop condition suffixes[i] already ensures that suffixes[i] is non-NULL at each iteration.
-The inner NULL check is dead code and can never be executed.
+The get_sym() function can return NULL for invalid or unassigned
+symbol indices. Passing NULL to strcmp() would cause a crash.
+
+Add a NULL check before comparing symbol names.
 
 Signed-off-by: Krdyan Areg <areg.krdian@gmail.com>
 ---
- src/libkbdfile/kbdfile.c | 3 ---
- 1 file changed, 3 deletions(-)
+ src/libkeymap/ksyms.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/src/libkbdfile/kbdfile.c b/src/libkbdfile/kbdfile.c
-index 5b1ee6d..2e6347f 100644
---- a/src/libkbdfile/kbdfile.c
-+++ b/src/libkbdfile/kbdfile.c
-@@ -280,9 +280,6 @@ findfile_by_fullname(const char *fnam, const char *const *suffixes, struct kbdfi
- 	fp->flags &= ~KBDFILE_COMPRESSED;
+diff --git a/src/libkeymap/ksyms.c b/src/libkeymap/ksyms.c
+index 680653b..caf41e2 100644
+--- a/src/libkeymap/ksyms.c
++++ b/src/libkeymap/ksyms.c
+@@ -293,7 +293,8 @@ kt_latin(struct lk_ctx *ctx, const char *s, int direction)
+ 			: syms[KT_LATIN].size);
  
- 	for (i = 0; suffixes[i]; i++) {
--		if (suffixes[i] == NULL)
--			continue; /* we tried it already */
--
- 		if (kbdfile_pathname_sprintf(fp, "%s%s", fnam, suffixes[i]) < 0)
- 			continue;
+ 	for (i = 0; i < max; i++) {
+-		if (!strcmp(s, get_sym(ctx, KT_LATIN, i)))
++		const char *ksym = get_sym(ctx, KT_LATIN, i);
++		if (ksym && !strcmp(s, ksym))
+ 			return K(KT_LATIN, i);
+ 	}
  
 -- 
 2.52.0
