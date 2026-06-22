@@ -1,663 +1,275 @@
-Received: from fout-a6-smtp.messagingengine.com (fout-a6-smtp.messagingengine.com [103.168.172.149])
+Received: from smtp.kernel.org (aws-us-west-2-korg-mail-alma10-1.taild15c8.ts.net [100.103.45.18])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46DEE23AE9B
-	for <kbd@lists.linux.dev>; Fri, 12 Jun 2026 01:48:59 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=103.168.172.149
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14239156F45
+	for <kbd@lists.linux.dev>; Mon, 22 Jun 2026 08:45:21 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=100.103.45.18
 ARC-Seal:i=1; a=rsa-sha256; d=subspace.kernel.org; s=arc-20240116;
-	t=1781228941; cv=none; b=IU9K2rdpKe2mikMui0DrU3EhDQ7L7ncIkvkfuN6vCSLFCI2N6Y021j8MVoUC1qSVvvaeRE8/jAr0DU/Qy8oOqsjFqiFdqUIjSoUlI2RtUTxD+poCNRTfWc0zmYBkoEWTwUKM2kD+YHdk2UNUsoXBF4N16hnBMy4zVRyZ8BQixHQ=
+	t=1782117923; cv=none; b=T4MePbQAEWNiGEZJX4XCs7knSWJ4j4ObzWjRAx0GrQC/fiZ5TcfCxOkofx5gwq1F53B/WXqjdC9Mu9/2oS/Jq1Ae00SECJJlVTXwk2hzbhXeWcg6qzXEOkT2WZFMPotLGaxg43dyNW8oG6j9oMIBGwbjzPSoUynGx5b009WCP5k=
 ARC-Message-Signature:i=1; a=rsa-sha256; d=subspace.kernel.org;
-	s=arc-20240116; t=1781228941; c=relaxed/simple;
-	bh=mAVkIaHY/ST504JFww4210XJ8eQJW5K6Ao53kqXZE00=;
-	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version; b=sU+hvC816KLX6A649d81f8KeLoolKaEKlqb0joqMRKCgRk5qY5msK7Z9gOs58B79AtnBBWaJlE1V8QIb9SiumKxHaTnoCLSrx/Zmv+vJlTO8zsYQbLr5IMecBe9FODQnre52HjKvR7O4A4ml4zVO1ZxQPaMFpL/0JV6R3GeJpZk=
-ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fluxnic.net; spf=pass smtp.mailfrom=fluxnic.net; dkim=pass (2048-bit key) header.d=fluxnic.net header.i=@fluxnic.net header.b=lVbpDpvX; dkim=pass (2048-bit key) header.d=messagingengine.com header.i=@messagingengine.com header.b=WGh0FjUv; arc=none smtp.client-ip=103.168.172.149
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fluxnic.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fluxnic.net
+	s=arc-20240116; t=1782117923; c=relaxed/simple;
+	bh=XpkEf9Es4ZjWGu6Xcin2jA5GPjwSYw7ocf4ANBAFosY=;
+	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To; b=YthORS9nZteVWUS3o1q0Nr4R6w56mceyV+ytvvhjmqLkL7p3Hc/7vSdzEYHD2etMVHlw9XGBW+lrNhDRaQv5msZk52bjpu8l0OJJ0kXoQJAMomymBlkJcCJanoOrdAyfBEst5Onb5B/UTLBrTWM3rh86CsAfppyphWq5iiok4BY=
+ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.b=h8LEQCxj; arc=none smtp.client-ip=100.103.45.18
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=fluxnic.net header.i=@fluxnic.net header.b="lVbpDpvX";
-	dkim=pass (2048-bit key) header.d=messagingengine.com header.i=@messagingengine.com header.b="WGh0FjUv"
-Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
-	by mailfout.phl.internal (Postfix) with ESMTP id 9348CEC00F2;
-	Thu, 11 Jun 2026 21:48:58 -0400 (EDT)
-Received: from phl-frontend-02 ([10.202.2.161])
-  by phl-compute-05.internal (MEProxy); Thu, 11 Jun 2026 21:48:58 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fluxnic.net; h=
-	cc:cc:content-transfer-encoding:content-type:date:date:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to; s=fm1; t=1781228938; x=
-	1781315338; bh=8Eqi6bx71HUxic9IjM55NuDwdzHBYeucOEDL0GE8K/8=; b=l
-	VbpDpvXwoicyvboSLYvFjMZGVn+8rboEFz47toCToJtf5dldhYDnMuX9v2hTfLp3
-	fZMrosTXaNVtJpP6cPx7TUpoLLfV1SyEkoRXcPGEq0mDJc7tck6hADVzu7iVenlY
-	iAlgvd9xasdxcy6BBpVyIvvBH0pEu3HFKPdju+lqKA4lk+hJ0yJGldv9o6MhTsbm
-	aUCiLylHxLchCG+MoXPVpFUSlfqC42R7MAUhlq9AC471qA3ioq2YioWEYvnjeEz/
-	+DCC4wypVtd6ZSL68OpNAACvyPGlV9KzoOsiUCr18VOlF6Y27ukRDsoJ+QAMdTB2
-	Oo84g0CskJCfOlSoP7FTw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm1; t=1781228938; x=1781315338; bh=8
-	Eqi6bx71HUxic9IjM55NuDwdzHBYeucOEDL0GE8K/8=; b=WGh0FjUv0JK6T5ciD
-	uUwjkn/jRy7Tc8F8UsXeK6cH9u7v/VFKVTEcZEGQn9rRXDJD7UEz0IoxV9NP+T4F
-	aI1Mizq4bcDzsemPeYXD1xFyQOycG+FxPR7ymzCrHdX2C5ldhzXdIXbhnV7OUorr
-	RU1uxop5s+lG+rWBLz14cxqP1ORm04IkzCoEBnZR3C6fS5RzxlpXGSIaIc0LfZyO
-	ExBFbulAmw79bbPu0uWAGQNWx57smbVaG/EIRpcTlPUEr0oLoXjgIMZoAvu9n+aF
-	f+u4jMEDhIRyw7AOH+uIOG+UkyFlmVho28/0z+7Rs04nPMQ8ZVcy9TWBPuYHCXvq
-	rhhzA==
-X-ME-Sender: <xms:imUrahifQbSfQHSvAEoOq9e1HR0Dshbcod7AWMn0-wD2sgbyd9pekA>
-    <xme:imUrasDskwfDGVPQ7Xvjo8kA1UN2V3kvqPOZWHcH5Rooxr5d9mSxQi3TnNc4DWI9g
-    ZiUMj3q6c6_hYJaV49xR9YL6Q_ilh6asI5PqZKLDjlmA0cRW1vqdUWd>
-X-ME-Received: <xmr:imUrautD-RWfO3ycY1Z1KyIW0-_ATUeTSYx2UUMfDWJTGG-Ih8ERy0IildNuq0Bjl3BU4o346viUdVasF5EJDqiO5XdBqtRAfs9bARP0GzdFMsM>
-X-ME-Proxy-Cause: dmFkZTFgnMtqg9bo/z/K4bqWgcksQNwUYE5QmddTqz80EVfx09FhpIOE54yCkKluNnsJ7s
-    C32HX4n5pAEEgo912yveEJQ1gLF9JkvzK8bNqdJnVCvdAbp61H9YecHrcjQwwuDvIK5Fb+
-    kVjy61G3Q9GI+mHCBeXVvv9Shk3/eYYzO/izdR/qe8f23gz6DKPpPEPNIWwuyFqp6o86m4
-    BgW0CWBEWoPdGxr+XQ8fw7oY7h4d1LfNcbs6VIsyJWeAIZbLsf4lmK/h1Hr1VwlKyfsjcB
-    dy+dDXI7xINtS8PacKIgS2g0p82TrwU7mdGsIDWlVZUrQzfJMajjQbdpL7AtcAQ1yW10KR
-    7AFUUJmbQB8NWJ6U17vqWsqIPWj91WnOSGw1I3HEVJg7+e6xd7Q3KqpAVU2Gd2k1XzyrOT
-    szOStgcLVvR5aFRoTNNoQufMsri2J3cD6U3qwE+PEkk7C61heA5uE7SDYGv6d1olNpa7fK
-    GQhWxrHVDB0l4PPFTOZq5OIUUN4A6iE/qA+ZK6prLKAEvnCpCLhmPIJm1eiwcoBWrV56Fd
-    Y/A3++QzjaAoyaQB6Z4/jifuee2QTj2rHDlPKTYVI3sGpXa5NB/2RIyTmwIuBY/AsqOXkZ
-    NpZBxHRZDjaZHfXOmUOy3hvU8C5SuQwfhZk5YXYa1i2t76D4mtkyVxhCVIkg
-X-ME-Proxy: <xmx:imUrahZWpdwWdCzMY8j5purkRbCUwex0LmOQRFiuHwxeJcdA9986mA>
-    <xmx:imUrahXpy9fzUWzIcHVPjQF46-ggvx158uCIfPmlS4la7bZa8kwB0A>
-    <xmx:imUral4HL8jufIOwf6NxdqsBJ-nnNYQ3h_NQVoio8RBjYOSATeIo-w>
-    <xmx:imUrashJ4aZkiDcO5MmTuA7z_wpUTP6KKLsg3dhntiHRx0agQmgp9Q>
-    <xmx:imUrapTL4haVL6QqZ5oyNKHPiiXvY__WS4cNV1WpCCpGXwRfUZFAs5Xq>
-Feedback-ID: i58514971:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
- 11 Jun 2026 21:48:58 -0400 (EDT)
-Received: from xanadu.lan (_gateway [192.168.1.1])
-	by yoda.fluxnic.net (Postfix) with ESMTPSA id C963B167E1CF;
-	Thu, 11 Jun 2026 21:48:57 -0400 (EDT)
-From: Nicolas Pitre <nico@fluxnic.net>
-To: kbd@lists.linux.dev
-Cc: gladkov.alexey@gmail.com
-Subject: [PATCH 3/3] keymaps: convert include files to use CSI keysyms
-Date: Thu, 11 Jun 2026 21:48:57 -0400
-Message-ID: <20260612014857.1668427-4-nico@fluxnic.net>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20260612014857.1668427-1-nico@fluxnic.net>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.b="h8LEQCxj"
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 02CA31F000E9;
+	Mon, 22 Jun 2026 08:45:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1782117921;
+	bh=ydBsxWRJXMb1Y4M7Ous8t2NlYE6JxRHt2Xf8eMB3Ui8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=h8LEQCxjcVKPe+dJOH7LKZlen4XemQ+fVa5QLsWwASREPQrqZ3HS4jBowtbDbbpTf
+	 lbmWvY5zPcYz9HJ4D7HjtYj69thEur70PUHCGecTDrWff5CuxKHEhFWfYWmu2fwxyp
+	 vLGhiwCyPByjF3QDAqcM0/Qx26ZUijiS4pR/6Qf59zYYymeJTtt+UE9DNhbg+auGOO
+	 UKisAghYPogNL9aG3puVH1wj7prGBQlnCgwInpJueiM/8taJYoHsflevGbyxophiMY
+	 0cWuk1dlR4wTkpMn6CkliinfIoBRKpvWURCo3Y9YnBhgFIoIX9TpG4Wphb/YWF02Ua
+	 j77GR27GVDDXw==
+Date: Mon, 22 Jun 2026 10:45:16 +0200
+From: Alexey Gladkov <legion@kernel.org>
+To: Nicolas Pitre <nico@fluxnic.net>
+Cc: kbd@lists.linux.dev
+Subject: Re: [PATCH 1/3] libkeymap: add support for KT_CSI keysym type
+Message-ID: <ajj2HKs9BQBn3q3p@example.org>
 References: <20260612014857.1668427-1-nico@fluxnic.net>
+ <20260612014857.1668427-2-nico@fluxnic.net>
 Precedence: bulk
 X-Mailing-List: kbd@lists.linux.dev
 List-Id: <kbd.lists.linux.dev>
 List-Subscribe: <mailto:kbd+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:kbd+unsubscribe@lists.linux.dev>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20260612014857.1668427-2-nico@fluxnic.net>
 
-Convert the shared keymap include files to use the new Csi_* keysyms
-for function keys (F1-F12) and navigation keys (Home, End, Insert,
-Delete, PageUp, PageDown). This fixes the long-standing discrepancy
-where F1-F5 used non-standard sequences (\e[[A through \e[[E) while
-F6 and above used standard CSI sequences.
+On Thu, Jun 11, 2026 at 09:48:55PM -0400, Nicolas Pitre wrote:
+> Add support for the new KT_CSI keysym type which provides modifier-aware
+> CSI escape sequences for navigation and function keys. This eliminates
+> the need to exhaust the limited func_table string entries for modifier
+> combinations.
+> 
+> The new Csi_* keysyms (Csi_Home, Csi_End, Csi_Delete, Csi_Insert,
+> Csi_PgUp, Csi_PgDn, Csi_F1-F20) generate tilde-format CSI sequences
+> with automatic modifier encoding when used with a supporting kernel.
+> 
+> The kernel automatically falls back to the plain keymap entry when
+> modifiers are held, encoding the modifier state into the output
+> sequence, so only plain map entries need to be defined.
+> 
+> Also add documentation for modifier-aware keys to keymaps(5), and
+> update the libkeymap test fixture for the extended symbol table.
+> 
+> Note: Requires Linux kernel 7.1 or later for KT_CSI support. On older
+> kernels these keysyms load without effect on consoles in Unicode mode
+> (the affected keys produce no output), and are rejected with EINVAL on
+> non-Unicode consoles (loadkeys reports an error for each such entry
+> but carries on).
+> 
+> Signed-off-by: Nicolas Pitre <nico@fluxnic.net>
+> ---
+>  docs/man/man5/keymaps.5        | 77 ++++++++++++++++++++++++++++++++++
+>  src/libkeymap/ksyms.c          |  3 +-
+>  src/libkeymap/syms.ktyp.h      | 39 +++++++++++++++++
+>  tests/data/keymap0-summary.txt | 26 ++++++++++++
+>  4 files changed, 144 insertions(+), 1 deletion(-)
+> 
+> diff --git a/docs/man/man5/keymaps.5 b/docs/man/man5/keymaps.5
+> index 072afe3..bfa75aa 100644
+> --- a/docs/man/man5/keymaps.5
+> +++ b/docs/man/man5/keymaps.5
+> @@ -353,6 +353,83 @@ and describe how two bytes are combined to form a third one
+>  (when a dead accent or compose key is used).
+>  This is used to get accented letters and the like on a standard
+>  keyboard.
+> +.SH "MODIFIER-AWARE KEYS"
+> +Certain key types automatically encode the current modifier state into
+> +the escape sequence they produce. This eliminates the need to define
+> +separate keymap entries for each modifier combination.
+> +.SS "Cursor Keys"
+> +The cursor keys (Up, Down, Left, Right) automatically include modifier
+> +information when Shift, Alt, or Control are held. With no modifiers,
+> +they produce the standard sequences (e.g., ESC [ A for Up). With
+> +modifiers, they produce extended sequences in the format ESC [ 1 ; \fImod\fP X,
+> +where \fImod\fP encodes the modifier state and X is the direction letter.
+> +.LP
+> +The modifier value is calculated as: 1 + (Shift?1:0) + (Alt?2:0) + (Control?4:0).
+> +AltGr counts as Alt for this purpose.
+> +For example, Shift+Up produces ESC [ 1 ; 2 A, and Control+Alt+Up
+> +produces ESC [ 1 ; 7 A.
+> +.SS "CSI Keys"
+> +The Csi_* keysyms provide similar modifier-aware behavior for navigation
+> +and function keys, generating sequences in the CSI tilde format
+> +(ESC [ \fIn\fP ~ or ESC [ \fIn\fP ; \fImod\fP ~ with modifiers).
+> +.LP
+> +Available CSI keysyms and their unmodified sequences:
+> +.RS
+> +.TP 16
+> +.B Csi_Home
+> +ESC [ 1 ~
+> +.TP
+> +.B Csi_Insert
+> +ESC [ 2 ~
+> +.TP
+> +.B Csi_Delete
+> +ESC [ 3 ~
+> +.TP
+> +.B Csi_End
+> +ESC [ 4 ~
+> +.TP
+> +.B Csi_PgUp
+> +ESC [ 5 ~
+> +.TP
+> +.B Csi_PgDn
+> +ESC [ 6 ~
+> +.TP
+> +.B Csi_F1 \fR...\fB Csi_F12
+> +ESC [ 11 ~ through ESC [ 24 ~ (skipping 16 and 22)
+> +.TP
+> +.B Csi_F13 \fR...\fB Csi_F20
+> +ESC [ 25 ~ through ESC [ 34 ~ (skipping 27 and 30)
+> +.RE
+> +.LP
+> +Note: The Csi_F* sequences follow the xterm numbering scheme, including
+> +its gaps in the parameter numbering, which differs from the traditional
+> +Linux console F1-F5 sequences (ESC [ [ A through ESC [ [ E).
+> +.SS "Fallback Behavior"
+> +When a cursor or CSI key is pressed with modifiers, and no explicit binding
+> +exists for that modifier combination, the kernel automatically falls back
+> +to the plain (unmodified) keymap entry. The modifier state is still encoded
+> +in the output sequence.
+> +.LP
+> +This means you only need to define the plain keymap entry:
+> +.LP
+> +.RS
+> +.nf
+> +keycode 102 = Csi_Home
+> +.fi
+> +.RE
+> +.LP
+> +and all modifier combinations (Shift+Home, Control+Home, etc.) will
+> +automatically produce the correct modified sequences without additional
+> +keymap entries.
+> +.LP
+> +.B Note:
+> +Modifier-aware key behavior requires Linux kernel 7.1 or later.
+> +On older kernels, cursor keys produce their traditional unmodified
+> +sequences, and Csi_* keysyms have no effect: on a console in Unicode
+> +mode the corresponding keys produce no output, while on a non-Unicode
+> +console
+> +.BR loadkeys (1)
+> +reports an error for each Csi_* entry.
+>  .SH ABBREVIATIONS
+>  Various abbreviations can be used with kbd-0.96 and later.
+>  .TP
+> diff --git a/src/libkeymap/ksyms.c b/src/libkeymap/ksyms.c
+> index 219e5f2..98d1cf3 100644
+> --- a/src/libkeymap/ksyms.c
+> +++ b/src/libkeymap/ksyms.c
+> @@ -52,7 +52,8 @@ static const syms_entry syms[] = {
+>  	{ NULL, 0 },    /* KT_LETTER */
+>  	E(sticky_syms), /* KT_SLOCK */
+>  	{ NULL, 0 },    /* KT_DEAD2 */
+> -	E(brl_syms)     /* KT_BRL */
+> +	E(brl_syms),    /* KT_BRL */
+> +	E(csi_syms)     /* KT_CSI */
+>  };
 
-The Csi_* keysyms automatically encode modifier state into the output
-sequence, so explicit shift/control bindings for F13-F36 are no longer
-needed and have been removed. The alt/control-alt bindings for console
-switching (Console_1 through Console_24) and other special actions
-(Scroll_Backward, Scroll_Forward, Boot) are preserved.
+In src/libkeymap/summary.c:81, you forgot to change the value of NR_TYPES.
+As a result, the new KT_CSI == 15 will not appear in the output of
+`dumpkeys --long-info`.
 
-Updated files:
-  - linux-keys-bare.inc
-  - linux-keys-extd.inc
-  - linux-with-modeshift-altgr.inc
+>  
+>  #undef E
+> diff --git a/src/libkeymap/syms.ktyp.h b/src/libkeymap/syms.ktyp.h
+> index 504d67e..aca0fc6 100644
+> --- a/src/libkeymap/syms.ktyp.h
+> +++ b/src/libkeymap/syms.ktyp.h
+> @@ -588,3 +588,42 @@ static const char *const brl_syms[] = {
+>  	"Brl_dot9",
+>  	"Brl_dot10"
+>  };
+> +
+> +/*
+> + * Keysyms whose KTYP is KT_CSI.
+> + * Index is the CSI parameter number for ESC [ <index> ~ sequences.
+> + */
+> +static const char *const csi_syms[] = {
+> +	"",           /* 0: unused */
+> +	"Csi_Home",   /* 1: ESC [ 1 ~ */
+> +	"Csi_Insert", /* 2: ESC [ 2 ~ */
+> +	"Csi_Delete", /* 3: ESC [ 3 ~ */
+> +	"Csi_End",    /* 4: ESC [ 4 ~ */
+> +	"Csi_PgUp",   /* 5: ESC [ 5 ~ */
+> +	"Csi_PgDn",   /* 6: ESC [ 6 ~ */
+> +	"", "", "", "",   /* 7-10: unused */
+> +	"Csi_F1",     /* 11: ESC [ 11 ~ */
+> +	"Csi_F2",     /* 12: ESC [ 12 ~ */
+> +	"Csi_F3",     /* 13: ESC [ 13 ~ */
+> +	"Csi_F4",     /* 14: ESC [ 14 ~ */
+> +	"Csi_F5",     /* 15: ESC [ 15 ~ */
+> +	"",           /* 16: unused */
+> +	"Csi_F6",     /* 17: ESC [ 17 ~ */
+> +	"Csi_F7",     /* 18: ESC [ 18 ~ */
+> +	"Csi_F8",     /* 19: ESC [ 19 ~ */
+> +	"Csi_F9",     /* 20: ESC [ 20 ~ */
+> +	"Csi_F10",    /* 21: ESC [ 21 ~ */
+> +	"",           /* 22: unused */
+> +	"Csi_F11",    /* 23: ESC [ 23 ~ */
+> +	"Csi_F12",    /* 24: ESC [ 24 ~ */
+> +	"Csi_F13",    /* 25: ESC [ 25 ~ */
+> +	"Csi_F14",    /* 26: ESC [ 26 ~ */
+> +	"",           /* 27: unused */
+> +	"Csi_F15",    /* 28: ESC [ 28 ~ */
+> +	"Csi_F16",    /* 29: ESC [ 29 ~ */
+> +	"",           /* 30: unused */
+> +	"Csi_F17",    /* 31: ESC [ 31 ~ */
+> +	"Csi_F18",    /* 32: ESC [ 32 ~ */
+> +	"Csi_F19",    /* 33: ESC [ 33 ~ */
+> +	"Csi_F20",    /* 34: ESC [ 34 ~ */
+> +};
+> diff --git a/tests/data/keymap0-summary.txt b/tests/data/keymap0-summary.txt
+> index 0b66c06..6f757fd 100644
+> --- a/tests/data/keymap0-summary.txt
+> +++ b/tests/data/keymap0-summary.txt
+> @@ -810,6 +810,32 @@ nr of compose definitions in actual use: 0
+>  0x0e08	Brl_dot8
+>  0x0e09	Brl_dot9
+>  0x0e0a	Brl_dot10
+> +0x0f01	Csi_Home
+> +0x0f02	Csi_Insert
+> +0x0f03	Csi_Delete
+> +0x0f04	Csi_End
+> +0x0f05	Csi_PgUp
+> +0x0f06	Csi_PgDn
+> +0x0f0b	Csi_F1
+> +0x0f0c	Csi_F2
+> +0x0f0d	Csi_F3
+> +0x0f0e	Csi_F4
+> +0x0f0f	Csi_F5
+> +0x0f11	Csi_F6
+> +0x0f12	Csi_F7
+> +0x0f13	Csi_F8
+> +0x0f14	Csi_F9
+> +0x0f15	Csi_F10
+> +0x0f17	Csi_F11
+> +0x0f18	Csi_F12
+> +0x0f19	Csi_F13
+> +0x0f1a	Csi_F14
+> +0x0f1c	Csi_F15
+> +0x0f1d	Csi_F16
+> +0x0f1f	Csi_F17
+> +0x0f20	Csi_F18
+> +0x0f21	Csi_F19
+> +0x0f22	Csi_F20
+>  
+>  The following synonyms are recognized:
+>  
+> -- 
+> 2.54.0
+> 
 
-Legacy versions of these files are preserved as *-legacy.inc for
-keymaps that need the old F1-F246 keysym behavior.
-
-Note: Standalone keymaps that don't use these include files (such as
-defkeymap.map and various language-specific keymaps) are not updated
-and will continue to use the legacy keysyms.
-
-Note: The Csi_* keysyms require Linux kernel 7.1 or later. Keymaps
-built from these include files will leave the function and navigation
-keys inoperative on older kernels (and loadkeys additionally reports
-errors for them on non-Unicode consoles). Systems that must run
-pre-7.1 kernels should use the *-legacy.inc include files instead.
-
-Signed-off-by: Nicolas Pitre <nico@fluxnic.net>
----
- .../i386/include/linux-keys-bare-legacy.inc   | 170 ++++++++++++++++++
- data/keymaps/i386/include/linux-keys-bare.inc |  76 +++-----
- .../i386/include/linux-keys-extd-legacy.inc   |  37 ++++
- data/keymaps/i386/include/linux-keys-extd.inc |  23 +--
- .../linux-with-modeshift-altgr-legacy.inc     | 101 +++++++++++
- .../include/linux-with-modeshift-altgr.inc    |  52 ++----
- 6 files changed, 356 insertions(+), 103 deletions(-)
- create mode 100644 data/keymaps/i386/include/linux-keys-bare-legacy.inc
- create mode 100644 data/keymaps/i386/include/linux-keys-extd-legacy.inc
- create mode 100644 data/keymaps/i386/include/linux-with-modeshift-altgr-legacy.inc
-
-diff --git a/data/keymaps/i386/include/linux-keys-bare-legacy.inc b/data/keymaps/i386/include/linux-keys-bare-legacy.inc
-new file mode 100644
-index 0000000..30379aa
---- /dev/null
-+++ b/data/keymaps/i386/include/linux-keys-bare-legacy.inc
-@@ -0,0 +1,170 @@
-+# Linux-specific (and language-independent) keys
-+#
-+# This file describes function keys, console switching keys,
-+# keypad, cursor keys, and SysRq, ScrollLock, Pause
-+#
-+# It does not use the AltGr modifier, so that the user can opt
-+# to have both Alt keys produce the same effect.
-+# As a consequence, the Hex_* keys are missing, as are
-+#	control altgr keycode  83 = Boot
-+#	control altgr keycode 111 = Boot
-+#
-+# One culture-specific item that will be overridden in many keymaps
-+# is the KP_Period: many countries have a KP_Comma instead.
-+#
-+# One user-preference item will be the function of the Delete key.
-+#
-+# Old keyboards have 10 function keys, and keymaps have
-+# sometimes used shift+F1 = F11, and sometimes shift+F1 = F13.
-+# Here we assume an enhanced keyboard (with 12 function keys).
-+#
-+plain keycode  59 = F1
-+plain keycode  60 = F2
-+plain keycode  61 = F3
-+plain keycode  62 = F4
-+plain keycode  63 = F5
-+plain keycode  64 = F6
-+plain keycode  65 = F7
-+plain keycode  66 = F8
-+plain keycode  67 = F9
-+plain keycode  68 = F10
-+plain keycode  87 = F11
-+plain keycode  88 = F12
-+shift keycode  59 = F13
-+shift keycode  60 = F14
-+shift keycode  61 = F15
-+shift keycode  62 = F16
-+shift keycode  63 = F17
-+shift keycode  64 = F18
-+shift keycode  65 = F19
-+shift keycode  66 = F20
-+shift keycode  67 = F21
-+shift keycode  68 = F22
-+shift keycode  87 = F23
-+shift keycode  88 = F24
-+control keycode  59 = F25
-+control keycode  60 = F26
-+control keycode  61 = F27
-+control keycode  62 = F28
-+control keycode  63 = F29
-+control keycode  64 = F30
-+control keycode  65 = F31
-+control keycode  66 = F32
-+control keycode  67 = F33
-+control keycode  68 = F34
-+control keycode  87 = F35
-+control keycode  88 = F36
-+#
-+# The canonical assignment for F37-F48 uses
-+#	control shift keycode  59 = F37
-+# etc. If you want that, load linux-keys-extd.inc
-+#
-+# Both Alt+Fn and Control+Alt+Fn switch to Console n
-+# (in order to please Linux / dosemu / X).
-+# Here Consoles 1..12. For 13..24 load linux-keys-extd.inc
-+#
-+alt keycode  59 = Console_1
-+alt keycode  60 = Console_2
-+alt keycode  61 = Console_3
-+alt keycode  62 = Console_4
-+alt keycode  63 = Console_5
-+alt keycode  64 = Console_6
-+alt keycode  65 = Console_7
-+alt keycode  66 = Console_8
-+alt keycode  67 = Console_9
-+alt keycode  68 = Console_10
-+alt keycode  87 = Console_11
-+alt keycode  88 = Console_12
-+control alt keycode  59 = Console_1
-+control alt keycode  60 = Console_2
-+control alt keycode  61 = Console_3
-+control alt keycode  62 = Console_4
-+control alt keycode  63 = Console_5
-+control alt keycode  64 = Console_6
-+control alt keycode  65 = Console_7
-+control alt keycode  66 = Console_8
-+control alt keycode  67 = Console_9
-+control alt keycode  68 = Console_10
-+control alt keycode  87 = Console_11
-+control alt keycode  88 = Console_12
-+
-+#
-+# Tab and Backtab
-+#
-+keycode  15 = Tab
-+shift keycode  15 = Backtab
-+alt keycode  15 = Meta_Tab
-+
-+#
-+# Keypad keys
-+#
-+keycode  69 = Num_Lock
-+keycode  98 = KP_Divide
-+keycode  55 = KP_Multiply
-+keycode  74 = KP_Subtract
-+keycode  78 = KP_Add
-+keycode  96 = KP_Enter
-+#
-+keycode  71 = KP_7
-+keycode  72 = KP_8
-+keycode  73 = KP_9
-+keycode  75 = KP_4
-+keycode  76 = KP_5
-+keycode  77 = KP_6
-+keycode  79 = KP_1
-+keycode  80 = KP_2
-+keycode  81 = KP_3
-+keycode  82 = KP_0
-+#
-+keycode  83 = KP_Period			# or KP_Comma
-+control alt keycode  83 = Boot
-+#
-+alt keycode  71 = Ascii_7
-+alt keycode  72 = Ascii_8
-+alt keycode  73 = Ascii_9
-+alt keycode  75 = Ascii_4
-+alt keycode  76 = Ascii_5
-+alt keycode  77 = Ascii_6
-+alt keycode  79 = Ascii_1
-+alt keycode  80 = Ascii_2
-+alt keycode  81 = Ascii_3
-+alt keycode  82 = Ascii_0
-+#
-+# The four cursor keys
-+#
-+keycode 103 = Up
-+keycode 105 = Left
-+keycode 106 = Right
-+keycode 108 = Down
-+alt keycode 103 = KeyboardSignal
-+alt keycode 105 = Decr_Console
-+alt keycode 106 = Incr_Console
-+#
-+# The six edit keys
-+#
-+keycode 110 = Insert
-+keycode 102 = Home		# Find
-+keycode 104 = PageUp		# Prior
-+keycode 111 = Remove
-+keycode 107 = End		# Select
-+keycode 109 = PageDown		# Next
-+shift keycode 104 = Scroll_Backward
-+shift keycode 109 = Scroll_Forward
-+control	alt keycode 111 = Boot
-+#
-+# The three system keys
-+#
-+keycode  84 = Last_Console		# Alt+SysRq/PrintScrn
-+#keycode  99 = VoidSymbol		# SysRq/PrintScrn
-+keycode  99 = Compose			# SysRq/PrintScrn
-+alt	keycode  99 = Control_backslash
-+control	keycode  99 = Control_backslash
-+
-+plain   keycode  70 = Scroll_Lock
-+shift	keycode  70 = Show_Memory
-+control keycode  70 = Show_State
-+alt	keycode  70 = Show_Registers
-+
-+keycode 101 = Break			# Ctrl+Break/Pause
-+keycode 119 = Pause			# Break/Pause
-+
-diff --git a/data/keymaps/i386/include/linux-keys-bare.inc b/data/keymaps/i386/include/linux-keys-bare.inc
-index 30379aa..998b7bf 100644
---- a/data/keymaps/i386/include/linux-keys-bare.inc
-+++ b/data/keymaps/i386/include/linux-keys-bare.inc
-@@ -14,50 +14,25 @@
- #
- # One user-preference item will be the function of the Delete key.
- #
--# Old keyboards have 10 function keys, and keymaps have
--# sometimes used shift+F1 = F11, and sometimes shift+F1 = F13.
--# Here we assume an enhanced keyboard (with 12 function keys).
--#
--plain keycode  59 = F1
--plain keycode  60 = F2
--plain keycode  61 = F3
--plain keycode  62 = F4
--plain keycode  63 = F5
--plain keycode  64 = F6
--plain keycode  65 = F7
--plain keycode  66 = F8
--plain keycode  67 = F9
--plain keycode  68 = F10
--plain keycode  87 = F11
--plain keycode  88 = F12
--shift keycode  59 = F13
--shift keycode  60 = F14
--shift keycode  61 = F15
--shift keycode  62 = F16
--shift keycode  63 = F17
--shift keycode  64 = F18
--shift keycode  65 = F19
--shift keycode  66 = F20
--shift keycode  67 = F21
--shift keycode  68 = F22
--shift keycode  87 = F23
--shift keycode  88 = F24
--control keycode  59 = F25
--control keycode  60 = F26
--control keycode  61 = F27
--control keycode  62 = F28
--control keycode  63 = F29
--control keycode  64 = F30
--control keycode  65 = F31
--control keycode  66 = F32
--control keycode  67 = F33
--control keycode  68 = F34
--control keycode  87 = F35
--control keycode  88 = F36
--#
--# The canonical assignment for F37-F48 uses
--#	control shift keycode  59 = F37
--# etc. If you want that, load linux-keys-extd.inc
-+# Function keys use Csi_* keysyms which generate standard CSI sequences
-+# and automatically encode modifier state. This fixes the long-standing
-+# discrepancy where F1-F5 used non-standard sequences (\e[[A through
-+# \e[[E) while F6 and above used standard CSI sequences.
-+#
-+# For the legacy F1-F246 keysyms, use linux-keys-bare-legacy.inc instead.
-+#
-+keycode  59 = Csi_F1
-+keycode  60 = Csi_F2
-+keycode  61 = Csi_F3
-+keycode  62 = Csi_F4
-+keycode  63 = Csi_F5
-+keycode  64 = Csi_F6
-+keycode  65 = Csi_F7
-+keycode  66 = Csi_F8
-+keycode  67 = Csi_F9
-+keycode  68 = Csi_F10
-+keycode  87 = Csi_F11
-+keycode  88 = Csi_F12
- #
- # Both Alt+Fn and Control+Alt+Fn switch to Console n
- # (in order to please Linux / dosemu / X).
-@@ -142,12 +117,12 @@ alt keycode 106 = Incr_Console
- #
- # The six edit keys
- #
--keycode 110 = Insert
--keycode 102 = Home		# Find
--keycode 104 = PageUp		# Prior
--keycode 111 = Remove
--keycode 107 = End		# Select
--keycode 109 = PageDown		# Next
-+keycode 110 = Csi_Insert
-+keycode 102 = Csi_Home		# Find
-+keycode 104 = Csi_PgUp		# Prior
-+keycode 111 = Csi_Delete
-+keycode 107 = Csi_End		# Select
-+keycode 109 = Csi_PgDn		# Next
- shift keycode 104 = Scroll_Backward
- shift keycode 109 = Scroll_Forward
- control	alt keycode 111 = Boot
-@@ -167,4 +142,3 @@ alt	keycode  70 = Show_Registers
- 
- keycode 101 = Break			# Ctrl+Break/Pause
- keycode 119 = Pause			# Break/Pause
--
-diff --git a/data/keymaps/i386/include/linux-keys-extd-legacy.inc b/data/keymaps/i386/include/linux-keys-extd-legacy.inc
-new file mode 100644
-index 0000000..401a456
---- /dev/null
-+++ b/data/keymaps/i386/include/linux-keys-extd-legacy.inc
-@@ -0,0 +1,37 @@
-+#
-+# More function keys and console assignments
-+# These are not in the main map in order to save keymaps
-+# Load after the main keymap, or include in the main keymap.
-+#
-+keymaps 5,9
-+
-+control shift keycode  59 = F37
-+control shift keycode  60 = F38
-+control shift keycode  61 = F39
-+control shift keycode  62 = F40
-+control shift keycode  63 = F41
-+control shift keycode  64 = F42
-+control shift keycode  65 = F43
-+control shift keycode  66 = F44
-+control shift keycode  67 = F45
-+control shift keycode  68 = F46
-+control shift keycode  87 = F47
-+control shift keycode  88 = F48
-+#
-+alt shift keycode  59 = Console_13
-+alt shift keycode  60 = Console_14
-+alt shift keycode  61 = Console_15
-+alt shift keycode  62 = Console_16
-+alt shift keycode  63 = Console_17
-+alt shift keycode  64 = Console_18
-+alt shift keycode  65 = Console_19
-+alt shift keycode  66 = Console_20
-+alt shift keycode  67 = Console_21
-+alt shift keycode  68 = Console_22
-+alt shift keycode  87 = Console_23
-+alt shift keycode  88 = Console_24
-+#
-+# It would be reasonable to add lines like
-+#	control alt shift keycode  59 = Console_13
-+# but that would again require an extra key map, and is not worth it.
-+#
-diff --git a/data/keymaps/i386/include/linux-keys-extd.inc b/data/keymaps/i386/include/linux-keys-extd.inc
-index 401a456..79a7019 100644
---- a/data/keymaps/i386/include/linux-keys-extd.inc
-+++ b/data/keymaps/i386/include/linux-keys-extd.inc
-@@ -1,23 +1,14 @@
- #
--# More function keys and console assignments
--# These are not in the main map in order to save keymaps
-+# Extended console assignments
-+#
-+# These are not in the main map in order to save keymaps.
- # Load after the main keymap, or include in the main keymap.
- #
--keymaps 5,9
--
--control shift keycode  59 = F37
--control shift keycode  60 = F38
--control shift keycode  61 = F39
--control shift keycode  62 = F40
--control shift keycode  63 = F41
--control shift keycode  64 = F42
--control shift keycode  65 = F43
--control shift keycode  66 = F44
--control shift keycode  67 = F45
--control shift keycode  68 = F46
--control shift keycode  87 = F47
--control shift keycode  88 = F48
-+# Note: F37-F48 bindings have been removed as CSI keysyms automatically
-+# encode modifier state. For the legacy bindings, use linux-keys-extd-legacy.inc
- #
-+keymaps 9
-+
- alt shift keycode  59 = Console_13
- alt shift keycode  60 = Console_14
- alt shift keycode  61 = Console_15
-diff --git a/data/keymaps/i386/include/linux-with-modeshift-altgr-legacy.inc b/data/keymaps/i386/include/linux-with-modeshift-altgr-legacy.inc
-new file mode 100644
-index 0000000..29012ba
---- /dev/null
-+++ b/data/keymaps/i386/include/linux-with-modeshift-altgr-legacy.inc
-@@ -0,0 +1,101 @@
-+# For keymaps in which AltGr_Lock is used to switch between two alphabets.
-+#
-+# A common construction is
-+#	alt keycode  42 = AltGr_Lock
-+#	altgr alt keycode  42 = AltGr_Lock
-+#
-+# All Linux keys have the same meaning with or without AltGr.
-+# No convention for Hex_* has been established.
-+
-+include "linux-keys-bare"
-+
-+keycode 100 = AltGr
-+
-+altgr keycode  59 = F1
-+altgr keycode  60 = F2
-+altgr keycode  61 = F3
-+altgr keycode  62 = F4
-+altgr keycode  63 = F5
-+altgr keycode  64 = F6
-+altgr keycode  65 = F7
-+altgr keycode  66 = F8
-+altgr keycode  67 = F9
-+altgr keycode  68 = F10
-+altgr keycode  87 = F11
-+altgr keycode  88 = F12
-+altgr shift keycode  59 = F13
-+altgr shift keycode  60 = F14
-+altgr shift keycode  61 = F15
-+altgr shift keycode  62 = F16
-+altgr shift keycode  63 = F17
-+altgr shift keycode  64 = F18
-+altgr shift keycode  65 = F19
-+altgr shift keycode  66 = F20
-+altgr shift keycode  67 = F21
-+altgr shift keycode  68 = F22
-+altgr shift keycode  87 = F23
-+altgr shift keycode  88 = F24
-+altgr control keycode  59 = F25
-+altgr control keycode  60 = F26
-+altgr control keycode  61 = F27
-+altgr control keycode  62 = F28
-+altgr control keycode  63 = F29
-+altgr control keycode  64 = F30
-+altgr control keycode  65 = F31
-+altgr control keycode  66 = F32
-+altgr control keycode  67 = F33
-+altgr control keycode  68 = F34
-+altgr control keycode  87 = F35
-+altgr control keycode  88 = F36
-+#
-+altgr alt keycode  59 = Console_1
-+altgr alt keycode  60 = Console_2
-+altgr alt keycode  61 = Console_3
-+altgr alt keycode  62 = Console_4
-+altgr alt keycode  63 = Console_5
-+altgr alt keycode  64 = Console_6
-+altgr alt keycode  65 = Console_7
-+altgr alt keycode  66 = Console_8
-+altgr alt keycode  67 = Console_9
-+altgr alt keycode  68 = Console_10
-+altgr alt keycode  87 = Console_11
-+altgr alt keycode  88 = Console_12
-+altgr control alt keycode  59 = Console_1
-+altgr control alt keycode  60 = Console_2
-+altgr control alt keycode  61 = Console_3
-+altgr control alt keycode  62 = Console_4
-+altgr control alt keycode  63 = Console_5
-+altgr control alt keycode  64 = Console_6
-+altgr control alt keycode  65 = Console_7
-+altgr control alt keycode  66 = Console_8
-+altgr control alt keycode  67 = Console_9
-+altgr control alt keycode  68 = Console_10
-+altgr control alt keycode  87 = Console_11
-+altgr control alt keycode  88 = Console_12
-+#
-+altgr alt keycode  71 = Ascii_7
-+altgr alt keycode  72 = Ascii_8
-+altgr alt keycode  73 = Ascii_9
-+altgr alt keycode  75 = Ascii_4
-+altgr alt keycode  76 = Ascii_5
-+altgr alt keycode  77 = Ascii_6
-+altgr alt keycode  79 = Ascii_1
-+altgr alt keycode  80 = Ascii_2
-+altgr alt keycode  81 = Ascii_3
-+altgr alt keycode  82 = Ascii_0
-+#
-+altgr alt keycode 103 = KeyboardSignal
-+altgr alt keycode 105 = Decr_Console
-+altgr alt keycode 106 = Incr_Console
-+#
-+altgr shift keycode 104 = Scroll_Backward
-+altgr shift keycode 109 = Scroll_Forward
-+#
-+# altgr control keycode  83 = Boot
-+altgr control alt keycode  83 = Boot
-+# altgr control keycode 111 = Boot
-+altgr control alt keycode 111 = Boot
-+#
-+# an exception - altgr changes the function
-+#
-+altgr   keycode  70 = Show_Registers
-diff --git a/data/keymaps/i386/include/linux-with-modeshift-altgr.inc b/data/keymaps/i386/include/linux-with-modeshift-altgr.inc
-index 29012ba..2a00681 100644
---- a/data/keymaps/i386/include/linux-with-modeshift-altgr.inc
-+++ b/data/keymaps/i386/include/linux-with-modeshift-altgr.inc
-@@ -6,47 +6,27 @@
- #
- # All Linux keys have the same meaning with or without AltGr.
- # No convention for Hex_* has been established.
-+#
-+# Note: shift/control altgr F-key bindings have been removed as CSI keysyms
-+# automatically encode modifier state. For legacy bindings, use
-+# linux-with-modeshift-altgr-legacy.inc instead.
- 
- include "linux-keys-bare"
- 
- keycode 100 = AltGr
- 
--altgr keycode  59 = F1
--altgr keycode  60 = F2
--altgr keycode  61 = F3
--altgr keycode  62 = F4
--altgr keycode  63 = F5
--altgr keycode  64 = F6
--altgr keycode  65 = F7
--altgr keycode  66 = F8
--altgr keycode  67 = F9
--altgr keycode  68 = F10
--altgr keycode  87 = F11
--altgr keycode  88 = F12
--altgr shift keycode  59 = F13
--altgr shift keycode  60 = F14
--altgr shift keycode  61 = F15
--altgr shift keycode  62 = F16
--altgr shift keycode  63 = F17
--altgr shift keycode  64 = F18
--altgr shift keycode  65 = F19
--altgr shift keycode  66 = F20
--altgr shift keycode  67 = F21
--altgr shift keycode  68 = F22
--altgr shift keycode  87 = F23
--altgr shift keycode  88 = F24
--altgr control keycode  59 = F25
--altgr control keycode  60 = F26
--altgr control keycode  61 = F27
--altgr control keycode  62 = F28
--altgr control keycode  63 = F29
--altgr control keycode  64 = F30
--altgr control keycode  65 = F31
--altgr control keycode  66 = F32
--altgr control keycode  67 = F33
--altgr control keycode  68 = F34
--altgr control keycode  87 = F35
--altgr control keycode  88 = F36
-+altgr keycode  59 = Csi_F1
-+altgr keycode  60 = Csi_F2
-+altgr keycode  61 = Csi_F3
-+altgr keycode  62 = Csi_F4
-+altgr keycode  63 = Csi_F5
-+altgr keycode  64 = Csi_F6
-+altgr keycode  65 = Csi_F7
-+altgr keycode  66 = Csi_F8
-+altgr keycode  67 = Csi_F9
-+altgr keycode  68 = Csi_F10
-+altgr keycode  87 = Csi_F11
-+altgr keycode  88 = Csi_F12
- #
- altgr alt keycode  59 = Console_1
- altgr alt keycode  60 = Console_2
 -- 
-2.54.0
+Rgrds, legion
 
