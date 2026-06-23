@@ -1,82 +1,82 @@
 Received: from fout-a4-smtp.messagingengine.com (fout-a4-smtp.messagingengine.com [103.168.172.147])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A0EA3769E3
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 741ABC8EB
 	for <kbd@lists.linux.dev>; Tue, 23 Jun 2026 22:49:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=103.168.172.147
 ARC-Seal:i=1; a=rsa-sha256; d=subspace.kernel.org; s=arc-20240116;
-	t=1782254942; cv=none; b=uNTDpUmoDyRoUvSRfAas+7e0v5IuRSzkcZ9gnDq64dRmVSgWtS6BFd0QptjemOTQWYsHYMFwAaqIghBPz73frVhCnEMoHCZLzpi3j/CRC0GUOFSSoX0hV8q+nZLg5WMyWR13YHHLpUmYwINDuPtc1Ufab+N+wbx7/pFPQA/ycqA=
+	t=1782254942; cv=none; b=KNZeFdhUgbul0eX8zHqHkPhuiC017r/T7ZFVUFLO3Q/ShbnbuW5hzXoFZIQ169jOF6sm1AGIpTObwoJ5N15Nc0umtNXxHEI/5ZldPOdNB9JzDnAFBnueA0eqBgUQKJn31HdAFHzLhJU0BsnNvMWoPIIAYcOvH+GXP3MQkttwpr8=
 ARC-Message-Signature:i=1; a=rsa-sha256; d=subspace.kernel.org;
 	s=arc-20240116; t=1782254942; c=relaxed/simple;
-	bh=uioYYtYNrffMmBV8cQEJO/GnLCT5WQJ0B9Nyh+Awl5c=;
+	bh=yG4ihhUuXwhws8qP3Ja7QIjAr03ZbBFBgsxLvCZLcPs=;
 	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version; b=dnpHY9pI3Q1CY1FXZdxqxYY3EMBgTAZ0IjzFVU2KhTpp2FASuKUmDk63QN1tT4F5LbQL6KA0hwOeMDE06xQzdX1dU1SSsRkJNDmY2PYeecmItXAB8mySfs8LOjM9E4RBFhyXA8VvUhgFOoYq1nU3NCOUjKPyJxfJ4VNa/QPX1d8=
-ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fluxnic.net; spf=pass smtp.mailfrom=fluxnic.net; dkim=pass (2048-bit key) header.d=fluxnic.net header.i=@fluxnic.net header.b=TjB4yXsh; dkim=pass (2048-bit key) header.d=messagingengine.com header.i=@messagingengine.com header.b=C9EzQM+u; arc=none smtp.client-ip=103.168.172.147
+	 MIME-Version; b=rFOjouIfVxuHq0KiZRyaYpbh4mCIlapA/Ea10+zVylZ7quBaYh4aZRIGYRspq7oWD2o+AmQg9Pip0+MBMa45SOKo8dJ7rr9lKzbkgCIHp4+siG5Qr3kUgDNK3ZrP1SCIBW8WOBpVuD92ty+21EvCAsnSWGLPY9rmrBUkGGkv2iA=
+ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fluxnic.net; spf=pass smtp.mailfrom=fluxnic.net; dkim=pass (2048-bit key) header.d=fluxnic.net header.i=@fluxnic.net header.b=TN1qNoNM; dkim=pass (2048-bit key) header.d=messagingengine.com header.i=@messagingengine.com header.b=g3doGhbp; arc=none smtp.client-ip=103.168.172.147
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fluxnic.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fluxnic.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=fluxnic.net header.i=@fluxnic.net header.b="TjB4yXsh";
-	dkim=pass (2048-bit key) header.d=messagingengine.com header.i=@messagingengine.com header.b="C9EzQM+u"
-Received: from phl-compute-07.internal (phl-compute-07.internal [10.202.2.47])
-	by mailfout.phl.internal (Postfix) with ESMTP id F2D13EC0332;
+	dkim=pass (2048-bit key) header.d=fluxnic.net header.i=@fluxnic.net header.b="TN1qNoNM";
+	dkim=pass (2048-bit key) header.d=messagingengine.com header.i=@messagingengine.com header.b="g3doGhbp"
+Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
+	by mailfout.phl.internal (Postfix) with ESMTP id C661AEC0330;
 	Tue, 23 Jun 2026 18:48:59 -0400 (EDT)
 Received: from phl-frontend-01 ([10.202.2.160])
-  by phl-compute-07.internal (MEProxy); Tue, 23 Jun 2026 18:48:59 -0400
+  by phl-compute-01.internal (MEProxy); Tue, 23 Jun 2026 18:48:59 -0400
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fluxnic.net; h=
 	cc:cc:content-transfer-encoding:content-type:date:date:from:from
 	:in-reply-to:in-reply-to:message-id:mime-version:references
 	:reply-to:subject:subject:to:to; s=fm1; t=1782254939; x=
-	1782341339; bh=BVjhOL1T2n2RCSGjIUiF8EZuVypoEAUioSd8Xjevnz8=; b=T
-	jB4yXshMFBOYP2VQot2L4FkbtpwsufeVjvJMqMvhOuWbc09k1lNlOQdGq7KFjusY
-	SYC0eSoEnfo/xxPexa58drCYKdNGLica5/LK8kVmI4IG8F/sw7VIWF8BcMHKmu0C
-	UhaNV1iVSi+zzVYJ6i0wON8o9zzT72lwi1tlxbTMmPcUbvouCZMmS21sWQvolwpx
-	VDEx0AiMGnx1mPBtYJji9ZLN0xaifEk/f6e9ZiNLL7wF72z4w8wFrHNAdp162F5W
-	tRNVaQ851a6J/xgJ+EZs2qWXi23TTRpldmrbVjDHGSQ3IOIvidaUAgMYeyySDXGG
-	4galOkIZNCpg0GfwazH8A==
+	1782341339; bh=MOi8T6mC6UbRODwrQmQ3OGzJalaiqFlYBpxBdXwY0eY=; b=T
+	N1qNoNM3lyatfiurGV2KC4VWKUY68v4EG5YmO58fTNLTu93P5aRkLLlQxn3XcCVZ
+	p/NBDv5VnD5Lvk4nV3jvKwkWX/ItjlxmCm40nFp/DriLeqYyU6XBU1DTwu3QRxcC
+	f7MeNh0igiUFltoAlTB3Uagcin9Pko2HH5NsDg2hPZvrWxPihc7A73kMUF0P+hP9
+	Z0tszBQ4xAwW+svW506dmEwvoYTUD+ZqJIEIZU+jA3PxFuNMqFGL0R8oqcpMQtIo
+	MxW2E4nRHJl/ojiix4GmIA7Od/Dk00QIT6PPjUC8k1mT+QJe7cu4QoFX1ip1ixuG
+	TcFTB0t5h0J9aiXQnui8Q==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:date:date:feedback-id:feedback-id:from:from
 	:in-reply-to:in-reply-to:message-id:mime-version:references
 	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm1; t=1782254939; x=1782341339; bh=B
-	VjhOL1T2n2RCSGjIUiF8EZuVypoEAUioSd8Xjevnz8=; b=C9EzQM+u3F7TaE0w7
-	tdQuHHUFEono6fNQAeTbscn17zrrGvqLJ2l3lMF85qr0WknCQVH2pDaQqWdlncSl
-	YwThqUZNXkowerspKSZsPawiHxtyCuBSb23t4njmPwbImM/QIFZhwRxZZwYIKwIV
-	9mwD5sPkl9V4RuThtybhO59pSq3d1HAys+GTHKzW6O9gzQjz065SDfBWdP5Xk4fi
-	xshgjsDpLwMXX418eqXSaC7Io7ZUg3RZTi0Y4N9fk+mH7VR7ufNR7zewRe2L6s0Q
-	Jbdt3lVkm1C4Uy9RCxjPK86YtEGF1pwe3GNAc5v2dp25wFq/5e8s/sqwT1zvjzV2
-	WmOhw==
-X-ME-Sender: <xms:Ww07ape0NlHmbIkzWWAcByW01gmF8dKQfE4cYQShV2o-YsvdMT8QdA>
-    <xme:Ww07atMtUgCnsGXG_qkNWSvlEXXnhG8IvXCF7YA_LvAMUSMnUQXSofA4aOiCi8WTc
-    maBcLrY4O8fiaw6B7QhQZOnKYbGQUwpfG2CRhEFOP_3D2VaXSXxHkI>
-X-ME-Received: <xmr:Ww07agIL9mTNBcVzh2Hybu9Xik1gO2mJZMuuQuBzCkZUEA46fygd4k7lYglooE5RoK0zugmwEeWQp13D8O5pOn8qOgLO-zYuNi-tmVwXImkNgSw>
-X-ME-Proxy-Cause: dmFkZTEYHsIpcDRXUKE95GQIB09zMznzxIKcSPzYOfH7HybYk55X73GkuKRKj0iHd4r66H
-    joPXoDzQ9kl4eCEQfp3HtiPO82uGDcalyWmK0isYeHQlOfqct6r5C7XIiw/Kl2iU11MdW1
-    z5vt/l7HVDtR+gWBhsKVxt1BzY/0A2hlJ2ePkaZAaPediTCzxu9fJbiQXVi+REqVGm+Lg8
-    x0BJQ0Z9wJed342DeqPpaDRtAFfG/fuby5y4UUKlBxwU0gUHcxbpLN2moAPQ8Ik3oYwObQ
-    Fu9ueaqmE2Z2e1jiInJVnhWtPrgPIvsXBcmqHU6CCO4AlEHruEx+z//YT1V6yIK1p0RLHg
-    AUO2QuFnmGGfT290UcKUMzi42BqQY2HmHmaTYdnn3gosi20vrlnmQRDI/JQBrgpo9oCFIZ
-    3sPJgyhYBknb6M+fOQ1c65Aluz8OL186g+hjU0Uldm39JiXZ8Jf/iOJ5t1Rfmk4ojz5yhD
-    XGxq2B+5FpDWLfG+iKbhQJZoZjByewmafJBmwEMS0DcF4KHTSTw+kjRW1BxC7N1kRjkU/I
-    ilT/hqA9khK9bDs7OxTBZyn/OsA3y1oBsFt6HPwuxIVWc/UMJHs4TaNojssA+SkwQbJsvI
-    Jo0e6LMiBnpFUZ6nCkqgfCE99bCcKB2NF4gkzugEHFjqIF5WYVblujYxxbfQ
-X-ME-Proxy: <xmx:Ww07auHEWBRVXULyIK0PcoZ6T4NYzWvVimhp0mgytCZofsf1IU-Ypg>
-    <xmx:Ww07aoR34PHczwdY-L2CKeTOucy0H6aWGPadLUQwcsOaE-_oglnktQ>
-    <xmx:Ww07aqFmO-v7eEW2QB7K4ddFR5QNywYRc4pgNCSSbsqy0Ar5R6OEfQ>
-    <xmx:Ww07ak8LgJxG2-k41gAH6CF6_T9f5urG2Q7YHZ4DT6STvumS61O3Dg>
-    <xmx:Ww07agPhBG4oZsun_yspO3Osku9Ui0frz_bRQ54R9JGo5l_HN1X5w0Df>
+	:x-me-sender:x-sasl-enc; s=fm1; t=1782254939; x=1782341339; bh=M
+	Oi8T6mC6UbRODwrQmQ3OGzJalaiqFlYBpxBdXwY0eY=; b=g3doGhbpgYHXp8Lff
+	f1cGMq54Slicfso4exvlD01+Yq9XUTcmPx6wehj8X5H5flsgjyWWHhM3CUnwYtpo
+	8W8ZVJ7YnhODlFyzJvIeFpL6LUqJWFn6fURWacvwI3vI0qZxIkeut1IP5IP1cKWY
+	uxxm/aVoXrj/ISin0VLwedfuhRDbgVk4VkCGLmwbMIcAlzzqfB3HzfbqZmRId/UZ
+	IqN+2cWBn61wW1ZtiYah/p91BuY4+GdYffOjKbqThcOfzSVXIt8ULtdQ3sKbR6Hx
+	HI9XKhtfImNgFaOrs6zNsAaWlWPsWdKk7TUvfqjL6gqv5juukTBchNEkGMlHu3iE
+	CFW+g==
+X-ME-Sender: <xms:Ww07ahOVjYn_5pseX0X298nXI8Fhbh2lReGhGbVYqFkZDrHoOJi6Yw>
+    <xme:Ww07ap8qT4VKPrTx_UeSYIypYu9g-KqjWaEh8uQHxv_pDHCUnHzptLSelCixOgBdF
+    rH-2Y6tYoslriOlim9X919pDFnOJdZO30XnioUT3ig80ShU89Y2vg>
+X-ME-Received: <xmr:Ww07at713EMh_CeClhXirYrCznmdPLWVHuymFVdK_IORAPTaItLurFbAvtj0teQ55K1A0ZnWJkPqaxfw_Wqoe2CM_r555nSaBz9W6xAiQlWwb6g>
+X-ME-Proxy-Cause: dmFkZTGYowW2cIHg3NdS7lORcYOXTSJYHYaJ7yS299xL6qVUaBFgu4VxZkfS6GuonzaKs2
+    W1KdmYabTt2gXuGS4w25qWcXT7bby7qwYVH/ds2WcX45aqDrXmw6uPD0GQvO11HEZgj4ZY
+    Px16BxGPwcprTTQdC0o9aFDhfZWf+dG57+RHFjvnAWxMs0kXxgR3ePc0CjXqNM7Apz07i4
+    8EnSjIJGZAlaow1o0IUnuvDbtQVeKe0XZ8H3PsYkjlu0483to2Og8pdA5CJwW/61s/ieTl
+    KLtXzLXoHOqs+yJji1yNQ1ph+1uwWyCijF+nmmwH6UlVyd+c0HlZfX2zbLKcXYIBeEuLlQ
+    mfymq8un4Qt8LGXGa18Z3wX7wo4ZlHAN+PbqjRU8D+cSnRvtGG+nMClwmsko0axfDSYhqy
+    kR5RXd/H00Pnfw0NKo0KlknfDMewVn54zfpekQmy1gwdVOlnFbwCDIScQU0MxbYf35wglb
+    OlADHRQQHX4Un6RejkdTET2QucFrhTSn3CUZaxctqY/x5NgMYXF/g9aWmE5HbiHb3DtHXK
+    FFy+4A6ixjRq5C/AMC91WS5/wFLlzKrpyTIeDwNOGNKgbn//q0pKpfi50ZSzx7FjsHBDGp
+    cs/5xd9esgwbJV2OHwi/EFY8s4VHX2fC46jSJW27rA9N9UYsb5o0QXQjVwhw
+X-ME-Proxy: <xmx:Ww07ao1sfL7aeWtmXiav2hrNFYVnAbOzgVCZ_cgNUqtmDsT2NwiSEg>
+    <xmx:Ww07asBjQyYri0t6Ni9FnRoZwZ82glcoSipWANw7pKWvv1voXJf0MQ>
+    <xmx:Ww07ai3k5-hUEVtIEvsyHakwLp5-B5UpbN66BUbpZo_wyn6_CIq9dQ>
+    <xmx:Ww07autHzbwc81KBfJ2mhegLcv9pnmg4kSRuvDPpkuKOPOn0bxm7nw>
+    <xmx:Ww07aj9p1Eqai222u5d5VouBNkaX-HEnW0Ohn-FprGslSK0VciGcxjnL>
 Feedback-ID: i58514971:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
  23 Jun 2026 18:48:59 -0400 (EDT)
 Received: from xanadu.lan (_gateway [192.168.1.1])
-	by yoda.fluxnic.net (Postfix) with ESMTPSA id 0EE5C169AD72;
-	Tue, 23 Jun 2026 18:48:59 -0400 (EDT)
+	by yoda.fluxnic.net (Postfix) with ESMTPSA id EA619169AD71;
+	Tue, 23 Jun 2026 18:48:58 -0400 (EDT)
 From: Nicolas Pitre <nico@fluxnic.net>
 To: kbd@lists.linux.dev
 Cc: gladkov.alexey@gmail.com
-Subject: [PATCH v2 3/3] keymaps: add opt-in CSI overlay and load it when the kernel supports it
-Date: Tue, 23 Jun 2026 18:48:58 -0400
-Message-ID: <20260623224858.3249421-4-nico@fluxnic.net>
+Subject: [PATCH v2 2/3] Add kbd-terminfo-fixup script and systemd service
+Date: Tue, 23 Jun 2026 18:48:57 -0400
+Message-ID: <20260623224858.3249421-3-nico@fluxnic.net>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20260623224858.3249421-1-nico@fluxnic.net>
 References: <20260623224858.3249421-1-nico@fluxnic.net>
@@ -88,322 +88,374 @@ List-Unsubscribe: <mailto:kbd+unsubscribe@lists.linux.dev>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The KT_CSI keysyms only work on Linux 7.1 and later. Converting the
-shared include files (linux-keys-bare.inc and friends) in place would
-silently switch every keymap that includes them to CSI sequences, which
-regress the function and navigation keys on older kernels: on a Unicode
-console the keys produce nothing, and on a non-Unicode console loadkeys
-reports errors. Since kbd is updated independently of the kernel, this
-would break existing installs.
+This script handles two terminfo mismatches with the linux terminal:
 
-Instead, keep the default include files as the traditional (legacy)
-bindings and add an opt-in overlay, linux-keys-csi.inc, that rebinds the
-function keys (F1-F12) and navigation keys (Home, End, Insert, Delete,
-PageUp, PageDown) to the Csi_* keysyms. It carries no "keymaps" line so
-loadkeys merges it onto an existing keymap rather than clearing unrelated
-tables, and it only sets the specific (modifier, keycode) entries it
-needs: the legacy F13-F36 shift/control bindings are overridden, while
-Alt/Control+Alt console switching and the Shift+PageUp/PageDown scroll
-bindings are left intact.
+1. The Linux console has a long-standing discrepancy where F1-F5 use
+   non-standard sequences (\e[[A through \e[[E) while F6 and above use
+   standard CSI sequences (\e[17~ etc.). The new Csi_F1 through Csi_F5
+   keysyms (Linux kernel 7.1 and later) fix this by making F1-F5 use
+   CSI sequences as well (\e[11~ through \e[15~). However, the terminfo
+   entry for "linux" still expects the old sequences, causing
+   applications to not recognize F1-F5.
 
-Two ways to use it:
+2. The Backtab keysym produces the standard backtab sequence \e[Z,
+   but the linux terminfo entry expects \e^I (ESC + Tab).
 
-  - Include it after linux-keys-bare in a custom keymap:
-        include "linux-keys-bare"
-        include "linux-keys-csi"
+Some applications may recognize these sequences regardless of terminfo,
+but not all do. The kbd-terminfo-fixup script ensures consistent
+behavior across all terminfo-aware applications by detecting Csi_F*
+and Backtab keysyms in the current keymap (via dumpkeys) and installing
+an updated "linux" terminfo entry in /etc/terminfo/.
 
-  - Let kbd-terminfo-fixup apply it at boot. The script now detects
-    whether the running kernel supports KT_CSI (by version, since a
-    runtime probe is unreliable on Unicode consoles) and, if so, loads
-    the overlay before reconciling terminfo. For the same reason it only
-    updates the terminfo F1-F5 entries when the kernel honors KT_CSI;
-    Backtab works on any kernel and is always reconciled.
-    KBD_FORCE_CSI=1/0 overrides the detection for backported kernels. If
-    the script is not installed, or the kernel is older than 7.1, the
-    legacy bindings remain in effect.
+The override is always rebuilt from the distribution's pristine
+terminfo entry (looked up in /usr/share/terminfo, /lib/terminfo or
+/usr/lib/terminfo) rather than from the active search path, so the
+script never feeds on its own output and fixups that are no longer
+needed are automatically dropped when the keymap changes. Rewrites
+are skipped when the installed override is already up to date.
 
-This makes the migration safe by construction: nothing changes for
-systems on pre-7.1 kernels, and the modifier-aware keys are enabled only
-where the kernel can honor them.
+The generated entry is tagged with a "(kbd-terminfo-fixup)" marker in
+its terminfo description field. An /etc/terminfo/l/linux file without
+that marker is treated as the administrator's own and is never
+overwritten or removed.
+
+A systemd service unit is provided to run this automatically at boot,
+after systemd-vconsole-setup.service loads the keymap. The service is
+only installed when systemd is detected. The unit file is generated
+at make time so that the libexec path is fully expanded.
+
+Configure options:
+  --with-systemdsystemunitdir=DIR  Set systemd unit directory
+                                   (auto-detected via pkg-config)
 
 Signed-off-by: Nicolas Pitre <nico@fluxnic.net>
 ---
- contrib/kbd-terminfo-fixup                   | 117 ++++++++++++++++---
- contrib/kbd-terminfo-fixup.service.in        |   2 +-
- data/keymaps/i386/include/linux-keys-csi.inc |  83 +++++++++++++
- 3 files changed, 183 insertions(+), 19 deletions(-)
- create mode 100644 data/keymaps/i386/include/linux-keys-csi.inc
+ .gitignore                            |   1 +
+ Makefile.am                           |  16 ++
+ configure.ac                          |  18 +++
+ contrib/kbd-terminfo-fixup            | 222 ++++++++++++++++++++++++++
+ contrib/kbd-terminfo-fixup.service.in |  13 ++
+ 5 files changed, 270 insertions(+)
+ create mode 100755 contrib/kbd-terminfo-fixup
+ create mode 100644 contrib/kbd-terminfo-fixup.service.in
 
+diff --git a/.gitignore b/.gitignore
+index 539fe88..4f4913f 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -105,3 +105,4 @@ tests/libkbdfile/libkbdfile-test[0-9][0-9]
+ tests/libkeymap/libkeymap-test[0-9][0-9]
+ tests/libkfont/libkfont-test[0-9][0-9]
+ tests/testsuite
++contrib/kbd-terminfo-fixup.service
+diff --git a/Makefile.am b/Makefile.am
+index f722e97..9eafcae 100644
+--- a/Makefile.am
++++ b/Makefile.am
+@@ -33,6 +33,22 @@ EXTRA_DIST = \
+ 	CREDITS \
+ 	contrib docs
+ 
++pkglibexec_SCRIPTS = contrib/kbd-terminfo-fixup
++
++if HAVE_SYSTEMD
++systemdsystemunit_DATA = contrib/kbd-terminfo-fixup.service
++endif
++
++# Substitute directory variables at make time so they are fully
++# expanded (configure would leave ${exec_prefix} unexpanded).
++contrib/kbd-terminfo-fixup.service: contrib/kbd-terminfo-fixup.service.in Makefile
++	$(AM_V_GEN)$(MKDIR_P) contrib && \
++	$(SED) -e 's|@libexecdir[@]|$(libexecdir)|g' \
++	       -e 's|@PACKAGE[@]|$(PACKAGE)|g' \
++	       $(srcdir)/contrib/kbd-terminfo-fixup.service.in > $@
++
++CLEANFILES = contrib/kbd-terminfo-fixup.service
++
+ SUBDIRS = src data po docs
+ if BUILD_TESTS
+ SUBDIRS += tests
+diff --git a/configure.ac b/configure.ac
+index ffd67fe..a3f30ec 100644
+--- a/configure.ac
++++ b/configure.ac
+@@ -368,6 +368,22 @@ AS_IF([test "x$USE_XKB" != xno],
+ 	[USE_XKB=no])
+ AM_CONDITIONAL(USE_XKB, test "$USE_XKB" = "yes")
+ 
++AC_ARG_WITH([systemdsystemunitdir],
++	[AS_HELP_STRING([--with-systemdsystemunitdir=DIR],
++			[directory for systemd service files @<:@default=auto@:>@])],
++	[],
++	[with_systemdsystemunitdir=auto]
++)
++AS_IF([test "$with_systemdsystemunitdir" = "auto"], [
++	PKG_CHECK_VAR([systemdsystemunitdir], [systemd], [systemdsystemunitdir],
++		[with_systemdsystemunitdir="$systemdsystemunitdir"],
++		[with_systemdsystemunitdir=no])
++])
++AS_IF([test "$with_systemdsystemunitdir" != "no"], [
++	AC_SUBST([systemdsystemunitdir], [$with_systemdsystemunitdir])
++])
++AM_CONDITIONAL(HAVE_SYSTEMD, test "$with_systemdsystemunitdir" != "no")
++
+ AC_MSG_NOTICE([generation of Makefiles...])
+ 
+ # Remove -h (dereference) from am__tar
+@@ -431,4 +447,6 @@ AC_MSG_RESULT([
+ 	standalone libkeymap:   ${BUILD_LIBKEYMAP}
+ 	standalone libkfont:    ${BUILD_LIBKFONT}
+ 	xkb support:            ${USE_XKB}
++
++	systemd unit dir:       ${with_systemdsystemunitdir}
+ ])
 diff --git a/contrib/kbd-terminfo-fixup b/contrib/kbd-terminfo-fixup
-index 965460d..8cf4188 100755
---- a/contrib/kbd-terminfo-fixup
-+++ b/contrib/kbd-terminfo-fixup
-@@ -1,21 +1,35 @@
- #!/bin/sh
--# kbd-terminfo-fixup - Update terminfo when new kbd keysym bindings are used
-+# kbd-terminfo-fixup - Enable modifier-aware console keys and reconcile terminfo
- #
--# This script handles two terminfo mismatches:
-+# This script does two things, in order:
- #
--# 1. The Linux console has a long-standing discrepancy where F1-F5 use
--#    non-standard sequences (\e[[A through \e[[E) while F6 and above use
--#    standard CSI sequences. The Csi_F1 through Csi_F5 keysyms fix this.
-+# A. Keymap upgrade (kernel-aware migration).
-+#    If the running kernel supports the KT_CSI keysym type (Linux 7.1 and
-+#    later), it loads the linux-keys-csi.inc overlay, rebinding the
-+#    function and navigation keys to modifier-aware CSI sequences. The
-+#    default keymaps ship the traditional (legacy) bindings, so a system
-+#    running an older kernel - or one where this script is not installed -
-+#    keeps working unchanged. The CSI variant is enabled at runtime only
-+#    where the kernel can honor it. Set KBD_FORCE_CSI=1 (or =0) to force
-+#    the overlay on (or off) regardless of the kernel version.
- #
--# 2. The Backtab keysym produces the standard \e[Z sequence, but the
--#    linux terminfo entry expects \e^I (ESC + Tab).
-+# B. Terminfo reconciliation. Two console sequences do not match the
-+#    stock "linux" terminfo entry:
- #
--# This script detects when these keysyms are in use and installs a
--# modified "linux" terminfo entry in /etc/terminfo so applications can
--# correctly recognize them.
-+#    1. The Linux console has a long-standing discrepancy where F1-F5 use
-+#       non-standard sequences (\e[[A through \e[[E) while F6 and above
-+#       use standard CSI sequences. The Csi_F1 through Csi_F5 keysyms fix
-+#       this.
- #
--# The override is always rebuilt from the distribution's pristine entry
--# (never from the active search path, which may include a previous
-+#    2. The Backtab keysym produces the standard \e[Z sequence, but the
-+#       linux terminfo entry expects \e^I (ESC + Tab).
-+#
-+#    This script detects when these keysyms are in use (after the overlay
-+#    above, if any) and installs a modified "linux" terminfo entry in
-+#    /etc/terminfo so applications can correctly recognize them.
-+#
-+# The terminfo override is always rebuilt from the distribution's pristine
-+# entry (never from the active search path, which may include a previous
- # override), so fixups that are no longer needed are automatically
- # dropped when the keymap changes. The generated entry is tagged with a
- # "(kbd-terminfo-fixup)" marker in its description; an existing
-@@ -29,7 +43,8 @@
- # Usage: kbd-terminfo-fixup [--update | --remove | --check]
- #
- # Options:
--#   --update    Create/update terminfo if CSI keysyms detected (default)
-+#   --update    Apply the CSI overlay if supported, then create/update
-+#               terminfo if CSI keysyms are detected (default)
- #   --remove    Remove system terminfo override
- #   --check     Check if CSI keysyms are in use (exit 0 if yes)
- 
-@@ -38,6 +53,50 @@ set -e
- TERMINFO_DIR="${TERMINFO_DIR:-/etc/terminfo}"
- MARKER="kbd-terminfo-fixup"
- 
-+# Keymap overlay loaded by name from the kbd keymap search path. The
-+# ".inc" is given explicitly because loadkeys only auto-appends .map/.kmap.
-+OVERLAY_KEYMAP="linux-keys-csi.inc"
-+
-+# Return success if the running kernel supports the KT_CSI keysym type.
-+# KT_CSI and modifier-aware cursor keys were added in Linux 7.1. A runtime
-+# probe is unreliable (an old kernel silently accepts unknown keysym types
-+# on a Unicode-mode console), so gate on the kernel version, with an
-+# override for backports.
-+kernel_supports_csi() {
-+    case "${KBD_FORCE_CSI:-}" in
-+        1|yes|true)  return 0 ;;
-+        0|no|false)  return 1 ;;
-+    esac
-+    kver=$(uname -r)
-+    kmaj=${kver%%.*}
-+    krest=${kver#*.}
-+    kmin=${krest%%.*}
-+    # Keep only the leading digits (e.g. "1-rc8" -> "1")
-+    kmaj=${kmaj%%[!0-9]*}
-+    kmin=${kmin%%[!0-9]*}
-+    if [ -z "$kmaj" ]; then return 1; fi
-+    if [ -z "$kmin" ]; then kmin=0; fi
-+    if [ "$kmaj" -gt 7 ]; then
-+        return 0
-+    fi
-+    if [ "$kmaj" -eq 7 ] && [ "$kmin" -ge 1 ]; then
-+        return 0
-+    fi
-+    return 1
-+}
-+
-+# Apply the modifier-aware CSI keymap overlay if the kernel supports it.
-+# Best effort: never fail the boot if the overlay cannot be loaded.
-+apply_csi_overlay() {
-+    kernel_supports_csi || return 0
-+    command -v loadkeys >/dev/null 2>&1 || return 0
-+    if loadkeys "$OVERLAY_KEYMAP" >/dev/null 2>&1; then
-+        echo "Applied CSI keymap overlay ($OVERLAY_KEYMAP)"
-+    else
-+        echo "Warning: kernel supports KT_CSI but loading $OVERLAY_KEYMAP failed" >&2
-+    fi
-+}
-+
- # Check which Csi_F1-F5 keysyms are in use
- # (-w prevents e.g. Csi_F11 from matching as Csi_F1)
- detect_csi_keys() {
-@@ -91,13 +150,26 @@ do_check() {
- do_update() {
-     target="${TERMINFO_DIR}/l/linux"
- 
-+    # Step A: enable the CSI keymap where the kernel supports it. Done
-+    # before detection so the terminfo update below sees the freshly
-+    # bound Csi_* keysyms. This is independent of terminfo ownership.
-+    apply_csi_overlay
-+
-     # Never touch an override file we did not create
-     if [ -f "$target" ] && ! override_is_ours; then
-         echo "$target was not created by this script; leaving it alone"
-         return 0
-     fi
- 
--    csi_keys=$(detect_csi_keys)
-+    # The Csi_F* terminfo fix only makes sense when the kernel honors
-+    # KT_CSI; otherwise those keys emit nothing and kf1-5 must stay at the
-+    # legacy sequences. Backtab is an ordinary string keysym that works on
-+    # any kernel, so it is always considered.
-+    if kernel_supports_csi; then
-+        csi_keys=$(detect_csi_keys)
-+    else
-+        csi_keys=
-+    fi
-     backtab=$(detect_backtab)
- 
-     if [ -z "$csi_keys" ] && [ -z "$backtab" ]; then
-@@ -176,15 +248,24 @@ show_usage() {
-     cat <<EOF
- Usage: kbd-terminfo-fixup [--update | --remove | --check]
- 
--Update system terminfo when new kbd keysym bindings are used.
-+Enable modifier-aware console keys and reconcile the terminfo entry.
- 
- Options:
--  --update    Create/update terminfo if new keysyms detected, or remove
--              the override if not (default)
-+  --update    Apply the CSI keymap overlay if the running kernel supports
-+              KT_CSI (Linux 7.1+), then create/update terminfo if new
-+              keysyms are detected, or remove the override if not (default)
-   --remove    Remove system terminfo override
-   --check     Check if new keysyms are in use
- 
--This script handles two cases:
-+Environment:
-+  KBD_FORCE_CSI   Set to 1 to force the CSI keymap overlay on, or 0 to
-+                  force it off, regardless of the detected kernel version.
-+
-+The CSI keymap overlay (linux-keys-csi.inc) rebinds the function and
-+navigation keys to modifier-aware CSI sequences. The default keymaps keep
-+the traditional bindings, so older kernels are unaffected.
-+
-+This script also handles two terminfo cases:
- 
- 1. The Linux console has a long-standing discrepancy where F1-F5 use
-    non-standard sequences (\e[[A through \e[[E) while F6 and above use
-diff --git a/contrib/kbd-terminfo-fixup.service.in b/contrib/kbd-terminfo-fixup.service.in
-index df9591e..6f86e8b 100644
---- a/contrib/kbd-terminfo-fixup.service.in
-+++ b/contrib/kbd-terminfo-fixup.service.in
-@@ -1,5 +1,5 @@
- [Unit]
--Description=Update terminfo for CSI function keys
-+Description=Enable modifier-aware console keys and update terminfo
- Documentation=man:keymaps(5)
- After=systemd-vconsole-setup.service
- ConditionPathExists=/dev/tty0
-diff --git a/data/keymaps/i386/include/linux-keys-csi.inc b/data/keymaps/i386/include/linux-keys-csi.inc
-new file mode 100644
-index 0000000..d600fbe
+new file mode 100755
+index 0000000..965460d
 --- /dev/null
-+++ b/data/keymaps/i386/include/linux-keys-csi.inc
-@@ -0,0 +1,83 @@
-+# Modifier-aware CSI variant of the function and navigation keys.
++++ b/contrib/kbd-terminfo-fixup
+@@ -0,0 +1,222 @@
++#!/bin/sh
++# kbd-terminfo-fixup - Update terminfo when new kbd keysym bindings are used
 +#
-+# This is an opt-in overlay for the keys defined in linux-keys-bare.inc.
-+# It rebinds the function keys (F1-F12) and the navigation keys (Home,
-+# End, Insert, Delete, PageUp, PageDown) to the Csi_* keysyms, which
-+# produce standard CSI sequences and let the kernel encode the modifier
-+# state (Shift, Control, Alt) into the emitted sequence.
++# This script handles two terminfo mismatches:
 +#
-+# This requires Linux kernel 7.1 or later (KT_CSI support). On older
-+# kernels these keysyms have no effect, so this file is NOT included by
-+# the default keymaps. There are two ways to use it:
++# 1. The Linux console has a long-standing discrepancy where F1-F5 use
++#    non-standard sequences (\e[[A through \e[[E) while F6 and above use
++#    standard CSI sequences. The Csi_F1 through Csi_F5 keysyms fix this.
 +#
-+#   - Include it after linux-keys-bare in your own keymap, e.g.
-+#       include "linux-keys-bare"
-+#       include "linux-keys-csi"
++# 2. The Backtab keysym produces the standard \e[Z sequence, but the
++#    linux terminfo entry expects \e^I (ESC + Tab).
 +#
-+#   - Let the kbd-terminfo-fixup boot service load it automatically; it
-+#     does so only when the running kernel supports KT_CSI.
++# This script detects when these keysyms are in use and installs a
++# modified "linux" terminfo entry in /etc/terminfo so applications can
++# correctly recognize them.
 +#
-+# Designed to be loaded as an overlay on top of an already loaded keymap:
-+# it deliberately has no "keymaps" line so that loadkeys merges it rather
-+# than clearing unrelated tables.
++# The override is always rebuilt from the distribution's pristine entry
++# (never from the active search path, which may include a previous
++# override), so fixups that are no longer needed are automatically
++# dropped when the keymap changes. The generated entry is tagged with a
++# "(kbd-terminfo-fixup)" marker in its description; an existing
++# /etc/terminfo/l/linux without that marker is considered the
++# administrator's own and is never modified or removed.
++#
++# Some applications may recognize these sequences regardless of terminfo,
++# but not all do. This ensures consistent behavior across all
++# terminfo-aware applications.
++#
++# Usage: kbd-terminfo-fixup [--update | --remove | --check]
++#
++# Options:
++#   --update    Create/update terminfo if CSI keysyms detected (default)
++#   --remove    Remove system terminfo override
++#   --check     Check if CSI keysyms are in use (exit 0 if yes)
 +
-+#
-+# Function keys F1-F12.
-+#
-+# The plain entry selects the CSI sequence; the kernel adds the modifier
-+# parameter at runtime. The shift and control entries are set explicitly
-+# to override the legacy F13-F36 bindings from linux-keys-bare.inc (the
-+# kernel still encodes the held modifier). Alt and Control+Alt are left
-+# untouched so that console switching keeps working.
-+#
-+plain   keycode  59 = Csi_F1
-+shift   keycode  59 = Csi_F1
-+control keycode  59 = Csi_F1
-+plain   keycode  60 = Csi_F2
-+shift   keycode  60 = Csi_F2
-+control keycode  60 = Csi_F2
-+plain   keycode  61 = Csi_F3
-+shift   keycode  61 = Csi_F3
-+control keycode  61 = Csi_F3
-+plain   keycode  62 = Csi_F4
-+shift   keycode  62 = Csi_F4
-+control keycode  62 = Csi_F4
-+plain   keycode  63 = Csi_F5
-+shift   keycode  63 = Csi_F5
-+control keycode  63 = Csi_F5
-+plain   keycode  64 = Csi_F6
-+shift   keycode  64 = Csi_F6
-+control keycode  64 = Csi_F6
-+plain   keycode  65 = Csi_F7
-+shift   keycode  65 = Csi_F7
-+control keycode  65 = Csi_F7
-+plain   keycode  66 = Csi_F8
-+shift   keycode  66 = Csi_F8
-+control keycode  66 = Csi_F8
-+plain   keycode  67 = Csi_F9
-+shift   keycode  67 = Csi_F9
-+control keycode  67 = Csi_F9
-+plain   keycode  68 = Csi_F10
-+shift   keycode  68 = Csi_F10
-+control keycode  68 = Csi_F10
-+plain   keycode  87 = Csi_F11
-+shift   keycode  87 = Csi_F11
-+control keycode  87 = Csi_F11
-+plain   keycode  88 = Csi_F12
-+shift   keycode  88 = Csi_F12
-+control keycode  88 = Csi_F12
++set -e
 +
-+#
-+# Navigation keys.
-+#
-+# A single plain entry is enough: the kernel falls back to it for any
-+# held modifier and encodes the modifier into the sequence. Shift+PageUp
-+# and Shift+PageDown are left as the console scroll actions defined in
-+# linux-keys-bare.inc.
-+#
-+plain keycode 110 = Csi_Insert
-+plain keycode 102 = Csi_Home
-+plain keycode 104 = Csi_PgUp
-+plain keycode 111 = Csi_Delete
-+plain keycode 107 = Csi_End
-+plain keycode 109 = Csi_PgDn
++TERMINFO_DIR="${TERMINFO_DIR:-/etc/terminfo}"
++MARKER="kbd-terminfo-fixup"
++
++# Check which Csi_F1-F5 keysyms are in use
++# (-w prevents e.g. Csi_F11 from matching as Csi_F1)
++detect_csi_keys() {
++    dumpkeys 2>/dev/null | grep -woE 'Csi_F[1-5]' | sort -u
++}
++
++# Check if Backtab keysym is in use
++detect_backtab() {
++    if dumpkeys 2>/dev/null | grep -qw 'Backtab'; then
++        echo "Backtab"
++    fi
++}
++
++# The compiled entry stores the description string verbatim, so the
++# marker added by this script can be detected with a plain grep.
++override_is_ours() {
++    grep -q "(${MARKER})" "${TERMINFO_DIR}/l/linux" 2>/dev/null
++}
++
++# Print the distribution's pristine "linux" entry, one capability per
++# line, bypassing $TERMINFO_DIR so we never read back our own override.
++pristine_entry() {
++    for dir in /usr/share/terminfo /lib/terminfo /usr/lib/terminfo; do
++        if [ -e "$dir/l/linux" ]; then
++            TERMINFO="$dir" infocmp -1 -x linux 2>/dev/null || true
++            return 0
++        fi
++    done
++    # Unusual layout: fall back to the default search path
++    infocmp -1 -x linux 2>/dev/null || true
++}
++
++# Tag the entry description so we can recognize our own override later
++add_marker() {
++    sed "/^linux|/{/(${MARKER})/!s/,\$/ (${MARKER}),/;}"
++}
++
++do_check() {
++    csi_keys=$(detect_csi_keys)
++    backtab=$(detect_backtab)
++    if [ -n "$csi_keys" ] || [ -n "$backtab" ]; then
++        [ -n "$csi_keys" ] && echo "CSI function keys in use: $csi_keys"
++        [ -n "$backtab" ] && echo "Backtab keysym in use"
++        return 0
++    else
++        echo "No CSI function keys (F1-F5) or Backtab detected"
++        return 1
++    fi
++}
++
++do_update() {
++    target="${TERMINFO_DIR}/l/linux"
++
++    # Never touch an override file we did not create
++    if [ -f "$target" ] && ! override_is_ours; then
++        echo "$target was not created by this script; leaving it alone"
++        return 0
++    fi
++
++    csi_keys=$(detect_csi_keys)
++    backtab=$(detect_backtab)
++
++    if [ -z "$csi_keys" ] && [ -z "$backtab" ]; then
++        # No CSI keys or Backtab - remove override if present
++        do_remove quiet
++        return 0
++    fi
++
++    pristine=$(pristine_entry)
++    if [ -z "$pristine" ]; then
++        echo "Cannot read the 'linux' terminfo entry" >&2
++        return 1
++    fi
++
++    # Build the desired entry from the pristine one
++    sed_expr=""
++    for key in $csi_keys; do
++        fnum="${key#Csi_F}"
++        # Csi_Fn produces \E[1n~ for n in 1..5
++        sed_expr="${sed_expr}s/kf${fnum}=[^,]*/kf${fnum}=\\\\E[1${fnum}~/;"
++    done
++    if [ -n "$backtab" ]; then
++        sed_expr="${sed_expr}s/kcbt=[^,]*/kcbt=\\\\E[Z/;"
++    fi
++
++    desired=$(printf '%s\n' "$pristine" | sed "$sed_expr")
++
++    if [ "$desired" = "$pristine" ]; then
++        # The distribution entry already has the right sequences
++        do_remove quiet
++        echo "Terminfo already has correct sequences"
++        return 0
++    fi
++
++    desired=$(printf '%s\n' "$desired" | add_marker)
++
++    # Skip rewriting if our existing override is already up to date
++    if [ -f "$target" ]; then
++        current=$(TERMINFO="$TERMINFO_DIR" infocmp -1 -x linux 2>/dev/null | grep -v '^#' || true)
++        if [ "$(printf '%s\n' "$desired" | grep -v '^#' || true)" = "$current" ]; then
++            echo "Terminfo already up to date"
++            return 0
++        fi
++    fi
++
++    echo "Updating terminfo for:" $csi_keys $backtab
++
++    # Create terminfo directory if needed
++    mkdir -p "${TERMINFO_DIR}/l"
++
++    # Compile the modified terminfo
++    printf '%s\n' "$desired" | tic -x -o "$TERMINFO_DIR" -
++
++    echo "Terminfo updated in $target"
++}
++
++do_remove() {
++    quiet="${1:-}"
++    target="${TERMINFO_DIR}/l/linux"
++    if [ ! -f "$target" ]; then
++        [ "$quiet" = "quiet" ] || echo "No system terminfo override found"
++        return 0
++    fi
++    if ! override_is_ours; then
++        [ "$quiet" = "quiet" ] || echo "$target was not created by this script; leaving it alone"
++        return 0
++    fi
++    rm -f "$target"
++    [ "$quiet" = "quiet" ] || echo "Removed $target"
++    # Clean up the subdirectory if empty, but leave $TERMINFO_DIR
++    # itself alone: it usually belongs to the distribution
++    rmdir "${TERMINFO_DIR}/l" 2>/dev/null || true
++}
++
++show_usage() {
++    cat <<EOF
++Usage: kbd-terminfo-fixup [--update | --remove | --check]
++
++Update system terminfo when new kbd keysym bindings are used.
++
++Options:
++  --update    Create/update terminfo if new keysyms detected, or remove
++              the override if not (default)
++  --remove    Remove system terminfo override
++  --check     Check if new keysyms are in use
++
++This script handles two cases:
++
++1. The Linux console has a long-standing discrepancy where F1-F5 use
++   non-standard sequences (\e[[A through \e[[E) while F6 and above use
++   standard CSI sequences (\e[17~ etc.). The Csi_F1 through Csi_F5 keysyms
++   fix this by making F1-F5 use CSI sequences (\e[11~ through \e[15~).
++
++2. The Backtab keysym produces the standard backtab sequence \e[Z,
++   but the linux terminfo entry expects \e^I (ESC + Tab).
++
++This script detects when these keysyms are in use and installs a
++modified "linux" terminfo entry accordingly.
++
++Some applications may recognize these sequences regardless of terminfo,
++but not all do. This ensures consistent behavior across all
++terminfo-aware applications.
++
++The modified entry is rebuilt from the distribution's pristine terminfo
++entry, installed to /etc/terminfo/ (which takes precedence over the
++default system entry), and tagged with a "($MARKER)" marker
++in its description. An /etc/terminfo/l/linux file without that marker
++is treated as the administrator's own and is never touched.
++EOF
++}
++
++case "${1:---update}" in
++    --update)  do_update ;;
++    --remove)  do_remove ;;
++    --check)   do_check ;;
++    --help|-h) show_usage ;;
++    *)
++        echo "Unknown option: $1" >&2
++        show_usage >&2
++        exit 1
++        ;;
++esac
+diff --git a/contrib/kbd-terminfo-fixup.service.in b/contrib/kbd-terminfo-fixup.service.in
+new file mode 100644
+index 0000000..df9591e
+--- /dev/null
++++ b/contrib/kbd-terminfo-fixup.service.in
+@@ -0,0 +1,13 @@
++[Unit]
++Description=Update terminfo for CSI function keys
++Documentation=man:keymaps(5)
++After=systemd-vconsole-setup.service
++ConditionPathExists=/dev/tty0
++
++[Service]
++Type=oneshot
++ExecStart=@libexecdir@/@PACKAGE@/kbd-terminfo-fixup --update
++RemainAfterExit=yes
++
++[Install]
++WantedBy=multi-user.target
 -- 
 2.54.0
 
