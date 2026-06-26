@@ -1,178 +1,111 @@
-Received: from smtp.kernel.org (aws-us-west-2-korg-mail-alma10-1.taild15c8.ts.net [100.103.45.18])
+Received: from fout-b2-smtp.messagingengine.com (fout-b2-smtp.messagingengine.com [202.12.124.145])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F692260580
-	for <kbd@lists.linux.dev>; Thu, 25 Jun 2026 21:40:29 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=100.103.45.18
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A773385539
+	for <kbd@lists.linux.dev>; Fri, 26 Jun 2026 02:36:42 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=202.12.124.145
 ARC-Seal:i=1; a=rsa-sha256; d=subspace.kernel.org; s=arc-20240116;
-	t=1782423630; cv=none; b=mL9M7Cyv/GJbNnv3ZtnLzj3fJkKFdUD9zvQHiIFhaaXkjm1LjcDKt2e8t2V08wE6ayYVJ2ozYVdvsP/x1I3OAo4/mZfwcagCGNhh7qx5Gt+pXiJKGLKlF0PbgCUSlf4jaa3MBqV2Ba0/hQ7/ZP3lQ/v6FFeDMIC2NEEh5BZH3+M=
+	t=1782441408; cv=none; b=NZvBNv/vtJ8LzZnlg7Uj8WJwrD8ikpYTlTR5+BOFGAcagGw41QE4ONU0pqRFePmbwnzWj+7tJhnpMIGN2rA6yWFKo8INYJ+dfVPNHR/V7B2HdfN92b7IkdBDs8TlI3oThmQlczDQ1g/DZfrJ7BN9lvLTP4CaLS4SO0umEmUd3OQ=
 ARC-Message-Signature:i=1; a=rsa-sha256; d=subspace.kernel.org;
-	s=arc-20240116; t=1782423630; c=relaxed/simple;
-	bh=IoX8lpp0XSx+0aoZXVjrm+SdiMoOH2/zL6KiYhC39yE=;
-	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To; b=dQilQRefzk/vGFXOlH2h6azkzy6wL69eqMvgbLUdXF/m+nDQ606buplSqG9V6p1irAn69P3HcFPibTpqXmrKdzLsXXMfi5eau9BdoGACVJMs5bFOatAclHKDPmefV8l8wEtG8myQAaMsQfdOeDst15BqXbsz1meNCzKfrNcyNAk=
-ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.b=UUitfShS; arc=none smtp.client-ip=100.103.45.18
+	s=arc-20240116; t=1782441408; c=relaxed/simple;
+	bh=rMyBsmZDbqLfvbUzzNzqQoCJlsOEPwvk11kmaGyDEFI=;
+	h=Date:From:To:cc:Subject:In-Reply-To:Message-ID:References:
+	 MIME-Version:Content-Type; b=jv8cu/HOFjekcjGepOFPUM+kT82/MlZvLfskxkewlHn6amF5j9CflO/OfhLMwP1UQfy2QALeiH5Js2TDEI9AXgT9XrhyMueAURQfFwogaDTGpdHlZaCwFbh7DSe1YxIpUCJmodU+zygmCfVe8sS7i4NHOo4hRO6WZn+i1BPc90Y=
+ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fluxnic.net; spf=pass smtp.mailfrom=fluxnic.net; dkim=pass (2048-bit key) header.d=fluxnic.net header.i=@fluxnic.net header.b=GFwISXvP; dkim=pass (2048-bit key) header.d=messagingengine.com header.i=@messagingengine.com header.b=Aew4cHRW; arc=none smtp.client-ip=202.12.124.145
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fluxnic.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fluxnic.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.b="UUitfShS"
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EEF7C1F000E9;
-	Thu, 25 Jun 2026 21:40:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1782423629;
-	bh=JldWct8+CZC1p/iHagQQect2VIMZZS8VdTkO4NkPHUE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=UUitfShSyVqNdAqhIq424hOHW8Kfsmxrl5o1D25YFYtlMP5UEHNHWFdrUVPOEThGJ
-	 LxrrAxVP2oge1t4PXgLoeZvNoHtFL4vhP4h1wFtYlu1agYJQPRksJBly17BvfthxB2
-	 AXfoe0eK1rvTut3X+E5Nb5xiVeNZf5nzi6N0BJccxC1HDpzDbs9ryweEb9FOYwe+FC
-	 u/ZR/svBSp4qCHklpLHR/OeMu59hKlyPjdnH8CkSt/v3KrFb23IsvwGwVMD4bPjc+1
-	 693pfmXk8Ca9wM9x4W7rDTnH0+OEsj3Fdxnm3L6JjeWbSthSdRzkKVJUJfn5DEfi7a
-	 c8i3/STTAyFOA==
-Date: Thu, 25 Jun 2026 23:40:23 +0200
-From: Alexey Gladkov <legion@kernel.org>
-To: Nicolas Pitre <nico@fluxnic.net>
-Cc: kbd@lists.linux.dev, gladkov.alexey@gmail.com,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+	dkim=pass (2048-bit key) header.d=fluxnic.net header.i=@fluxnic.net header.b="GFwISXvP";
+	dkim=pass (2048-bit key) header.d=messagingengine.com header.i=@messagingengine.com header.b="Aew4cHRW"
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailfout.stl.internal (Postfix) with ESMTP id 43B4F1D0006B;
+	Thu, 25 Jun 2026 22:36:41 -0400 (EDT)
+Received: from phl-frontend-01 ([10.202.2.160])
+  by phl-compute-02.internal (MEProxy); Thu, 25 Jun 2026 22:36:41 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fluxnic.net; h=
+	cc:cc:content-type:content-type:date:date:from:from:in-reply-to
+	:in-reply-to:message-id:mime-version:references:reply-to:subject
+	:subject:to:to; s=fm1; t=1782441401; x=1782527801; bh=+jhklPD2/C
+	Ld3dKztNQKVJMPUJR2apgQtWS/T2XjM0c=; b=GFwISXvPLbDnBbB7aFcybw4r1z
+	uI5lltk+wtaO/lCRM9xY/GlZuXmSPA+cj+HJHp6cJgDEGFvQ0HZmDx9K2cqdS9bN
+	7yHZFHkKvKIEIoPkrU8fJCJmF5V5t4FkJw39RiqdijCL7vkMKKVCHZZaQbLqeHkw
+	qFP7GmWyxfuFd1qRPt4Nff5PpRIckigjoS+GK7TGIm7VHSb9Th5oXERocV06K+3Y
+	7wNCtmhN97iiwuTQR0UTxmWvOW5x6fzwkDF4U1Qv1ze/onLKfQTJLey+6FR3wqns
+	VD76e/4yF6b3jmBVpVqBtO0iBdnDCnRmH1IF0vuVMXljhBQOQ31T/XePxMqA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1782441401; x=1782527801; bh=+jhklPD2/CLd3dKztNQKVJMPUJR2apgQtWS
+	/T2XjM0c=; b=Aew4cHRW6Mi0LzhCWmVU9aHcUIu9Wi1gavWR21PfGQHFshBFKDk
+	VkEmbu7ylUDaowyONDKbXcjYT+DiLz2fGf3C6H057yO6FjQKjdf5q2COQIOpvyje
+	lYa+kINt9JJVmW+uz5AttysSG1yjm2omFVrpSc28ABf0+g0N0jwE1nXUPytGnF36
+	TYwdmPvN8r15U6GD+dWHJ+U0m3MtwOjoEfNpfbgsmDw9chBdE3/JoXqTyYAOJ8EX
+	z8pySeR3nSV8m1rsGGSx/yjtr2T4IT/xt0Yw6dxx3+PlHTd7Q/PYVNpxiszwmNbD
+	fdrILfm7UKFOPq8Of6FXaXcuI/Olilt4fug==
+X-ME-Sender: <xms:uOU9aqXm4bBzDTX2NknYCWljx62gOPgRfqPqDz8EHTJrtmguyqnrJA>
+    <xme:uOU9atkysl7vcHbtfqIwFmo22y5IIXTzZAV9b3Ezboq2XWnipobV_1NW1_afCTHPE
+    9LaaIaFuctec7L5MDSq_MtlgCV_9cJJRqhsHUU-faSkiKgNxl2dlew>
+X-ME-Received: <xmr:uOU9ajaqhOelbg1MqCl-evKa4p5OZqmywbBh4IUhAyys8-uptawvlAiV0uVBmjHMvy94Gz19WQDrgBS8W2DDnuR0TPIcf6hpJuw2numndowxbjs>
+X-ME-Proxy-Cause: dmFkZTGN2mdHHRl5NwJxDnWIgQJkG09fSIksFTJWDsbhD5MMw8UEV3TpHeHPLepCMFzvq2
+    dDBdju7yrG5BA6oas38iufPtBFjB92O+O20QqvAWPPM+Hr0I/shcSirzHUCbqKIVVdseOs
+    FOhKxIE5EvmSLDJV3+e3ymD+I7hJZswxPSiGM1K5vhqtSxr86QoweVvQCIVYV5XX3a7Gpk
+    6UW1Xh94GxYngMAt6cR1Ui9txswNkrj71b0gWwbKvCPlL8ohW9DaZG0ehn4eVoSEP0Jaan
+    QaWuZyhcL59/zYNnHrdpNPofi5t346tINIrwCUBC6A6CIRVdX9p/leQyWLMPoXwo7f+Vq7
+    a/q+J1qa7C6R0ZpdU8l/wP39681qhFXL4WQWfAKuUH0tF+uaNkgfQ4HHFGHHHRCG/mpwL+
+    F6l48OUQjrOuL/pK3y71sFOal//fLPNuR9n0O5ojtAwUhGM9BiNhAYFQEWewP1CRshxpca
+    3gNBb1rnoG4UXqdHGmzrXDadYPIRhohiYOOwcaIRe7duF8c1MXrjZ1lftbRCa+c976yZss
+    lWL7M8ev65dKxQDQ7C2kJvGRgV5WQDhB8BG/w6YGqHsipv5HJQfFxlxMm+t2OuT1Rca9Vw
+    787Jtg+ziiCkgKOyKlOVqBkCWy3jNxmiXxrBn4bc8zwk02pszmfq7LwQ97Vg
+X-ME-Proxy: <xmx:uOU9agMLUVvQ8GiL0yyCvT8GsTtABzTfw5OGFVhCEaLhftQLqo5ikQ>
+    <xmx:uOU9agaYax87D9BV1vo9SGRDYHuM-8SoaO74NBDGPspREmFFjoFt8A>
+    <xmx:uOU9am1sg7NDKBVzFZwg1-I5i33l8LjdPnV1q34af3QrpepUgLGASg>
+    <xmx:uOU9aucrxoSjnKg-WnMLmCcGs2btbrzrj43DCihs1HQpNaY2lko2GQ>
+    <xmx:ueU9apaivtbdhZKQreE_0_9lLk8lkyRJ7Oh9CjFo8mKXEtFEm7ZHbGnd>
+Feedback-ID: i58514971:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
+ 25 Jun 2026 22:36:40 -0400 (EDT)
+Received: from xanadu (xanadu.lan [192.168.1.120])
+	by yoda.fluxnic.net (Postfix) with ESMTPSA id E2966169EFE3;
+	Thu, 25 Jun 2026 22:36:39 -0400 (EDT)
+Date: Thu, 25 Jun 2026 22:36:39 -0400 (EDT)
+From: Nicolas Pitre <nico@fluxnic.net>
+To: Alexey Gladkov <legion@kernel.org>
+cc: kbd@lists.linux.dev, gladkov.alexey@gmail.com, 
+    Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Subject: Re: [PATCH v2 0/3] support for the kernel 7.1 modifier-aware KT_CSI
  keysym type
-Message-ID: <aj2gR0Y7sM6i9s2G@example.org>
-References: <20260623224858.3249421-1-nico@fluxnic.net>
- <ajuapcd_UXaSxk6n@example.org>
- <pr219nr8-0p04-onq5-nn6p-q183921r062r@syhkavp.arg>
+In-Reply-To: <aj2gR0Y7sM6i9s2G@example.org>
+Message-ID: <16np0ppq-8499-1r10-0075-ppsqo56n534r@syhkavp.arg>
+References: <20260623224858.3249421-1-nico@fluxnic.net> <ajuapcd_UXaSxk6n@example.org> <pr219nr8-0p04-onq5-nn6p-q183921r062r@syhkavp.arg> <aj2gR0Y7sM6i9s2G@example.org>
 Precedence: bulk
 X-Mailing-List: kbd@lists.linux.dev
 List-Id: <kbd.lists.linux.dev>
 List-Subscribe: <mailto:kbd+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:kbd+unsubscribe@lists.linux.dev>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <pr219nr8-0p04-onq5-nn6p-q183921r062r@syhkavp.arg>
+Content-Type: text/plain; charset=US-ASCII
 
-On Thu, Jun 25, 2026 at 12:28:44PM -0400, Nicolas Pitre wrote:
-> On Wed, 24 Jun 2026, Alexey Gladkov wrote:
+On Thu, 25 Jun 2026, Alexey Gladkov wrote:
+
+> This makes it impossible to use Csi_* in it, since Csi_F1 in the second
+> layout will be recognized by the kernel as "F1 with Shift".
 > 
-> > On Tue, Jun 23, 2026 at 06:48:55PM -0400, Nicolas Pitre wrote:
-> > > Linux kernel 7.1 introduces modifier-aware escape sequence generation
-> > > for the console keyboard:
-> > > 
-> > >   4af70f151671 ("vt: add modifier support to cursor keys")
-> > >   5cba06c71c71 ("vt: add KT_CSI keysym type for modifier-aware CSI sequences")
-> > >   c1d2deb6492f ("vt: add fallback to plain map for modifier-aware key types")
-> > > 
-> > > The new KT_CSI keysym type produces xterm-style CSI tilde sequences
-> > > (ESC [ n ~, or ESC [ n ; mod ~ when Shift/Alt/Control are held) with
-> > > the modifier state encoded at runtime. A single plain map entry covers
-> > > all modifier combinations, instead of consuming a func_table string
-> > > slot per combination.
-> > 
-> > Here's what's bothering me. These patches disrupt the logic behind how
-> > keymaps work.
-> > 
-> > Previously, userspace determined which modifier key should generate which
-> > sequence. We had `string F1 = "\033[[A"` and use it in any position:
-> > `alt keycode 16 = F1`.
+> And this seems to apply not only to KT_CSI, but also to the existing
+> KT_CUR: k_cur() uses the same csi_modifier_param(). If the arrows end up
+> in a layout group other than the first one via shiftl/shiftr, an extra
+> Shift modifier will be generated in the escape sequence. And that's a real
+> regression in userspace.
 > 
-> That mechanism is untouched. KT_FN strings behave exactly as before and 
-> can still be placed in any position. KT_CSI does not replace them; it is 
-> an additional keysym type alongside them.
+> I hope I've made my concerns more clear.
 
-I guess I didn't mean it that way. I didn't say you broke KT_FN. You broke
-KT_CUR.
+You're right, and thanks for the concrete example -- this one is a 
+genuine bug, and it's in the kernel rather than in the keymaps.
 
-> > After your patches, modifier handling has been moved to the kernel.
-> > The escape sequence `ESC[11;03~` will be generated only if Csi_F1 is set
-> > to `alt keycode 16 = Csi_F1`. So, for Csi_*, the modifier has taken on
-> > a special meaning. I can't bind the Alt+Csi_F1 sequence to any other
-> > modifier key.
-> 
-> I think this conflates two separate things, and the one that matters 
-> isn't actually constrained.
-> 
-> 1. Csi_F1 does not take over the modifier columns. The kernel only falls 
->    back to the plain entry when the modifier-specific slot is empty. 
->    From c1d2deb6492f ("vt: add fallback to plain map for modifier-aware 
->    key types"):
-> 
->       if (shift_final && keycode < NR_KEYS &&
->           (!key_map || key_map[keycode] == K_HOLE) && key_maps[0]) {
->               ...
->               if (type - 0xf0 == KT_CUR || type - 0xf0 == KT_CSI)
->                       key_map = key_maps[0];
->       }
-> 
->    As soon as you bind, say, shift keycode 16 = Foo, that slot is no 
->    longer K_HOLE, the condition is false, and your explicit binding is 
->    used -- the automatic encoding never runs. The commit log says as 
->    much: "Explicit modifier bindings still take precedence - the 
->    fallback only triggers when the modifier-specific entry is empty." So 
->    the keymap author keeps full control; Csi_F1 in the plain slot is 
->    merely the default for the modifier combinations you leave unbound.
-> 
-> 2. What you genuinely cannot do is make the Csi_F1 keysym emit an 
->    encoding that disagrees with the keys physically held -- e.g. get the 
->    Alt form ESC[11;3~ out of a Control press. That is deliberate: k_csi 
->    reads the live modifier state, exactly like xterm, foot, kitty and 
->    every other terminal that speaks these sequences. But if you want a 
->    fixed, hand-picked sequence on a given modifier, that is precisely 
->    what KT_FN strings are for, and they still work in any column:
-> 
->       string AltF1 = "\033[11;3~"
->       control keycode 16 = AltF1
-> 
->    So nothing that was possible before is lost. KT_CSI is opt-in and 
->    purely additive: it trades manual per-column control of a CSI 
->    sequence's modifier field (which strings still give you) for not 
->    having to enumerate -- and exhaust func_table with -- one string per 
->    modifier combination. That is the whole reason the kernel side 
->    exists.
-> 
->    Nor is this a new departure for the keymap model: KT_CUR arrow keys 
->    already derive their output from runtime state (VC_CKMODE), as does 
->    KT_PAD (VC_APPLIC), and KT_CONS/KT_SHIFT/dead keys have never been 
->    userspace strings either. A keysym type with kernel-defined, 
->    state-dependent behavior is the norm, not the exception; KT_CSI 
->    simply joins that set.
+I misunderstood the actual purpose of KG_SHIFT vs KG_SHIFTL/KG_SHIFTR.
 
-Yes, the old mechanism (KT_FN) still exists and can still be used.
+I'll send a fix right away.
 
-What I'm trying to say is that Csi_* significantly changes the user
-experience. If now the user controls what will be in which position.
-However, Csi_F1 changes its output depending on the active modifiers.
 
-KT_CONS is a bad example. KT_CONS is just a separate type. I can even
-assign it to Ctrl-X to switch to my especially favorite console. I can use
-Console_63 anywhere in the keymap, and it will always take me to console
-63 and it will work regardless of any active modifiers. 
-
-It's the same story with KT_PAD/KT_DEAD. You can put them anywhere you
-like in the keymap and they will behave the same way.
-
-That's not the case with KT_CSI.
-
-Let me give you another example. In the last release, I implemented
-initial support for converting xkb keymaps to kernel keymaps. The
-conversion generates a keymap on the fly from xkbcommon. xkbsupport
-encodes layout/group using KG_SHIFTL and KG_SHIFTR. So a single
-combination cycles through several layouts:
-
-- group 1: plain
-- group 2: shiftl
-- group 3: shiftr
-- group 4: shiftl | shiftr
-
-(this idea isn't new. It has been used in debian for a long time in the
-console-setup, and also in ubuntu and some others).
-
-This makes it impossible to use Csi_* in it, since Csi_F1 in the second
-layout will be recognized by the kernel as "F1 with Shift".
-
-And this seems to apply not only to KT_CSI, but also to the existing
-KT_CUR: k_cur() uses the same csi_modifier_param(). If the arrows end up
-in a layout group other than the first one via shiftl/shiftr, an extra
-Shift modifier will be generated in the escape sequence. And that's a real
-regression in userspace.
-
-I hope I've made my concerns more clear.
-
--- 
-Rgrds, legion
-
+Nicolas
