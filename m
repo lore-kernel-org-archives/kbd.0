@@ -1,163 +1,167 @@
 Received: from fhigh-b1-smtp.messagingengine.com (fhigh-b1-smtp.messagingengine.com [202.12.124.152])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 159031A262D
-	for <kbd@lists.linux.dev>; Fri, 26 Jun 2026 02:48:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9ACC13DDAE
+	for <kbd@lists.linux.dev>; Thu,  9 Jul 2026 18:24:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=202.12.124.152
 ARC-Seal:i=1; a=rsa-sha256; d=subspace.kernel.org; s=arc-20240116;
-	t=1782442117; cv=none; b=eHAcTuyq0y2f4Yfi66gGaS5+C0GnyewB5bGVJveIUX2YNJ6iXcVuyXJoSIoWvM+nJp1fsgYvPtAKrXfdqhlCtOpIwMFjKmG05ZHiyKuqolXnKDlO8PuGxIUS9warzxTGYc1QToZO0V1lIgskU4K2y30fmw5fAuaoA1Nsk3p2xhU=
+	t=1783621474; cv=none; b=CZfjdQ5yi2qfP19kKGZOaOKwZgidn45qQ/uoVt/qXz8IImgczy2R1NZ619mrZg+qQiTsWC0dT8j9FlfFC/iC1y4zH7mbGouAlY1nHwPANwwnvzh3AMpB62Ct2UNU7LHTwLBJv58i5Xhhc9EoFp2LWKnguh2TG1upKIbX1cd8UYI=
 ARC-Message-Signature:i=1; a=rsa-sha256; d=subspace.kernel.org;
-	s=arc-20240116; t=1782442117; c=relaxed/simple;
-	bh=wvskUSEmn3eqb2Q7GWIrAzIS4bqD5byfetLgL6eN7yE=;
-	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version; b=qNr0azM506S4LJbZeoi69Ksw7vPDFlJFZOHxbjX3NQDwLc15uAcCNIODKuzrxjR+LtH5jWEIswNWBF8IDiteQjc1fye8KXtXtcnl4nCt/E6tFxlJdXVHqf5ZAz5ZXw1D1nHfitnXc+Ohpa1vTTlLZgbM+5foZWZDy25qwZ7pGGY=
-ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fluxnic.net; spf=pass smtp.mailfrom=fluxnic.net; dkim=pass (2048-bit key) header.d=fluxnic.net header.i=@fluxnic.net header.b=OA4tOhhx; dkim=pass (2048-bit key) header.d=messagingengine.com header.i=@messagingengine.com header.b=E6nxl5kg; arc=none smtp.client-ip=202.12.124.152
+	s=arc-20240116; t=1783621474; c=relaxed/simple;
+	bh=RZuEVF3rOBFmmVy3QJeWbG99EhjesbP20IjwAIOYuUM=;
+	h=Date:From:To:cc:Subject:In-Reply-To:Message-ID:References:
+	 MIME-Version:Content-Type; b=B3xJhbTEJWEJA75cjH9OAIhPi4AkSXPAIiu4HNpSsOf6Lqan8gvxrsNLBVLr0QMXx4jcn+dn3OcYqV4s126MgDfwg250A/kyKg0NNujgz01lWARTSydLPd0D3qi2bfMj2pn47yQgQ5THHGZdC7mpmpMEPkzDaM5Voa14AP8D1ow=
+ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fluxnic.net; spf=pass smtp.mailfrom=fluxnic.net; dkim=pass (2048-bit key) header.d=fluxnic.net header.i=@fluxnic.net header.b=pdDqmS1D; dkim=pass (2048-bit key) header.d=messagingengine.com header.i=@messagingengine.com header.b=OLEuGeDO; arc=none smtp.client-ip=202.12.124.152
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fluxnic.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fluxnic.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=fluxnic.net header.i=@fluxnic.net header.b="OA4tOhhx";
-	dkim=pass (2048-bit key) header.d=messagingengine.com header.i=@messagingengine.com header.b="E6nxl5kg"
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id 5B9847A00E2;
-	Thu, 25 Jun 2026 22:48:35 -0400 (EDT)
-Received: from phl-frontend-02 ([10.202.2.161])
-  by phl-compute-02.internal (MEProxy); Thu, 25 Jun 2026 22:48:35 -0400
+	dkim=pass (2048-bit key) header.d=fluxnic.net header.i=@fluxnic.net header.b="pdDqmS1D";
+	dkim=pass (2048-bit key) header.d=messagingengine.com header.i=@messagingengine.com header.b="OLEuGeDO"
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id 41C0F7A0065;
+	Thu,  9 Jul 2026 14:24:31 -0400 (EDT)
+Received: from phl-frontend-01 ([10.202.2.160])
+  by phl-compute-04.internal (MEProxy); Thu, 09 Jul 2026 14:24:31 -0400
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fluxnic.net; h=
-	cc:cc:content-transfer-encoding:content-type:date:date:from:from
-	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
-	:to; s=fm1; t=1782442115; x=1782528515; bh=vKxjbEXFAfyWL7XswsMlE
-	3bPTcJ1B7Lf7VkFWORwfQI=; b=OA4tOhhxAZuuPBqYSRMyTdEMBQ6rYPKJLyzk0
-	xnXBhLrE7qt7hfpYrBQGbMgBIROPDso2i3OvfZm6fZbITCi1RGhwBdt0vQU2DDKM
-	I+CE+rXW2eKb7F3ancV/M7tAyQh8YoLS5xmfrNk+5krXB0jkXF6Spf+aeAuzKDfN
-	Cg60+naMpyC9A1QidylsHwQnreLXT/hQFinXFQYms6+WRiIfF1hg3DSfjmbBmags
-	vHJwNeiJzU/ogEtiGnfVZ8DiS5YRkFaXCOCDVAdXjeN8Aaq0PPY2z6bYIxqYCXgY
-	nNUFZEOO2kPIVxKc0VBQ/2mI1V2NmtDPqIQwtctw64rx8L+Zw==
+	cc:cc:content-type:content-type:date:date:from:from:in-reply-to
+	:in-reply-to:message-id:mime-version:references:reply-to:subject
+	:subject:to:to; s=fm2; t=1783621471; x=1783707871; bh=rdKAgsnqRu
+	FEUZ24WOR22k/vyl0AlnXcVRldF7qQol8=; b=pdDqmS1DtFxeRt7WQtpH31iLqP
+	f3lD9ZZ5s8ACBhf37eHKogldg6bqm4UNjbUbbX0MfaIWRJSfyFE7+81+q61PjC7a
+	qZ4NOq3kTrKWTV4wT4BWyKDcwICTwKDhw/ePKmwXMhEtNDo6j2yAKY3hcHBLOflE
+	seWvRa2z+n2yBKQibH5CrTGHO5WCP8rUW5iE517+FItUvVrHC1VP9vkBoRu0zLrT
+	TByPo38a/kOwp+HWqE749JsWxFruw/h0egZgeM2U+pI1ZnQrPRhO6T/F2EeCoI6k
+	PwpK8qVVJr2QlnMwyR5yDYbm+FkuYNaa3NEa4b7lLxuAcXM3K/szJcJ0MwYw==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1782442115; x=1782528515; bh=vKxjbEXFAfyWL7XswsMlE3bPTcJ1B7Lf7Vk
-	FWORwfQI=; b=E6nxl5kge8Jm442ya7SA15FrwGlfCXIaOgzBnn0AwUwDHX3eX3+
-	LkonPENS1Jw+Y6MPjQvx1oVWgLJ7emC7KyM8BzbHALGS9UnEr20Z6FMw+LmmNSyO
-	znnlTEWmnovF13Eo+2BKAdHAOQ6pyYB1f4SHpLzMLr4oRXLxCe3bqvS6tcSBSiId
-	FgyDpOtX0OPVGii8QdhByUQMM3YpiSEH8ihvqOhfkOwmRaHWKolGssvZXSeHMIh/
-	nzk83eSGqOMTsLavGNMrR+Nvb1KYjB7rZDJkPd/1LR5lS74s6psID0Uw17aatGSt
-	duGycDp8G0qmBsAySzPcLpHO2DzWCjuCCEQ==
-X-ME-Sender: <xms:gug9avsbtIZK1qvjJ6UNeajSv19fSgX4p0E1u7gHPtIdt52Udx4TMQ>
-    <xme:gug9ajBM69Pv-goUixH3rfx5zJ1d1WLbE5vf7v1UTL-CtT0Ir0i1-4srT2kVjNLd6
-    wPei9Wqxlvja7JnjixC0OS2V-uBdK00_TWcNnomqZ0aQVW6bvKgTLQ>
-X-ME-Received: <xmr:gug9amZlAAUCOI525gZoYryhXLBHYLn7S3JQ0LYLj_Ey1yBmeoLgSEPlvimNiYO17-npVktkEv4YQPRKuXhNAMoFHRIGFnXfzHSe_-P0uEjqPBU>
-X-ME-Proxy-Cause: dmFkZTESxluzVC2KcRUFSvlDgfOqBYmKh2Au24yxyLSGlr5/+JwEZlzAbWiDcZRIrouDmi
-    lGm/wtfeYG0YAcqJYKLNQLKIiLBMWBWMMaqaB4QhEQ4HnzgA81OGyBxWVI7qUj9srvgB1F
-    nk1xIZD7GG60w+DIk5dxQzi0tKZQSRMZqLh8vxto5Htsa2ILyaL/4WJgEcIwv/mNoR28Bw
-    vaDwVYiA1ehM14Ox3oIl9ZG0IViCYxO2pB1gZqQXRvdL2fZSoCwGnVPxg8aFgRP+7obe1d
-    7VjsW6EN6vh+EgZgCfpit/XCHvVbbF7coWc/miHeWkg8JZw+eUAQWYDuNiRHla1HY0UjpQ
-    qq2ZGVJXznd/B2xYskQ1SIwq8yJDIZQgjGF86zpXF/AqK415hu4zpYAkSrcUoBmEy9BeF9
-    P/Ziza211KlAxY601d18K/M5dMbb6JtL28HGiCnNqQbN40oG4rO9K+81J9MA3yr86j2tZo
-    Zk85PUA2l/JTSRVfOldBax6EyvmclfDYwCMIL7nS7wrmQ5OTSUpbmS/XGbX0lclFufyccd
-    HKTcG0l4WrN4f6/Q13q/pEgyFmYrnp0jwlhsqyvwQ6+oeibLk/PG75fvPJFhsSHmhUKsCx
-    VjtUx3HByooGUX39CzxlyTCTbXSajIclJDReSjjik2h3WKsekCLLlQKHaucw
-X-ME-Proxy: <xmx:gug9auWF2Xd_RNRBLAGd-SIAH4hbqByjKUZWDh3d8EFL_r1FMfDfww>
-    <xmx:gug9alPwhfxpluRCE8CbOB2XeJU4rFLMnA_LekVvV1lSNp06Qn_nKQ>
-    <xmx:gug9aoabF3PAlDIPJhJb3fbRwOS4JMtekpPL33miRmHff1MQbrJX0g>
-    <xmx:gug9ak-YVpMe-G9Q1s75Uu5y9bW5nlEvXZzmR4-bkFHMqFKm_FeA4Q>
-    <xmx:g-g9apbvwexXdyLoFVmDoWXmvcEjifA7rFwdhOZfznDoEf-unmZl9k6D>
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm2; t=
+	1783621471; x=1783707871; bh=rdKAgsnqRuFEUZ24WOR22k/vyl0AlnXcVRl
+	dF7qQol8=; b=OLEuGeDO+np9rtPsgTpDqTH2XRr3GLQtoy7Lh6anQ21mPgMphFZ
+	TajNN7j758uI0fGLCoq+cYFspO5xLW3SreWGZCfyg3klvueuNJojOEUKj9gVCuoI
+	wLGKGLKnduOvj2p+NuVTifBdb1fgyEjjOEVQFSJRnmc0MLs+y3rDbYp4DeVUahFe
+	3msK1UHl3YzlCcnDGlUIoGgH//JJlb0LgoXadCn5ZHnl00t0V6uh6Hr/4fyWKTjV
+	B9+FTMnVmKQDQ6k3U3FJYAcsAljn9J5LmdzXE+GrsnfnMVehL/3iUiPfHA+grRCs
+	XndG7wz4bIyrhMzrXhpJUxwxXklQtUd5jNA==
+X-ME-Sender: <xms:XudPariH_458YgD4noIezIlmSveWsS7sFmj5US5IIxnqB3hc6DLRlw>
+    <xme:XudPanEUxbJz1w8LI_qzsWsJ1ClhS3B3w732Xw4kJTgIWqLUnqPjSFmcDT9PED75k
+    C-MDtz_RvA0bhUeWpleibJpSaUvDDWT6rhs_Kncd6CPC2Njw38mIWA>
+X-ME-Received: <xmr:XudPahT4_5drGjjvQv1niDmnJYf1fRAAhiWngdDpu2fsALkA4MEOdOjAaeI4fuaiD9XsFfF1EIUJBSpTtcVV_wFLVjFLUnSLCBMRMdSBcXNxFg4>
+X-ME-Proxy-Cause: dmFkZTGhb4zd4dCmOsyP3vEQaE5cokq/UZiR2tM9QWwyqyIdA/1M6z2/iBUu0X0iYU9j1g
+    6ifwS00D13nYbpBr6Ml0R3NrsCtRtFzQGDPRsp1K+H1CfyKq7yxgzibfBaCVppI9NEGj5D
+    JihF2iMQ9dL33/4gUoMSG8ouWUmnezHH114a7OApU+N9NguaWY3WbqAvuh8UUQU6DIannV
+    blYSSitjaacSB4DNiRkgThCs/4gib7i3nc1yePyA+s+CNsl7+WPqAwz6aPxt5e8psfaszu
+    P+2Ajy6stMkAzst+odIUZ43klIU34q7HQusx9u4u+0niQpxWmR/q2qOHbwmmkjI1a3LdUN
+    sYwmtU8QnsyHEFWVjNQhYGeO3g7lf9fNgTAYI6vM63tmXkXEjqXYwVyayBYpt2f2qLzcIB
+    RoNmOGTRkkRwRkaimJ/OvRXpgCozKpqkASUA77tfq1lv6YxMr0eiaNAUWCNtRAydS6dHmX
+    NWMJUqYP3JeaDuZX5rXp7xgq2AR/f0SHLycUcpSpK0Y71fdiQz/ApNrZ/BzCp2Vp6WOOd6
+    TT9wrrYakpb6VORD0ifSh0/m8+kog2WF74U35xX3xEdf7fBGG4wRIsmPY6EWo2/spekEd3
+    X+pOUPG6LhEPDToSJlQIFBVZ+drH55dpDMl+fQEPYtoNU+NibsLHI3k5qDmQ
+X-ME-Proxy: <xmx:XudPaky2NzD-i9d5Pa9KmNIdbU89bNC6lpQR68tz2eIOqpMTxRgunw>
+    <xmx:XudPatd0z7NbMkuHdDrhElATgmod4VKFGyYMV40K0h6gQcilp9c_kg>
+    <xmx:XudPanPnOftU5P1q4UnGndyb976AyquK6-u2GnlEVTDoGV6_6Rs_iA>
+    <xmx:XudPaosuYJjGE2N8Db4triB44bp4m85cYm8_tsqQQcgrYdyhw0Dv0w>
+    <xmx:X-dPakcSOrdNXxPMBp4fvp32l7l8i6U_G_bgTy90dupK8U5Uw_N-dy_6>
 Feedback-ID: i58514971:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
- 25 Jun 2026 22:48:34 -0400 (EDT)
-Received: from xanadu.lan (_gateway [192.168.1.1])
-	by yoda.fluxnic.net (Postfix) with ESMTPSA id E222D169F00A;
-	Thu, 25 Jun 2026 22:48:33 -0400 (EDT)
+ 9 Jul 2026 14:24:30 -0400 (EDT)
+Received: from xanadu (xanadu.lan [192.168.1.120])
+	by yoda.fluxnic.net (Postfix) with ESMTPSA id E7FAC16BAFF7;
+	Thu, 09 Jul 2026 14:24:29 -0400 (EDT)
+Date: Thu, 9 Jul 2026 14:24:29 -0400 (EDT)
 From: Nicolas Pitre <nico@fluxnic.net>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>
-Cc: Nicolas Pitre <npitre@baylibre.com>,
-	Alexey Gladkov <legion@kernel.org>,
-	linux-serial@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	kbd@lists.linux.dev
-Subject: [PATCH] vt: fix spurious modifier in CSI/cursor key sequences
-Date: Thu, 25 Jun 2026 22:48:33 -0400
-Message-ID: <20260626024833.3419086-1-nico@fluxnic.net>
-X-Mailer: git-send-email 2.54.0
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+    Jiri Slaby <jirislaby@kernel.org>
+cc: Alexey Gladkov <legion@kernel.org>, linux-serial@vger.kernel.org, 
+    linux-kernel@vger.kernel.org, stable@vger.kernel.org, kbd@lists.linux.dev
+Subject: Re: [PATCH] vt: fix spurious modifier in CSI/cursor key sequences
+In-Reply-To: <20260626024833.3419086-1-nico@fluxnic.net>
+Message-ID: <4ro94n6o-r585-9693-07op-6p196oo273no@syhkavp.arg>
+References: <20260626024833.3419086-1-nico@fluxnic.net>
 Precedence: bulk
 X-Mailing-List: kbd@lists.linux.dev
 List-Id: <kbd.lists.linux.dev>
 List-Subscribe: <mailto:kbd+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:kbd+unsubscribe@lists.linux.dev>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
 
-From: Nicolas Pitre <npitre@baylibre.com>
 
-csi_modifier_param() builds the xterm modifier parameter from
-shift_state, counting KG_SHIFTL/KG_SHIFTR as Shift, KG_ALTGR as Alt
-and KG_CTRLL/KG_CTRLR as Ctrl in addition to the canonical KG_SHIFT,
-KG_ALT and KG_CTRL.
+Ping.
 
-That is wrong when those weights are not plain modifiers. Keymaps
-derived from XKB layouts (by kbd's xkbsupport, and by the
-console-setup used in Debian, Ubuntu and others) encode the active
-layout group using KG_SHIFTL/KG_SHIFTR:
+On Thu, 25 Jun 2026, Nicolas Pitre wrote:
 
-	group 1: -
-	group 2: shiftl
-	group 3: shiftr
-	group 4: shiftl | shiftr
-
-So while a non-default layout group is selected, KG_SHIFTL and/or
-KG_SHIFTR are set in shift_state with no Shift key held.
-csi_modifier_param() then adds a spurious Shift to every cursor and
-CSI key: pressing Up while group 2 is active emits ESC[1;2A (Shift+Up)
-instead of ESC[A. KG_ALTGR has the same problem since it is the
-standard third-level selector.
-
-Normal keymaps bind the physical Shift/Ctrl/Alt keys to KG_SHIFT,
-KG_CTRL and KG_ALT, leaving the left/right and AltGr weights free for
-layout and level selection. Count only those canonical weights, so
-genuine modifiers are still encoded while layout/level selectors are
-not.
-
-Fixes: 4af70f151671 ("vt: add modifier support to cursor keys")
-Reported-by: Alexey Gladkov <legion@kernel.org>
-Closes: https://lore.kernel.org/kbd/aj2gR0Y7sM6i9s2G@example.org/
-Cc: stable@vger.kernel.org
-Signed-off-by: Nicolas Pitre <npitre@baylibre.com>
----
- drivers/tty/vt/keyboard.c | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/tty/vt/keyboard.c b/drivers/tty/vt/keyboard.c
-index dfdea0842149..763a3f1b7be0 100644
---- a/drivers/tty/vt/keyboard.c
-+++ b/drivers/tty/vt/keyboard.c
-@@ -765,16 +765,22 @@ static void k_fn(struct vc_data *vc, unsigned char value, char up_flag)
- /*
-  * Compute xterm-style modifier parameter for CSI sequences.
-  * Returns 1 + (shift ? 1 : 0) + (alt ? 2 : 0) + (ctrl ? 4 : 0)
-+ *
-+ * Only the canonical modifier weights are counted. The left/right variants
-+ * (KG_SHIFTL, KG_SHIFTR, KG_CTRLL, KG_CTRLR) and KG_ALTGR are commonly
-+ * repurposed as keymap layout-group or level selectors rather than as plain
-+ * modifiers (for instance XKB-derived keymaps select the layout group with
-+ * KG_SHIFTL/KG_SHIFTR), so counting them would encode a spurious modifier.
-  */
- static int csi_modifier_param(void)
- {
- 	int mod = 1;
- 
--	if (shift_state & (BIT(KG_SHIFT) | BIT(KG_SHIFTL) | BIT(KG_SHIFTR)))
-+	if (shift_state & BIT(KG_SHIFT))
- 		mod += 1;
--	if (shift_state & (BIT(KG_ALT) | BIT(KG_ALTGR)))
-+	if (shift_state & BIT(KG_ALT))
- 		mod += 2;
--	if (shift_state & (BIT(KG_CTRL) | BIT(KG_CTRLL) | BIT(KG_CTRLR)))
-+	if (shift_state & BIT(KG_CTRL))
- 		mod += 4;
- 	return mod;
- }
--- 
-2.54.0
-
+> From: Nicolas Pitre <npitre@baylibre.com>
+> 
+> csi_modifier_param() builds the xterm modifier parameter from
+> shift_state, counting KG_SHIFTL/KG_SHIFTR as Shift, KG_ALTGR as Alt
+> and KG_CTRLL/KG_CTRLR as Ctrl in addition to the canonical KG_SHIFT,
+> KG_ALT and KG_CTRL.
+> 
+> That is wrong when those weights are not plain modifiers. Keymaps
+> derived from XKB layouts (by kbd's xkbsupport, and by the
+> console-setup used in Debian, Ubuntu and others) encode the active
+> layout group using KG_SHIFTL/KG_SHIFTR:
+> 
+> 	group 1: -
+> 	group 2: shiftl
+> 	group 3: shiftr
+> 	group 4: shiftl | shiftr
+> 
+> So while a non-default layout group is selected, KG_SHIFTL and/or
+> KG_SHIFTR are set in shift_state with no Shift key held.
+> csi_modifier_param() then adds a spurious Shift to every cursor and
+> CSI key: pressing Up while group 2 is active emits ESC[1;2A (Shift+Up)
+> instead of ESC[A. KG_ALTGR has the same problem since it is the
+> standard third-level selector.
+> 
+> Normal keymaps bind the physical Shift/Ctrl/Alt keys to KG_SHIFT,
+> KG_CTRL and KG_ALT, leaving the left/right and AltGr weights free for
+> layout and level selection. Count only those canonical weights, so
+> genuine modifiers are still encoded while layout/level selectors are
+> not.
+> 
+> Fixes: 4af70f151671 ("vt: add modifier support to cursor keys")
+> Reported-by: Alexey Gladkov <legion@kernel.org>
+> Closes: https://lore.kernel.org/kbd/aj2gR0Y7sM6i9s2G@example.org/
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Nicolas Pitre <npitre@baylibre.com>
+> ---
+>  drivers/tty/vt/keyboard.c | 12 +++++++++---
+>  1 file changed, 9 insertions(+), 3 deletions(-)
+> 
+> diff --git a/drivers/tty/vt/keyboard.c b/drivers/tty/vt/keyboard.c
+> index dfdea0842149..763a3f1b7be0 100644
+> --- a/drivers/tty/vt/keyboard.c
+> +++ b/drivers/tty/vt/keyboard.c
+> @@ -765,16 +765,22 @@ static void k_fn(struct vc_data *vc, unsigned char value, char up_flag)
+>  /*
+>   * Compute xterm-style modifier parameter for CSI sequences.
+>   * Returns 1 + (shift ? 1 : 0) + (alt ? 2 : 0) + (ctrl ? 4 : 0)
+> + *
+> + * Only the canonical modifier weights are counted. The left/right variants
+> + * (KG_SHIFTL, KG_SHIFTR, KG_CTRLL, KG_CTRLR) and KG_ALTGR are commonly
+> + * repurposed as keymap layout-group or level selectors rather than as plain
+> + * modifiers (for instance XKB-derived keymaps select the layout group with
+> + * KG_SHIFTL/KG_SHIFTR), so counting them would encode a spurious modifier.
+>   */
+>  static int csi_modifier_param(void)
+>  {
+>  	int mod = 1;
+>  
+> -	if (shift_state & (BIT(KG_SHIFT) | BIT(KG_SHIFTL) | BIT(KG_SHIFTR)))
+> +	if (shift_state & BIT(KG_SHIFT))
+>  		mod += 1;
+> -	if (shift_state & (BIT(KG_ALT) | BIT(KG_ALTGR)))
+> +	if (shift_state & BIT(KG_ALT))
+>  		mod += 2;
+> -	if (shift_state & (BIT(KG_CTRL) | BIT(KG_CTRLL) | BIT(KG_CTRLR)))
+> +	if (shift_state & BIT(KG_CTRL))
+>  		mod += 4;
+>  	return mod;
+>  }
+> -- 
+> 2.54.0
+> 
+> 
