@@ -1,50 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=116.130.217.65
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=1.95.21.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798219677;
-	b=DRXGxq3TOCBasN/E6iqlyY1AGSdRstvlCsKFUDZN+XWWeJyFQWBojfSo3CZlAcosoEgk
-	 74kxBH1nFz7u4AZ0jVo3jUhyXyRNM++YCdeMipwqpl8fsnbfD1eSFDetBBx+Oh3jziYIR
-	 kvM5TrJWhGg+9FkwTG8EW8By1F47BpmFUyrcOqlFfBQMQeVhQ4XgItJ3WysOtwuCPW6Xs
-	 Lqq7QiL77pd4ZImOiNCoMPm4ctY0k/omhE/z3se+mNwi0nmWlfifH+EyvCdGGV7hrp2lW
-	 BxxAwKNAEVFwQDsh14+EU9YRuxb3bWFDP7m2c/0anSHwCdPMDGp8YqBrSZBZAtSemew==
+	t=1798481634;
+	b=Kvm97oqd+w+oI4M9cHGhrrWP1/dYaxcTPKEAPXyLQzNRKeKRYmb4U+RNUeYi6gE4I3PR
+	 raTMWF4IvGDLOzbRa4MEhjfHurl33NgRpj4mxWOShw9HKAbHCamBDp3mjF4PfnpYsbUSJ
+	 VZTamGOOrKuhAZjciexDowaElM1Dzuy6veT8kIw/hTG/XktNgcHIozvvFBo//i1ajIVSH
+	 Q12iDaZHyfhFq+inhY1uEQw1KqEAVjYoHJmMQxbo8CIYpak5TnmNmZ1MRWjbYWgm+dgcZ
+	 Uw883pqqzNzq5xQvvk2nA1jR/jPqD2UQC82xaMa5KtbJMmOzaPZdSE8qji91VKt4ITg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798219677;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Message-ID:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Sohu-Gateway:
-	 X-Sohu-Antispam-Language:X-Sohu-Antispam-Score;
-	bh=kz1EEIAnh+ArmHMTGZT4HBIs+6Owk3b69I8pbvEpf90=;
-	b=ZsZDo40sZDxX+auHZBTqEM1OQ8BeUot2r/1KSXlRiLizlhMwjuIruzZSnU80drOw+wp6
-	 720YDj7iyAtAHlfKLws2/kyb+CO2XEc4dCNmaotq0Be68/W+1WExOsH+gsdGGJNRzM1VW
-	 z54zQGznmkfh/QXnr/dPIpqqgO65I2D4rzzIr5H/JZ0N+c3LN0M0JoYBbH+dIVOndxIUi
-	 WVxYOYGBEYHjTzFbe6ibnpc36UAF4YLiEZAy1fGDIdMHI0qUELm3JZPlW0PiUYQ5OG4ZO
-	 wozKyRqDkxKYjY4E1FU2WqbxNiuJbPwPdGGKzaSuZ67HLB7BDEFQrpx7XRT3S7C3JAQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798481634;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Message-ID:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=UTZ73EZjr2xvTC/D/6Nb23kFQAN9nQ8Ki8MD3rvrEzw=;
+	b=jR4nkIwUSC7dBHjv/xLgSp9G2mloDJltYFmqrHczE4FSPVNsFSMBRSl4OllqrtMmOGFv
+	 Ea3wx/z9eLR+FbHAawLOSB3qLGOv9jkWFELAjtZUSbC891UrufI3G77sN0iruR0LT38oS
+	 Fr2Qtd6qTkggMZRwEayChE/kBBV+fMzGclCibjPlE4hXUwkMErirvAg4W0wmv/9V9VtLN
+	 659+bJjsx8xnCvgryc+Fd5jitIwGEhFjgcOqL/Em2Qflp7UWI3wftqFaZROBdJJDIRGDb
+	 1yI6aHIw8nc9wZ9Nz0jbQeazV7GnOsnk1PZ267+sbnXzYYgQdpkz9PVW3FaAGmnGjNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sohu.com;
-	spf=pass smtp.mailfrom=sohu.com;
-	dkim=pass header.d=sohu.com header.i=@sohu.com header.a=rsa-sha256 header.s=mail header.b=yOxPq62U;
-	arc=none smtp.remote-ip=116.130.217.65
-Received: from smtp217-65.mail.sohu.com (smtp217-65.mail.sohu.com [116.130.217.65])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id BA860606A31F
-	for <kbd@lists.linux.dev>; Fri, 25 Dec 2026 17:27:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA860606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=sohu.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sohu.com
+	dmarc=pass header.from=yeah.net;
+	spf=pass smtp.mailfrom=yeah.net;
+	dkim=pass header.d=yeah.net header.i=@yeah.net header.a=rsa-sha256 header.s=s110527 header.b=WKTLv4yn;
+	arc=none smtp.remote-ip=1.95.21.16
+Received: from mail-m16.yeah.net (mail-m16.yeah.net [1.95.21.16])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47C71606A31F
+	for <kbd@lists.linux.dev>; Mon, 28 Dec 2026 18:13:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47C71606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=yeah.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yeah.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=sohu.com header.i=@sohu.com header.a=rsa-sha256 header.s=mail header.b=yOxPq62U
-Received: from f3a653e1a15d (unknown [144.255.87.107])
-	by smtp217-65.mail.sohu.com (Postfix) with ESMTPA id 4jwt3Q5rRwz6vbp
-	for <kbd@lists.linux.dev>; Sat, 26 Dec 2026 01:27:46 +0800 (CST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sohu.com; s=mail;
-	t=1798219666; bh=kz1EEIAnh+ArmHMTGZT4HBIs+6Owk3b69I8pbvEpf90=;
-	h=Date:From:To:Subject:From;
-	b=yOxPq62UAp+uRbMx8PvEcPHPNw37yvjDlEQcOCRIdOo9pz26Dsu9//vN+9zhCpHNT
-	 rqPFkBQnpRxS3lOm1cGlz0XbyA8q/PFvyXOzqRtXlCGiVQL9YmeKOcON0BSfQ10N1y
-	 LLh+40A8RgtnQ1hQ2jqLTaf8spM4GGL5fGuJoH7s=
-Date: Sat, 26 Dec 2026 01:27:45 +0800 (CST)
-From: 13465686061@sohu.com
+	dkim=pass (1024-bit key, unprotected) header.d=yeah.net header.i=@yeah.net header.a=rsa-sha256 header.s=s110527 header.b=WKTLv4yn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yeah.net;
+	s=s110527; h=Date:From:To:Message-ID:Subject:MIME-Version:
+	Content-Type; bh=UTZ73EZjr2xvTC/D/6Nb23kFQAN9nQ8Ki8MD3rvrEzw=;
+	b=WKTLv4ynvsoOzmsRT8BDxjsSdmws2gkbtKL1XbQJh8sID2SNcbYIWyW7uvdCkV
+	P0gUJtW6fhu5mkQZfWKK1WhUYE7tQ3JTvBYdZsHHy5v+TLR7zYwxd3iaDtZpt421
+	ePZcG5HRooKlK9Tilou6O5XT/P9OhNJFVbblNeexOEnSc=
+Received: from 210ac5881087 (unknown [])
+	by gzsmtp3 (Coremail) with UTF8SMTPA id M88vCgDHJpLTpjJriQP1Bg--.3303S2;
+	Tue, 29 Dec 2026 02:13:40 +0800 (CST)
+Date: Tue, 29 Dec 2026 02:13:39 +0800 (CST)
+From: lmybizexplore@yeah.net
 To: kbd@lists.linux.dev
-Message-ID: <1944839768.7676.1798219665910@f3a653e1a15d>
-Subject: A lightweight solution for integrating multi-language support into
- the kbd project
+Message-ID: <826732807.24263.1798481619294@210ac5881087>
+Subject: =?UTF-8?Q?KBD=E2=80=99s_implementation_of_Linux_c?=
+ =?UTF-8?Q?onsole_key_mapping_is_very_solid?=
 X-Mailing-List: kbd@lists.linux.dev
 List-Id: <kbd.lists.linux.dev>
 List-Post: <mailto:kbd@lists.linux.dev>
@@ -56,16 +59,16 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Sohu-Gateway: 1
-X-Sohu-Antispam-Language: 0
-X-Sohu-Antispam-Score: 0.01
+X-CM-TRANSID:M88vCgDHJpLTpjJriQP1Bg--.3303S2
+X-Coremail-Antispam: 1Uf129KBjvdXoWrZFWfCr45Wr1xZFW8XFW5KFg_yoWkuFc_u3
+	45ZF12vwnFqrn3ta4FqF4Sgw4ktrWjq3Z8Z3sYq34ak34xtFs7GF4qyFW5Zw4xZr9I9r93
+	K3ZIvryFqasrCjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7xR_UUUUUUUUU==
+X-CM-SenderInfo: xop1uxh2h01zxruhq5hhdkh0dhw/1tbiNBRGjGsyptSxMAAA3A
 
-Hello KBD. I recently followed your project kbd on GitHub. As a keyboard toolset for Linux users, it has accumulated a lot of activity in the community and is especially useful for end users.
+The KBD project's precise implementation of key mapping and font management in the Linux console environment is impressive. Especially the keymap compatibility processing in the console environment has solved many pain points in actual use. This solid technical implementation ability deserves recognition.
 
- I am translate.js  The author of , this is an MIT protocol open source JavaScript translation plug-in that allows your project documents or interfaces to support automatic switching of multiple languages. You only need to add two lines of code to achieve fully automatic translation of hundreds of languages, and it is completely free and does not affect the original structure. If you consider making the threshold for using kbd lower in the future, such as helping non-English users get started faster, it may become a lightweight supplementary capability.
+ I am a business cooperation specialist at Weifang Leiming Cloud Network Technology Co., Ltd. We are using an independently run AI promotion system to help open source projects connect with potential technology users. This system can automatically scan the entire network, identify developers or teams that match your project technology stack (such as C, Linux Console, keymap, etc.), and push your project to them through automated communication so that more people can discover and use it.
 
- translate.js  It is completely open source. You can directly search xnx3/translate on GitHub to find it. You can also ask me how to quickly access it at any time.
+ Many open source contributors like you have strong technical skills and the projects they produce are of practical value, but they are often unable to communicate and reach users - this is a common shortcoming of open source developers. BizBot is free and can be used directly after installation. You can directly search xnx3/bizbot in github to see it.
 
-
-----------
-Email management powered by https://github.com/xnx3/bizbot
